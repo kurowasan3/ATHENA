@@ -1,0 +1,36 @@
+id: p.mn.cable.0004
+type: derivation
+difficulty: 2
+level: ub
+concepts: [mn.cable-equation]
+statement: |
+  半径 $a$ の円柱状の神経突起で、比膜抵抗を $R_m$（Ω·cm²）、細胞内液の抵抗率を $R_i$（Ω·cm）とする。ケーブル方程式の長さ定数 $\lambda$ を求めよ。
+  （入力では `a`, `R_m`, `R_i` を使い、平方根は `sqrt` と書く）
+answer:
+  kind: expression
+  expr: "sqrt(a*R_m/(2*R_i))"
+  variables: { a: [0.0001, 0.0005], R_m: [5000, 50000], R_i: [50, 300] }
+  accept: ["sqrt(a*R_m/R_i/2)", "(a*R_m/(2*R_i))^(1/2)", "sqrt(2*a*R_m/(4*R_i))"]
+  reject: ["a*R_m/(2*R_i)", "sqrt(a*R_m/(4*R_i))", "sqrt(R_m/(2*a*R_i))", "sqrt(2*a*R_m/R_i)"]
+hints:
+  - 軸方向の抵抗は単位長さあたり $R_i/(\pi a^2)$、膜の抵抗は単位長さあたり $R_m/(2\pi a)$。
+solution: |
+  ケーブル方程式の導出で、$\frac{\pi a^2}{R_i}\frac{\partial^2 V}{\partial x^2} = 2\pi a\left(C_m\frac{\partial V}{\partial t} + \frac{V - E_L}{R_m}\right)$ に $R_m/(2\pi a)$ をかけると、$\frac{\partial^2 v}{\partial x^2}$ の係数として
+
+  $$
+  \lambda^2 = \frac{a R_m}{2 R_i}, \qquad \lambda = \sqrt{\frac{a R_m}{2R_i}}
+  $$
+
+  が出てくる。単位は $\sqrt{\mathrm{cm}\cdot\Omega\,\mathrm{cm^2}/(\Omega\,\mathrm{cm})} = \mathrm{cm}$ で、長さになっている。
+
+  直径 $d = 2a$ で書くと $\lambda = \sqrt{d R_m/(4R_i)}$ になる。この式に半径 $a$ をそのまま入れると、$1/\sqrt{2}$ 倍の誤った値になる。平方根を忘れると単位が cm² になるので、単位で確かめられる。
+lectures: [mn.cable.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

@@ -27,6 +27,9 @@ verification:
     - checks/mn/test_cable.py::test_cable_equation_from_conservation
     - checks/mn/test_cable.py::test_cable_steady_state_solution
     - checks/mn/test_cable.py::test_length_constant_example
+    - checks/mn/test_cable.py::test_cable_equation_from_ohm_and_conservation
+    - checks/mn/test_cable.py::test_compartment_chain_decays_with_length_constant
+    - checks/mn/test_cable.py::test_finite_difference_implementation_value
   notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
 authoring:
   by: ai-assisted
@@ -59,7 +62,10 @@ $$
 長さ $\Delta x$ の区間を考える。左から入る電流 $I_a(x)$ と右から出る電流 $I_a(x+\Delta x)$ の差は、膜を通って外へ出る電流に等しい。膜の面積は $2\pi a\,\Delta x$ なので
 
 $$
-I_a(x) - I_a(x+\Delta x) = 2\pi a\,\Delta x\left(C_m\frac{\partial V}{\partial t} + \frac{V - E_L}{R_m}\right)
+\begin{aligned}
+&I_a(x) - I_a(x+\Delta x) \\
+&\quad = 2\pi a\,\Delta x\left(C_m\frac{\partial V}{\partial t} + \frac{V - E_L}{R_m}\right)
+\end{aligned}
 $$
 
 $\Delta x \to 0$ とすると左辺は $-\frac{\partial I_a}{\partial x}\Delta x$ になる。オームの法則を代入する。
@@ -107,7 +113,10 @@ $$
 $a = 2\ \mu\mathrm{m} = 2\times10^{-4}$ cm、$R_m = 2\times10^4\ \Omega\,\mathrm{cm^2}$、$R_i = 100\ \Omega\,\mathrm{cm}$ とすると
 
 $$
-\lambda = \sqrt{\frac{2\times10^{-4} \times 2\times10^4}{2\times100}}\ \mathrm{cm} = \sqrt{0.02}\ \mathrm{cm} \approx 0.14\ \mathrm{cm} = 1.4\ \mathrm{mm}
+\begin{aligned}
+\lambda &= \sqrt{\frac{2\times10^{-4} \times 2\times10^4}{2\times100}}\ \mathrm{cm} \\
+&= \sqrt{0.02}\ \mathrm{cm} \approx 0.14\ \mathrm{cm} = 1.4\ \mathrm{mm}
+\end{aligned}
 $$
 
 半径を 4 倍にすると $\lambda$ は 2 倍になる。

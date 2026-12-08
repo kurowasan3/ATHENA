@@ -1,0 +1,43 @@
+id: p.mn.cable.0006
+type: calculation
+difficulty: 2
+level: ub
+concepts: [mn.cable-equation]
+statement: |
+  半径 2 μm、比膜抵抗 $R_m = 20$ kΩ·cm²、細胞内液の抵抗率 $R_i = 100$ Ω·cm の半無限の受動ケーブルの端（$x = 0$）に電流を注入し続け、定常状態で端の電位を静止電位から 10 mV 上げた。端から 1 mm 離れた点では、静止電位から何 mV 上がっているか。
+answer:
+  kind: numeric
+  value: 4.931
+  tolerance: 0.02
+  unit: mV
+  accept: ["4.93", "10*exp(-1/1.4142)", "10*exp(-0.1/sqrt(0.02))"]
+  reject: ["2.93", "3.68", "0.0085"]
+hints:
+  - まず長さ定数 $\lambda = \sqrt{a R_m/(2R_i)}$ を cm 単位で求める。
+  - 定常解は $v(x) = v_0\,e^{-x/\lambda}$。
+solution: |
+  $$
+  \begin{aligned}
+  \lambda &= \sqrt{\frac{2\times10^{-4} \times 2\times10^{4}}{2\times100}}\ \mathrm{cm} \\
+  &= \sqrt{0.02}\ \mathrm{cm} \approx 1.414\ \mathrm{mm}
+  \end{aligned}
+  $$
+
+  $$
+  \begin{aligned}
+  v(1\ \mathrm{mm}) &= 10\ \mathrm{mV} \times e^{-1/1.414} \\
+  &\approx 10 \times 0.493 \approx 4.93\ \mathrm{mV}
+  \end{aligned}
+  $$
+
+  減衰は直線ではなく指数関数である。直線的に減ると考えると $10(1 - 1/1.414) \approx 2.93$ mV になる。また $\lambda$ を cm のまま mm と混ぜると、桁がまったく違う値（約 0.0085 mV）になる。$x$ と $\lambda$ の単位をそろえる。
+lectures: [mn.cable.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed

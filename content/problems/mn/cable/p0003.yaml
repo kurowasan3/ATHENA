@@ -1,0 +1,38 @@
+id: p.mn.cable.0003
+type: calculation
+difficulty: 2
+level: ub
+concepts: [mn.passive-membrane]
+statement: |
+  受動膜の方程式 $\tau_m \dfrac{dV}{dt} = -(V - E_L) + R_{\mathrm{in}} I$ を Euler 法で解く。$\tau_m = 20$ ms、$E_L = -65$ mV、$R_{\mathrm{in}} I = 16$ mV、初期値 $V_0 = E_L$、刻み幅 $\Delta t = 1$ ms とする。
+  2 ステップ後（$t = 2$ ms）の $V_2$ を mV 単位で、小数第 2 位まで求めよ。
+answer:
+  kind: numeric
+  value: -63.44
+  tolerance: 0.01
+  unit: mV
+  accept: ["-63.44", "-65 + 0.8 + 0.76"]
+  reject: ["-63.48", "-64.2", "-62.4"]
+hints:
+  - 更新式は $V_{n+1} = V_n + \dfrac{\Delta t}{\tau_m}\left(-(V_n - E_L) + R_{\mathrm{in}} I\right)$。
+  - 1 ステップ目は $V_1 = -65 + \frac{1}{20}\times 16$。
+solution: |
+  $$
+  \begin{aligned}
+  V_1 &= -65 + \tfrac{1}{20}(0 + 16) = -64.2\ \mathrm{mV} \\
+  V_2 &= -64.2 + \tfrac{1}{20}\bigl(-(-64.2 + 65) + 16\bigr) \\
+  &= -64.2 + \tfrac{15.2}{20} = -63.44\ \mathrm{mV}
+  \end{aligned}
+  $$
+
+  解析解は $V(2) = -65 + 16(1 - e^{-0.1}) \approx -63.48$ mV なので、Euler 法の誤差は約 0.04 mV。Euler 法は各ステップの始めの傾きをそのまま使うので、傾きが減っていく（電位が飽和に向かう）この問題では、少しずつ解析解を追い越す。2 ステップ目の傾きを 1 ステップ目と同じ 16 のまま使うと −62.4 mV になる。
+lectures: [mn.cable.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed

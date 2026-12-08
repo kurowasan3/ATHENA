@@ -232,3 +232,13 @@ def test_lecture_numbers_misc():
     # 1 章の例示濃度で透過係数をすべて等しくしても膜電位は 0 にならない（講義から外した記述の反例）
     num, den = 5 + 145 + 10, 140 + 15 + 110
     assert abs(rt_f_mv(37) * math.log(num / den)) > 10
+
+
+def test_steady_state_problem_numbers():
+    """問題 p.mn.membrane.0020 の解答の数値：−59 mV で K⁺ は外向き（+13 mV）、Na⁺ は内向き（−111 mV）。"""
+    rt = rt_f_mv(6.3)
+    e_k, e_na = rt * math.log(20 / 400), rt * math.log(440 / 50)
+    assert round(e_k) == -72 and round(e_na) == 52
+    v = round(ghk_voltage(P, CI, CO, 6.3))
+    assert v == -59
+    assert v - round(e_k) == 13 and v - round(e_na) == -111

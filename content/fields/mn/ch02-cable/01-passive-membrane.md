@@ -27,6 +27,8 @@ verification:
     - checks/mn/test_cable.py::test_rc_step_response
     - checks/mn/test_cable.py::test_rc_example_numbers
     - checks/test_code_blocks.py::test_lecture_code_blocks_run
+    - checks/mn/test_cable.py::test_euler_is_first_order
+    - checks/mn/test_cable.py::test_time_constant_does_not_depend_on_size
   notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
 authoring:
   by: ai-assisted
@@ -94,7 +96,10 @@ $t = \tau_m$ で定常値の $1 - e^{-1} \approx 63\%$ に達する。
 $R_m = 20\ \mathrm{k\Omega\,cm^2}$、$C_m = 1\ \mu\mathrm{F/cm^2}$ とすると
 
 $$
-\tau_m = 2\times10^4\ \Omega\,\mathrm{cm^2} \times 10^{-6}\ \mathrm{F/cm^2} = 20\ \mathrm{ms}
+\begin{aligned}
+\tau_m &= 2\times10^4\ \Omega\,\mathrm{cm^2} \times 10^{-6}\ \mathrm{F/cm^2} \\
+&= 20\ \mathrm{ms}
+\end{aligned}
 $$
 
 半径 10 μm の球形の細胞（$A \approx 1.26\times10^{-5}\ \mathrm{cm^2}$）では

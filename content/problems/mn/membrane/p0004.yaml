@@ -18,7 +18,10 @@ solution: |
   $z = 2$ なので $RT/(zF) \approx 13.36$ mV。
 
   $$
-  E_\mathrm{Ca} = 13.36\,\ln\frac{2}{10^{-4}} = 13.36 \times 9.903 \approx +132\ \mathrm{mV}
+  \begin{aligned}
+  E_\mathrm{Ca} &= 13.36\,\ln\frac{2}{10^{-4}} = 13.36 \times 9.903 \\
+  &\approx +132\ \mathrm{mV}
+  \end{aligned}
   $$
 
   $z = 1$ と取り違えると 2 倍の約 265 mV になる。

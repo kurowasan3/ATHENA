@@ -50,7 +50,18 @@ NUMERIC = {
     "p.mn.membrane.0014": lambda: 1e-6 * 0.08 * 1e-8 / QE,
     "p.mn.membrane.0015": sphere_fraction,
     "p.mn.membrane.0017": lambda: (1 * -89 + 0.05 * 61 + 0.3 * -64) / 1.35,
+    "p.mn.membrane.0018": lambda: 0.5 * (-70 - (-89)),
+    "p.mn.cable.0002": lambda: 2e4 / (4 * math.pi * (20e-4) ** 2) * 20e-12 * 1000,
+    "p.mn.cable.0003": lambda: _euler_two_steps(),
+    "p.mn.cable.0006": lambda: 10 * math.exp(-0.1 / math.sqrt(2e-4 * 2e4 / (2 * 100))),
 }
+
+
+def _euler_two_steps():
+    v, tau, el, drive = -65.0, 20.0, -65.0, 16.0
+    for _ in range(2):
+        v = v + 1.0 / tau * (-(v - el) + drive)
+    return v
 
 
 def _ode_rc(expr, s):
@@ -91,6 +102,30 @@ def _ghk_two_ions(expr, s):
     assert sp.simplify(total.subs(v, v_sol)) == 0
 
 
+def _ghk_current(expr, s):
+    # J = expr（P = Dβ/L）が、c' − (u/L)c = −J/D と両端の境界条件 c(0) = βc_in・c(L) = βc_out を満たす
+    x = sp.symbols("x", real=True)
+    D, L, beta = sp.symbols("D L beta", positive=True)
+    u, c_in, c_out = s["u"], s["c_in"], s["c_out"]
+    J = expr.subs(s["P"], D * beta / L)
+    c = sp.Function("c")
+    sol = sp.dsolve(sp.Eq(c(x).diff(x) - u / L * c(x), -J / D), c(x), ics={c(0): beta * c_in}).rhs
+    assert sp.simplify(sol.subs(x, L) - beta * c_out) == 0
+
+
+def _ode_two_ions(expr, s):
+    # キルヒホッフの電流則：I_ext = C_m dV/dt + g1(V − E1) + g2(V − E2)
+    C, g1, g2, E1, E2, V, I = (s[k] for k in ("C_m", "g1", "g2", "E1", "E2", "V", "I_ext"))
+    assert sp.simplify(I - (C * expr + g1 * (V - E1) + g2 * (V - E2))) == 0
+
+
+def _length_constant(expr, s):
+    # λ² が、ケーブル方程式で v_xx にかかる係数 (π a²/R_i)·R_m/(2π a) に等しく、λ > 0
+    a, Rm, Ri = s["a"], s["R_m"], s["R_i"]
+    assert sp.simplify(expr**2 - (sp.pi * a**2 / Ri) * Rm / (2 * sp.pi * a)) == 0
+    assert expr.subs({a: 1, Rm: 1, Ri: 1}) > 0
+
+
 def _chord(expr, s):
     g1, g2, E1, E2 = s["g1"], s["g2"], s["E1"], s["E2"]
     assert sp.simplify(g1 * (expr - E1) + g2 * (expr - E2)) == 0
@@ -105,6 +140,9 @@ TRUTH = {
     ("p.mn.membrane.0008", 0): _zero_flux,
     ("p.mn.membrane.0011", 0): _ghk_two_ions,
     ("p.mn.membrane.0016", 0): _chord,
+    ("p.mn.membrane.0019", 0): _ghk_current,
+    ("p.mn.membrane.0021", 0): _ode_two_ions,
+    ("p.mn.cable.0004", 0): _length_constant,
 }
 
 

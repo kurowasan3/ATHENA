@@ -18,7 +18,10 @@ solution: |
   ネルンスト式を外液濃度について解く。
 
   $$
-  [\mathrm{K}^+]_{\mathrm{out}} = [\mathrm{K}^+]_{\mathrm{in}}\exp\!\left(\frac{zFE}{RT}\right) = 140\,\exp\!\left(\frac{-70}{26.73}\right) \approx 10.2\ \mathrm{mM}
+  \begin{aligned}
+  [\mathrm{K}^+]_{\mathrm{out}} &= [\mathrm{K}^+]_{\mathrm{in}}\exp\!\left(\frac{zFE}{RT}\right) \\
+  &= 140\,\exp\!\left(\frac{-70}{26.73}\right) \approx 10.2\ \mathrm{mM}
+  \end{aligned}
   $$
 lectures: [mn.membrane.01]
 papers: []

@@ -16,7 +16,10 @@ hints:
   - コンダクタンスで重み付けした平均をとる。
 solution: |
   $$
-  V_\infty = \frac{1\times(-89) + 0.05\times 61 + 0.3\times(-64)}{1 + 0.05 + 0.3} = \frac{-105.15}{1.35} \approx -77.9\ \mathrm{mV}
+  \begin{aligned}
+  V_\infty &= \frac{-89 + 0.05\times 61 - 0.3\times 64}{1 + 0.05 + 0.3} \\
+  &= \frac{-105.15}{1.35} \approx -77.9\ \mathrm{mV}
+  \end{aligned}
   $$
 
   コンダクタンスで重み付けしない単純な平均（約 −30.7 mV）とは大きく違う。

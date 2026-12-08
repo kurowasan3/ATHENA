@@ -1,0 +1,54 @@
+id: p.mn.cable.0005
+type: derivation
+difficulty: 3
+level: ub
+concepts: [mn.cable-equation]
+statement: |
+  半径 $a$ の円柱状の受動的な神経突起（細胞内液の抵抗率 $R_i$、比膜抵抗 $R_m$、比膜容量 $C_m$、静止電位 $E_L$）について、長さ $\Delta x$ の区間での電荷の保存とオームの法則から、ケーブル方程式
+
+  $$
+  \tau_m \frac{\partial v}{\partial t} = \lambda^2 \frac{\partial^2 v}{\partial x^2} - v \qquad (v = V - E_L)
+  $$
+
+  を導き、$\tau_m$ と $\lambda$ を $R_i, R_m, C_m, a$ で表せ。細胞外の抵抗は無視し、膜電位は断面内で一様とする。
+answer:
+  kind: self-graded
+rubric:
+  - 軸方向の電流を $I_a = -\dfrac{\pi a^2}{R_i}\dfrac{\partial V}{\partial x}$ と、向き（$+x$ 向きを正）とともに書いている
+  - 区間に入る電流と出る電流の差が、膜を通る電流（容量電流とイオン電流の和）×膜の面積 $2\pi a\,\Delta x$ に等しいという式を立てている
+  - $\Delta x \to 0$ の極限で $-\partial I_a/\partial x$ を使い、2 階の偏微分方程式にしている
+  - $\tau_m = R_m C_m$、$\lambda = \sqrt{a R_m/(2R_i)}$ を正しく得ている
+hints:
+  - 区間の左端から入る電流 $I_a(x)$ と右端から出る電流 $I_a(x + \Delta x)$ の差を考える。
+solution: |
+  断面積 $\pi a^2$ の導体を流れる軸方向の電流はオームの法則から $I_a = -\frac{\pi a^2}{R_i}\frac{\partial V}{\partial x}$（電位の高い方から低い方へ流れる）。
+
+  長さ $\Delta x$ の区間では、入る電流と出る電流の差が、膜（面積 $2\pi a\,\Delta x$）を通って外へ出る電流に等しい。
+
+  $$
+  \begin{aligned}
+  &I_a(x) - I_a(x + \Delta x) \\
+  &\quad = 2\pi a\,\Delta x\left(C_m\frac{\partial V}{\partial t} + \frac{V - E_L}{R_m}\right)
+  \end{aligned}
+  $$
+
+  $\Delta x \to 0$ で左辺は $-\frac{\partial I_a}{\partial x}\Delta x = \frac{\pi a^2}{R_i}\frac{\partial^2 V}{\partial x^2}\Delta x$。両辺を $\Delta x$ で割り、$R_m/(2\pi a)$ をかけて $v = V - E_L$ で書くと
+
+  $$
+  \frac{a R_m}{2R_i}\frac{\partial^2 v}{\partial x^2} = R_m C_m\frac{\partial v}{\partial t} + v
+  $$
+
+  よって $\tau_m = R_m C_m$、$\lambda = \sqrt{a R_m/(2R_i)}$。
+
+  よくある誤りは、$I_a$ のマイナスを落として拡散項の符号が逆になること（その場合、解が時間とともに発散する方程式になる）と、膜の面積を断面積 $\pi a^2$ と取り違えることである。
+lectures: [mn.cable.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_self_graded_have_rubric
+    - checks/mn/test_cable.py::test_cable_equation_from_ohm_and_conservation

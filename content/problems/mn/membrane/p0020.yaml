@@ -1,0 +1,36 @@
+id: p.mn.membrane.0020
+type: derivation
+difficulty: 3
+level: ub
+concepts: [mn.ghk, mn.nernst]
+statement: |
+  講義の例（ヤリイカ巨大軸索、6.3 °C）では、静止膜電位は約 −59 mV、$E_\mathrm{K} \approx -72$ mV、$E_\mathrm{Na} \approx +52$ mV である。
+  (1) この静止状態で、K⁺ と Na⁺ はそれぞれ膜をどちら向きに流れているか。理由とともに答えよ。
+  (2) 正味の電流が 0 なのに、この状態が熱平衡でないのはなぜか。
+  (3) Na⁺/K⁺ ポンプを止めたまま長い時間がたつと、濃度と膜電位はどうなると考えられるか。
+answer:
+  kind: self-graded
+rubric:
+  - (1) で、V > E_K なので K⁺ は外向き、V < E_Na なので Na⁺ は内向きに流れると、駆動力 V − E の符号から答えている
+  - (2) で、各イオンの流れは 0 でなく打ち消し合っているだけであり、熱平衡（すべての流れが 0）ではないことを述べている
+  - (2) で、流れ続けるイオンによる濃度差の崩れをポンプが補っている（エネルギーを使う定常状態である）ことに触れている
+  - (3) で、濃度差が少しずつ小さくなり、平衡電位と膜電位が 0 mV の側へ近づいていく（脱分極する）ことを述べている
+hints:
+  - 各イオンの電流は $g(V - E)$ の符号で向きが決まる（外向きが正）。
+solution: |
+  (1) K⁺ は $V - E_\mathrm{K} \approx -59 - (-72) = +13$ mV $> 0$ なので外向きの電流、つまり細胞の外へ流れ出る。Na⁺ は $V - E_\mathrm{Na} \approx -59 - 52 = -111$ mV $< 0$ なので内向きの電流、つまり細胞内へ流れ込む。
+
+  (2) 静止状態で 0 になっているのは電流の**合計**であって、K⁺ の流出と Na⁺ の流入（と Cl⁻ の流れ）がそれぞれ続き、電荷としては打ち消し合っているにすぎない。熱平衡ならすべてのイオンの正味の流れが 0 になり、膜電位はすべてのイオンの平衡電位と一致するはずだが、1 つの電位で $E_\mathrm{K}$ と $E_\mathrm{Na}$ の両方に一致することはできない。流れ続けるイオンで濃度差は少しずつ崩れるが、Na⁺/K⁺ ポンプが ATP のエネルギーを使って運び戻すので、濃度が一定に保たれる定常状態になっている。
+
+  (3) ポンプがなければ K⁺ が出て Na⁺ が入り続けるので、内外の濃度差は少しずつ小さくなる。$E_\mathrm{K}$ と $E_\mathrm{Na}$ はともに 0 mV に近づき、膜電位も脱分極していく。活動電位 1 回で動くイオンはごく少ない（3 項）ので、この変化は多くの活動電位や長い時間をかけて起こる。
+lectures: [mn.membrane.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_self_graded_have_rubric
+    - checks/mn/test_membrane.py::test_steady_state_problem_numbers

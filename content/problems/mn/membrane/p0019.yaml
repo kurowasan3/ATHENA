@@ -1,0 +1,48 @@
+id: p.mn.membrane.0019
+type: derivation
+difficulty: 4
+level: ub
+concepts: [mn.ghk]
+statement: |
+  定電場近似のもとで、膜内の濃度 $c(x)$（内側 $x = 0$、外側 $x = L$）はネルンスト・プランク式から
+
+  $$
+  \frac{dc}{dx} - \frac{u}{L}\,c = -\frac{J}{D}
+  $$
+
+  に従う（$J$ は外向きの流束で $x$ によらない定数、$u = zFV/RT$）。境界条件 $c(0) = \beta c_{\mathrm{in}}$、$c(L) = \beta c_{\mathrm{out}}$ のもとで $J$ を求め、透過係数 $P = D\beta/L$ を使って表せ。
+  （入力では `P`, `u`, `c_in`, `c_out` を使う）
+answer:
+  kind: expression
+  expr: "P*u*(c_in - c_out*exp(-u))/(1 - exp(-u))"
+  variables: { P: [0.1, 2], u: [0.2, 3], c_in: [1, 400], c_out: [1, 500] }
+  accept: ["P*u*(c_out*exp(-u) - c_in)/(exp(-u) - 1)", "P*u*(c_in*exp(u) - c_out)/(exp(u) - 1)"]
+  reject: ["P*u*(c_out - c_in*exp(-u))/(1 - exp(-u))", "P*(c_in - c_out*exp(-u))/(1 - exp(-u))", "P*(c_in - c_out)", "P*u*(c_in - c_out*exp(u))/(1 - exp(u))"]
+hints:
+  - 両辺に $e^{-ux/L}$ をかけると、左辺が $\frac{d}{dx}\left(c\,e^{-ux/L}\right)$ になる。
+  - $0$ から $L$ まで積分すると、右辺は $-\frac{J}{D}\cdot\frac{L}{u}(1 - e^{-u})$。
+solution: |
+  両辺に $e^{-ux/L}$ をかけると $\frac{d}{dx}\left(c\,e^{-ux/L}\right) = -\frac{J}{D}e^{-ux/L}$。$0$ から $L$ まで積分して
+
+  $$
+  \beta c_{\mathrm{out}}e^{-u} - \beta c_{\mathrm{in}} = -\frac{J}{D}\cdot\frac{L}{u}\left(1 - e^{-u}\right)
+  $$
+
+  $J$ について解き、$P = D\beta/L$ を使うと
+
+  $$
+  J = P\,u\,\frac{c_{\mathrm{in}} - c_{\mathrm{out}}e^{-u}}{1 - e^{-u}}
+  $$
+
+  よくある誤りは、積分の上端で $e^{-ux/L}$ を $e^{-u}$ でなく $e^{u}$ とすること（内外の役割が逆の式になる）と、$\int_0^L e^{-ux/L}dx = \frac{L}{u}(1 - e^{-u})$ の $u$ を落とすことである。後者では $V$ によらない式になってしまう。
+  $u \to 0$ では $J \to P(c_{\mathrm{in}} - c_{\mathrm{out}})$（純粋な拡散）になることも確かめるとよい。
+lectures: [mn.membrane.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

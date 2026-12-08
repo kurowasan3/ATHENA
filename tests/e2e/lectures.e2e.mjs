@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import { loadContent } from '../../src/lib/content/load.mjs';
 
-const STRICT = ['mn.membrane.'];
+const STRICT = ['mn.membrane.', 'mn.cable.'];
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const { lectures } = loadContent(root);
 const { url, close } = await startServer();
@@ -40,6 +40,36 @@ try {
     const detail = `横はみ出し ${r.docOverflow} px・幅を超える式 ${r.wideEquations}・数式エラー ${r.katexErrors}・JS エラー ${errors.length}`;
     if (strict) check(ok, `${l.id}（スマホ幅）：${detail}`);
     else if (!ok) console.log(`  （参考・下書き）${l.id}：${detail}`);
+    await page.close();
+  }
+
+  // すべての問題の問題文・解答を、演習画面の枠に入れてスマホ幅で確かめる（講義ページには 3 問までしか出ないため）
+  {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await page.goto(`${url}/practice/`);
+    await page.waitForSelector('#practice-data', { state: 'attached' });
+    const results = await page.evaluate((strictPrefixes) => {
+      const { problems } = JSON.parse(document.getElementById('practice-data').textContent);
+      const host = document.querySelector('main') ?? document.body;
+      const W = document.documentElement.clientWidth;
+      return problems.map((p) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `<div class="statement">${p.statementHtml}</div><div class="solution">${p.solutionHtml}</div>`;
+        host.appendChild(card);
+        const wide = [...card.querySelectorAll('.katex-display')].filter((d) => d.scrollWidth > d.clientWidth + 2).length;
+        // ページ全体の横幅が広がったか（横スクロールできる式の中身は数えない）
+        const right = document.documentElement.scrollWidth;
+        const errors = card.querySelectorAll('.katex-error').length;
+        card.remove();
+        const lecture = (p.lectures ?? [])[0]?.id ?? '';
+        return { id: p.id, strict: p.verification !== 'L0' || strictPrefixes.some((s) => lecture.startsWith(s)), wide, over: Math.max(0, Math.round(right - W)), errors };
+      });
+    }, STRICT);
+    const bad = results.filter((r) => r.wide || r.over > 1 || r.errors);
+    const strictBad = bad.filter((r) => r.strict);
+    check(strictBad.length === 0, `問題文・解答（${results.filter((r) => r.strict).length} 問）がスマホ幅で崩れない${strictBad.length ? '：' + strictBad.map((r) => `${r.id}（式 ${r.wide}・はみ出し ${r.over} px・エラー ${r.errors}）`).join('、') : ''}`);
+    for (const r of bad.filter((x) => !x.strict)) console.log(`  （参考・下書き）${r.id}：式 ${r.wide}・はみ出し ${r.over} px`);
     await page.close();
   }
 

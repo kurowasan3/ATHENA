@@ -7,7 +7,11 @@ statement: |
   GHK 電位式
 
   $$
-  V = \frac{RT}{F}\ln\frac{P_\mathrm{K}[\mathrm{K}]_o + P_\mathrm{Na}[\mathrm{Na}]_o + P_\mathrm{Cl}[\mathrm{Cl}]_i}{P_\mathrm{K}[\mathrm{K}]_i + P_\mathrm{Na}[\mathrm{Na}]_i + P_\mathrm{Cl}[\mathrm{Cl}]_o}
+  \begin{aligned}
+  V &= \frac{RT}{F}\ln\frac{N}{D}, \\
+  N &= P_\mathrm{K}[\mathrm{K}]_o + P_\mathrm{Na}[\mathrm{Na}]_o + P_\mathrm{Cl}[\mathrm{Cl}]_i, \\
+  D &= P_\mathrm{K}[\mathrm{K}]_i + P_\mathrm{Na}[\mathrm{Na}]_i + P_\mathrm{Cl}[\mathrm{Cl}]_o
+  \end{aligned}
   $$
 
   について、(1) $P_\mathrm{K}$ 以外の透過係数が 0 のときネルンスト式に戻ることを示し、

@@ -1,0 +1,38 @@
+id: p.mn.membrane.0018
+type: calculation
+difficulty: 2
+level: ub
+concepts: [mn.ion-gradient, mn.membrane-capacitance]
+statement: |
+  ある神経細胞で、細胞内の電位は細胞外より 70 mV 低い。K⁺ の平衡電位は $E_\mathrm{K} = -89$ mV、K⁺ のコンダクタンスは $g_\mathrm{K} = 0.5$ mS/cm² である。
+  K⁺ の電流密度 $I_\mathrm{K} = g_\mathrm{K}(V - E_\mathrm{K})$ を、外向きを正として μA/cm² 単位で求めよ。
+answer:
+  kind: numeric
+  value: 9.5
+  tolerance: 0.05
+  unit: μA/cm²
+  accept: ["9.5", "0.5*(-70 + 89)", "+9.50"]
+  reject: ["-9.5", "79.5", "-79.5"]
+hints:
+  - 膜電位は $V = \phi_{\mathrm{in}} - \phi_{\mathrm{out}}$。細胞内が 70 mV 低いので $V = -70$ mV。
+  - mS/cm² × mV = μA/cm²。
+solution: |
+  $V = \phi_{\mathrm{in}} - \phi_{\mathrm{out}} = -70$ mV なので
+
+  $$
+  I_\mathrm{K} = 0.5 \times \bigl(-70 - (-89)\bigr) = +9.5\ \mu\mathrm{A/cm^2}
+  $$
+
+  正なので外向き、つまり K⁺ は細胞の外へ流れ出る。膜電位が $E_\mathrm{K}$ より高い（脱分極側にある）ので、K⁺ は膜電位を $E_\mathrm{K}$ に近づける向き（過分極させる向き）に流れる。
+
+  $V$ を $+70$ mV としてしまうと 79.5、駆動力を $E_\mathrm{K} - V$ と逆にとると −9.5 になる。符号の約束（$V$ は内 − 外、電流は外向きが正）を先に決めてから計算する。
+lectures: [mn.membrane.01, mn.membrane.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed

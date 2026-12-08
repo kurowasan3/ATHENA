@@ -1,0 +1,46 @@
+id: p.mn.membrane.0021
+type: derivation
+difficulty: 2
+level: ub
+concepts: [mn.membrane-capacitance]
+statement: |
+  比膜容量 $C_m$ の膜を 2 種類のイオン（コンダクタンス $g_1, g_2$、平衡電位 $E_1, E_2$）が通る。膜の内側へ外部から電流密度 $I_{\mathrm{ext}}$ を注入するとき、等価回路とキルヒホッフの電流則から $\dfrac{dV}{dt}$ を求めよ。イオン電流は外向きを正とする。
+  （入力では `C_m`, `g1`, `g2`, `E1`, `E2`, `V`, `I_ext` を使う）
+answer:
+  kind: expression
+  expr: "(-g1*(V - E1) - g2*(V - E2) + I_ext)/C_m"
+  variables: { C_m: [0.5, 2], g1: [0.1, 5], g2: [0.1, 5], E1: [-100, 60], E2: [-100, 60], V: [-100, 60], I_ext: [-10, 10] }
+  accept: ["(g1*(E1 - V) + g2*(E2 - V) + I_ext)/C_m", "I_ext/C_m - (g1*(V - E1) + g2*(V - E2))/C_m"]
+  reject: ["(-g1*(V - E1) - g2*(V - E2) - I_ext)/C_m", "(g1*(V - E1) + g2*(V - E2) + I_ext)/C_m", "-g1*(V - E1) - g2*(V - E2) + I_ext", "(-g1*(V - E1) - g2*(V - E2) + I_ext)*C_m"]
+hints:
+  - 注入した電流は、膜容量を充電する電流 $C_m\,dV/dt$ と、外へ出るイオン電流 $g_1(V - E_1) + g_2(V - E_2)$ に分かれる。
+solution: |
+  キルヒホッフの電流則から、注入した電流は容量電流とイオン電流の和に等しい。
+
+  $$
+  \begin{aligned}
+  I_{\mathrm{ext}} = C_m\frac{dV}{dt} &+ g_1(V - E_1) \\
+  &+ g_2(V - E_2)
+  \end{aligned}
+  $$
+
+  よって
+
+  $$
+  \begin{aligned}
+  \frac{dV}{dt} = \frac{1}{C_m}\bigl(&-g_1(V - E_1) \\
+  &- g_2(V - E_2) + I_{\mathrm{ext}}\bigr)
+  \end{aligned}
+  $$
+
+  イオン電流は外向きが正なので、膜電位を下げる向きに効く（マイナスが付く）。注入電流は内側へ正電荷を入れるので膜電位を上げる（プラス）。この 2 つの符号を取り違える誤りが多い。$dV/dt = 0$、$I_{\mathrm{ext}} = 0$ とおけば、定常電位の重み付き平均（問題 16）に戻る。
+lectures: [mn.membrane.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

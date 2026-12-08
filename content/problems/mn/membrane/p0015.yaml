@@ -16,9 +16,24 @@ hints:
   - 表面積は $r^2$、体積は $r^3$ に比例する。
   - 1 cm³ = 10⁻³ L。
 solution: |
-  必要なイオン数は $6.24\times10^{11}\ \text{個/cm}^2 \times 4\pi(5\times10^{-4}\ \mathrm{cm})^2 \approx 1.96\times10^{6}$ 個。
+  必要なイオン数は
 
-  細胞内の K⁺ は $0.14\ \mathrm{mol/L} \times \frac{4}{3}\pi(5\times10^{-4})^3\ \mathrm{cm^3} \times 10^{-3}\ \mathrm{L/cm^3} \times 6.022\times10^{23} \approx 4.41\times10^{10}$ 個。
+  $$
+  \begin{aligned}
+  &6.24\times10^{11}\ \text{個/cm}^2 \times 4\pi(5\times10^{-4}\ \mathrm{cm})^2 \\
+  &\approx 1.96\times10^{6}\ \text{個}
+  \end{aligned}
+  $$
+
+  細胞内の K⁺ は
+
+  $$
+  \begin{aligned}
+  &0.14\ \mathrm{mol/L} \times \tfrac{4}{3}\pi(5\times10^{-4})^3\ \mathrm{cm^3} \\
+  &\quad \times 10^{-3}\ \mathrm{L/cm^3} \times 6.022\times10^{23} \\
+  &\approx 4.41\times10^{10}\ \text{個}
+  \end{aligned}
+  $$
 
   比は約 $4.4\times10^{-5}$。半径が半分になると表面積は 1/4、体積は 1/8 なので、比は半径 10 μm の場合の 2 倍になる。
 lectures: [mn.membrane.03]

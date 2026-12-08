@@ -1,0 +1,40 @@
+id: p.mn.cable.0002
+type: calculation
+difficulty: 2
+level: ub
+concepts: [mn.passive-membrane]
+statement: |
+  半径 20 μm の球形の細胞（比膜抵抗 $R_m = 20$ kΩ·cm²）に、20 pA の一定電流を注入し続ける。定常状態で膜電位は静止電位から何 mV 上がるか。細胞は受動膜で、膜電位は細胞全体で一様とする。
+answer:
+  kind: numeric
+  value: 7.958
+  rel_tolerance: 0.02
+  unit: mV
+  accept: ["7.96", "8.0", "2e4/(4*pi*(20e-4)^2)*20e-12*1000"]
+  reject: ["31.8", "0.0796", "1.99"]
+hints:
+  - 入力抵抗は $R_{\mathrm{in}} = R_m / A$（$A$ は膜の面積）。
+  - 20 μm = $2\times10^{-3}$ cm、20 pA = $2\times10^{-11}$ A。
+solution: |
+  膜の面積は $A = 4\pi(2\times10^{-3}\ \mathrm{cm})^2 \approx 5.03\times10^{-5}\ \mathrm{cm^2}$ なので
+
+  $$
+  \begin{aligned}
+  R_{\mathrm{in}} &= \frac{2\times10^{4}\ \Omega\,\mathrm{cm^2}}{5.03\times10^{-5}\ \mathrm{cm^2}} \\
+  &\approx 3.98\times10^{8}\ \Omega \approx 398\ \mathrm{M\Omega}
+  \end{aligned}
+  $$
+
+  定常状態の変化は $R_{\mathrm{in}} I \approx 3.98\times10^{8} \times 2\times10^{-11}\ \mathrm{V} \approx 7.96$ mV。
+
+  半径 10 μm の細胞（講義の例）と比べると、面積が 4 倍なので入力抵抗は 1/4 になり、同じ電流での変化も小さい。一方、膜時定数 $\tau_m = R_m C_m$ は細胞の大きさによらず同じである。半径を直径と取り違えると 4 倍の約 31.8 mV になる。
+lectures: [mn.cable.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
