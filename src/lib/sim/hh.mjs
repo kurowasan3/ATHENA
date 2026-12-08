@@ -33,7 +33,7 @@ export const HH_PARAMS = [
     desc: 'Na⁺ チャネルがすべて開いたときのコンダクタンス。' },
   { key: 'g_K', label: '最大 K コンダクタンス', symbol: '\\bar g_{\\mathrm{K}}', unit: 'mS/cm²', min: 0, max: 150, step: 0.5, default: 36, group: 'channel',
     desc: 'K⁺ チャネルがすべて開いたときのコンダクタンス。' },
-  { key: 'g_L', label: 'リークコンダクタンス', symbol: 'g_L', unit: 'mS/cm²', min: 0, max: 3, step: 0.01, default: 0.3, group: 'channel',
+  { key: 'g_L', label: '漏れコンダクタンス', symbol: 'g_L', unit: 'mS/cm²', min: 0, max: 3, step: 0.01, default: 0.3, group: 'channel',
     desc: '電位に依存しない漏れ電流のコンダクタンス。' },
   { key: 't_max', label: '計算する時間', symbol: 'T', unit: 'ms', min: 5, max: 1000, step: 5, default: 100, group: 'numeric',
     desc: '0 からこの時刻まで計算する。' },

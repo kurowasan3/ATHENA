@@ -91,17 +91,13 @@ def test_hh_matches_scipy(name):
     # 1. スパイクの数・時刻・頂点
     assert len(spikes_js) == len(spikes_py), f"スパイク数 JS {len(spikes_js)} / Python {len(spikes_py)}"
     for a, b in zip(spikes_js, spikes_py):
-        assert abs(a - b) < 0.02, f"スパイク時刻 JS {a:.4f} / Python {b:.4f} ms"
+        assert abs(a - b) < 0.001, f"スパイク時刻 JS {a:.5f} / Python {b:.5f} ms"
     for s, b in zip(j["spikes"], peaks_py):
-        assert abs(s["peak"] - b) < 0.3, f"頂点 JS {s['peak']:.3f} / Python {b:.3f} mV"
-    # 2. 膜電位の時間経過（スパイクの前後 1 ms を除いた全点）
+        assert abs(s["peak"] - b) < 0.02, f"頂点 JS {s['peak']:.3f} / Python {b:.3f} mV"
+    # 2. 膜電位の時間経過（活動電位の最中も含む全点。解説に「すべての時刻で 0.02 mV 以内」と書いている）
     v_js = np.array(j["V"][: len(grid)])
-    t = grid[: len(v_js)]
-    mask = np.ones_like(t, dtype=bool)
-    for s in spikes_py:
-        mask &= np.abs(t - s) > 1.0
-    err = np.max(np.abs(v_js[mask] - v_py[: len(v_js)][mask]))
-    assert err < 0.05, f"膜電位の最大差 {err:.4f} mV"
+    err = np.max(np.abs(v_js - v_py[: len(v_js)]))
+    assert err < 0.02, f"膜電位の最大差 {err:.4f} mV"
 
 
 def test_hh_stability_guard_matches_scipy():

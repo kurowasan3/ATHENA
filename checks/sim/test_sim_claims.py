@@ -37,6 +37,8 @@ def test_hh_claims():
     tlong = thr(t_on=10, t_dur=190, t_max=200)["threshold"]
     assert near(t1, 6.92, 0.02) and near(t05, 13.3, 0.05) and near(tlong, 2.25, 0.02)
     assert near(t1 * 1, 6.9, 0.05) and near(t05 * 0.5, 6.6, 0.05)
+    # 長い刺激では閾値を超えても 1 回だけ（反復発火には実験 4 の強さが要る）
+    assert all(hh(I_amp=I, t_dur=190, t_max=200)["count"] == 1 for I in (2.3, 3, 5))
 
     # 実験 2：Na コンダクタンス（10 μA/cm²・40 ms）
     a = hh(t_dur=40, t_max=60)
@@ -44,6 +46,18 @@ def test_hh_claims():
     assert near(a["max_V"], 40, 0.5) and near(b["max_V"], 11, 0.5)
     assert near(a["spikes"][0]["time"], 11.9, 0.05) and near(b["spikes"][0]["time"], 13.4, 0.05)
     assert a["count"] == 3 and b["count"] == 1
+    # 頂点では dV/dt = 0 なので、膜電位はコンダクタンスで重み付けした平均に等しい（実験 2 の考察）
+    E_NA, E_K, E_L = 50.0, -77.0, -54.387
+    for kw, I_ext in ((dict(t_dur=1, t_max=30), 0.0), (dict(t_dur=40, t_max=60), 10.0), (dict(t_dur=40, t_max=60, g_Na=40), 10.0)):
+        pk = hh(**kw)["first_peak"]
+        gna = kw.get("g_Na", 120) * pk["m"] ** 3 * pk["h"]
+        gk = 36 * pk["n"] ** 4
+        v_avg = (gna * E_NA + gk * E_K + 0.3 * E_L + I_ext) / (gna + gk + 0.3)
+        assert near(pk["V"], v_avg, 0.2), (kw, pk["V"], v_avg)
+    pk = hh(t_dur=1, t_max=30)["first_peak"]
+    assert near(120 * pk["m"] ** 3 * pk["h"], 29, 0.5) and near(36 * pk["n"] ** 4, 2.5, 0.1)
+    # さらに下げると「ついには発火しなくなる」
+    assert hh(t_dur=40, t_max=60, g_Na=30)["count"] == 0
 
     # 実験 3：K コンダクタンス（1 ms の刺激と 190 ms の刺激）
     k18, k36, k72 = (hh(t_dur=1, t_max=40, g_K=g) for g in (18, 36, 72))
@@ -52,22 +66,61 @@ def test_hh_claims():
     assert k72["count"] == 0
     r18, r36 = (hh(t_dur=190, t_max=200, g_K=g)["rate_hz"] for g in (18, 36))
     assert near(r18, 86, 1) and near(r36, 68, 1)
+    # ḡ_K 72：閾値は約 13 μA/cm²、静止電位は約 −67.3 mV に下がる（刺激前の 10 ms で到達）
+    assert near(thr(t_on=10, t_dur=1, t_max=50, g_K=72)["threshold"], 13, 0.1)
+    rest72 = js("hh", {**HH_DEFAULTS, "I_amp": 0, "g_K": 72, "t_max": 300}, 5)["V"]
+    assert near(rest72[-1], -67.3, 0.05) and near(rest72[2], -67.3, 0.1)  # 末尾と t = 10 ms
 
-    # 実験 4：f-I（490 ms の刺激）
+    # 実験 4：f-I（490 ms の刺激）。反復発火の境目は約 6.26 μA/cm²（約 49 Hz）
     long = lambda I: hh(I_amp=I, t_dur=490, t_max=500)
-    assert long(6)["count"] <= 2
-    assert near(long(6.5)["rate_hz"], 55, 1)
+    assert long(6)["count"] == 2 and long(6.2)["count"] == 3 and long(6.2)["rate_hz"] is None
+    assert near(long(6.3)["rate_hz"], 52, 1) and near(long(6.5)["rate_hz"], 55, 1)
+    lo, hi = 6.2, 6.3
+    while hi - lo > 0.002:
+        mid = (lo + hi) / 2
+        if long(mid)["rate_hz"] is not None:
+            hi = mid
+        else:
+            lo = mid
+    assert near(hi, 6.26, 0.01) and near(long(hi)["rate_hz"], 49, 1.5)
     assert near(long(10)["rate_hz"], 68, 1) and near(long(20)["rate_hz"], 86, 1) and near(long(40)["rate_hz"], 109, 1)
 
     # 実験 5：各電流（1 ms の刺激、計算 30 ms）
     c = hh(t_dur=1, t_max=30)
-    assert near(c["I_Na_min"], -790, 20) and near(c["I_K_max"], 840, 20)
+    assert near(c["I_Na_min"], -790, 5) and near(c["I_K_max"], 820, 5)
     lo, hi = c["I_L_range"]
     assert near(lo, -6, 1) and near(hi, 28, 1.5)
+    pk = c["first_peak"]
+    assert near(pk["m"], 0.9, 0.01)  # 「m が約 0.9 まで開いていても」
+    # Na 電流は立ち上がりで約 −425 → 頂点付近で約 −310 に弱まる → 再分極中に約 −790
+    ext = c["I_Na_extrema"]
+    assert len(ext) == 3
+    assert near(ext[0]["I_Na"], -425, 5) and ext[0]["t"] < pk["t"]
+    assert near(ext[1]["I_Na"], -310, 5) and abs(ext[1]["t"] - pk["t"]) < 0.1
+    assert ext[2]["I_Na"] == c["I_Na_min"] and near(ext[2]["t"] - pk["t"], 0.8, 0.1) and near(ext[2]["V"], 0, 5)
+    assert abs(c["I_K_max_t"] - c["I_Na_min_t"]) < 0.05  # K 電流の最大は「ほぼ同時」
+
+    # 実験 1 の考察：閾値付近の遅れと中間的な応答（二分法で閾値を 1e-12 まで詰める）
+    one = lambda I: hh(I_amp=I, t_dur=1, t_max=50)
+    lo, hi = 6.90, 6.95
+    while hi - lo > 1e-12:
+        mid = (lo + hi) / 2
+        if one(mid)["max_V"] > 0:
+            hi = mid
+        else:
+            lo = mid
+    assert near(one(10)["spikes"][0]["time"] - 10, 2.3, 0.05)
+    assert near(one(lo + 1e-3)["spikes"][0]["time"] - 10, 7.4, 0.1)
+    assert near(one(lo + 1e-7)["max_V"], 15, 2)  # 頂点が中間的な値
+    assert one(lo - 1e-7)["max_V"] < -40
+    peaks = [one(lo + d)["max_V"] for d in (1e-9, 1e-7, 1e-5, 1e-3)]
+    assert peaks == sorted(peaks)  # 頂点の高さは電流に対して連続的に（単調に）変わる
 
     # 標準的な実験例
-    assert hh(I_amp=2, t_dur=80, t_max=100)["count"] == 0
-    assert hh(I_amp=-5, t_on=5, t_dur=20, t_max=60)["count"] >= 1
+    sub = hh(I_amp=2, t_dur=80, t_max=100)
+    assert sub["count"] == 0 and near(sub["max_V"], -60, 1)  # 「少し上がって落ち着く」
+    reb = hh(I_amp=-5, t_on=5, t_dur=20, t_max=60)
+    assert reb["count"] == 1 and 25 < reb["spikes"][0]["time"] < 35  # 解放の「直後」に 1 回
 
 
 def test_lif_claims():
