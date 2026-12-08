@@ -1,0 +1,60 @@
+id: ec
+name: 電子工学・制御工学
+short: 電子・制御
+track: hw
+description: >-
+  神経信号を取得するアナログ・デジタル回路、低雑音・低消費電力の設計、無線通信、
+  そして外部機器を動かすための制御理論とロボティクスを扱う。
+depends_on: []
+chapters:
+  - id: ec.semiconductor
+    number: 1
+    title: 半導体デバイス
+    level: ub
+    topics: [pn 接合, MOSFET, 雑音の物理]
+  - id: ec.digital
+    number: 2
+    title: デジタル回路
+    level: ub
+    topics: [論理回路, 順序回路, マイコン]
+  - id: ec.analog
+    number: 3
+    title: アナログ回路
+    level: ua
+    topics: [増幅回路, 演算増幅器, 周波数特性]
+    prerequisites: [ec.semiconductor]
+  - id: ec.adc
+    number: 4
+    title: ADC・DAC
+    level: ua
+    topics: [量子化, 逐次比較型, デルタシグマ型]
+    prerequisites: [ec.analog, ec.digital]
+  - id: ec.lna
+    number: 5
+    title: 低雑音増幅器
+    level: gr
+    topics: [熱雑音, 1/f 雑音, チョッパ安定化]
+    prerequisites: [ec.analog]
+  - id: ec.lowpower
+    number: 6
+    title: 低消費電力設計
+    level: gr
+    topics: [弱反転領域, 電力と雑音のトレードオフ]
+    prerequisites: [ec.lna]
+  - id: ec.wireless
+    number: 7
+    title: 無線通信
+    level: ua
+    topics: [変調, 無線電力伝送, 通信帯域]
+    prerequisites: [ec.analog]
+  - id: ec.control
+    number: 8
+    title: 制御理論とフィードバック制御
+    level: ua
+    topics: [伝達関数, 安定性, PID 制御, 状態空間法]
+  - id: ec.robotics
+    number: 9
+    title: ロボティクス
+    level: gr
+    topics: [順運動学・逆運動学, 軌道生成, 力制御]
+    prerequisites: [ec.control]

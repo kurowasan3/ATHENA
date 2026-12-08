@@ -1,0 +1,74 @@
+id: ml
+name: 機械学習・AI
+short: 機械学習
+track: data
+description: >-
+  古典的な統計的学習から深層学習・強化学習までを扱い、
+  最終的に神経信号から運動・意図・発話を推定する手法につなげる。
+depends_on: [sp]
+chapters:
+  - id: ml.linear
+    number: 1
+    title: 線形回帰とロジスティック回帰
+    level: ub
+    topics: [最小二乗法, 正則化, ロジスティック回帰, 最尤推定]
+  - id: ml.svm
+    number: 2
+    title: SVM とカーネル法
+    level: ua
+    topics: [マージン最大化, 双対問題, カーネル法]
+    prerequisites: [ml.linear]
+  - id: ml.trees
+    number: 3
+    title: 決定木とアンサンブル学習
+    level: ua
+    topics: [決定木, ランダムフォレスト, 勾配ブースティング]
+    prerequisites: [ml.linear]
+  - id: ml.nn
+    number: 4
+    title: ニューラルネットワークと誤差逆伝播
+    level: ua
+    topics: [多層パーセプトロン, 誤差逆伝播, 最適化手法]
+    prerequisites: [ml.linear]
+  - id: ml.cnn
+    number: 5
+    title: CNN
+    level: ua
+    topics: [畳み込み層, 時系列への 1 次元 CNN]
+    prerequisites: [ml.nn]
+  - id: ml.rnn
+    number: 6
+    title: RNN・LSTM・GRU
+    level: gr
+    topics: [再帰型ネットワーク, 勾配消失, LSTM, GRU]
+    prerequisites: [ml.nn]
+  - id: ml.transformer
+    number: 7
+    title: Transformer
+    level: gr
+    topics: [注意機構, 位置符号化, 系列モデリング]
+    prerequisites: [ml.rnn]
+  - id: ml.ssl
+    number: 8
+    title: 自己教師あり学習
+    level: gr
+    topics: [対照学習, マスク予測, 事前学習と転移]
+    prerequisites: [ml.transformer]
+  - id: ml.forecast
+    number: 9
+    title: 時系列予測
+    level: gr
+    topics: [状態空間モデル, 深層時系列モデル, 評価方法]
+    prerequisites: [ml.rnn]
+  - id: ml.rl
+    number: 10
+    title: 強化学習
+    level: gr
+    topics: [マルコフ決定過程, 価値関数, 方策勾配]
+    prerequisites: [ml.nn]
+  - id: ml.neuraldecode
+    number: 11
+    title: 神経信号からの運動・意図・発話推定
+    level: rs
+    topics: [運動デコーダ, 発話デコーダ, 閉ループでの適応]
+    prerequisites: [ml.forecast, ml.transformer]

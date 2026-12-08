@@ -1,0 +1,134 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import { href } from '../lib/url.mjs';
+import { getSite } from '../lib/content/index.mjs';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = '物理学・神経科学・医学・AI・電子工学を統合して学ぶための学習環境' } = Astro.props;
+const site = getSite();
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const rel = path.startsWith(base) ? path.slice(base.length) || '/' : path;
+const current = (p: string) => (p === '/' ? rel === '/' : rel === p || rel.startsWith(p + '/')) ? 'page' : undefined;
+const fieldsCurrent = rel.startsWith('/fields') || rel.startsWith('/lectures');
+
+// ナビゲーションには実装済みの画面だけを出す（未実装の画面は出さない：設計書 3 章）
+const nav = [
+  { path: '/', label: 'ダッシュボード' },
+  { path: '/roadmap', label: '学習ロードマップ' },
+  { path: '/library', label: '教材ライブラリ' },
+  { path: '/account', label: 'アカウントと同期' },
+];
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title === 'ATHENA' ? title : `${title} | ATHENA`}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f6f5f1" />
+    <link rel="manifest" href={href('/manifest.webmanifest')} />
+    <link rel="icon" href={href('/icon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={href('/icon-192.png')} />
+    <script is:inline>
+      (() => {
+        let t = 'system';
+        try { t = localStorage.getItem('athena.theme') || 'system'; } catch {}
+        const dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+  </head>
+  <body data-base={base}>
+    <div class="shell">
+      <aside class="sidebar" aria-label="メインメニュー">
+        <a class="brand" href={href('/')}><strong>ATHENA</strong><span>neurotech learning</span></a>
+        <ul class="nav">
+          <li><a href={href('/')} aria-current={current('/')}>ダッシュボード</a></li>
+          <li><a href={href('/roadmap')} aria-current={current('/roadmap')}>学習ロードマップ</a></li>
+        </ul>
+        <p class="nav-label">分野別の学習</p>
+        <ul class="nav nav-sub">
+          {site.fields.map((f) => (
+            <li><a href={href(`/fields/${f.id}`)} aria-current={current(`/fields/${f.id}`)}>{f.short}</a></li>
+          ))}
+        </ul>
+        <ul class="nav">
+          {nav.slice(2).map((n) => (
+            <li><a href={href(n.path)} aria-current={current(n.path)}>{n.label}</a></li>
+          ))}
+        </ul>
+        <p class="sidebar-foot">Phase 1（学習基盤）。演習・論文・シミュレーション・研究プロジェクトは準備中。</p>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <a class="brand-mobile" href={href('/')}>ATHENA</a>
+          <span id="sync-indicator" class="muted small"></span>
+          <button type="button" id="theme-toggle" aria-label="表示の明暗を切り替える">明暗</button>
+        </div>
+        {site.includeDrafts && (
+          <div class="draft-banner" role="note">
+            下書き表示モード：検証レベル L0（未検証）の教材も表示しています。公開ビルドには含まれません。
+          </div>
+        )}
+        <main class="content-width">
+          <slot />
+        </main>
+      </div>
+    </div>
+    <nav class="tabbar" aria-label="メインメニュー">
+      <a href={href('/')} aria-current={current('/')}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ホーム
+      </a>
+      <a href={href('/roadmap')} aria-current={current('/roadmap')}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 8l3.5 7.5M16.5 8L13 15.5"/></svg>ロードマップ
+      </a>
+      <a href={href('/fields/mn')} aria-current={fieldsCurrent ? 'page' : undefined}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>学習
+      </a>
+      <a href={href('/library')} aria-current={current('/library')}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 3h4v18H5zM10 3h4v18h-4zM15.5 4.5l3.8-1 3.2 17-3.8 1z"/></svg>ライブラリ
+      </a>
+      <a href={href('/account')} aria-current={current('/account')}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>アカウント
+      </a>
+    </nav>
+    <script>
+      import { syncProgress } from '../scripts/progress.js';
+      import { isSyncConfigured } from '../scripts/supabase.js';
+
+      const order = ['system', 'light', 'dark'];
+      const labels: Record<string, string> = { system: '明暗：自動', light: '明暗：明', dark: '明暗：暗' };
+      const btn = document.getElementById('theme-toggle')!;
+      const read = () => { try { return localStorage.getItem('athena.theme') || 'system'; } catch { return 'system'; } };
+      const apply = (t: string) => {
+        const dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        btn.textContent = labels[t];
+      };
+      apply(read());
+      btn.addEventListener('click', () => {
+        const next = order[(order.indexOf(read()) + 1) % order.length];
+        try { localStorage.setItem('athena.theme', next); } catch {}
+        apply(next);
+      });
+
+      const indicator = document.getElementById('sync-indicator')!;
+      if (!navigator.onLine) indicator.textContent = 'オフライン';
+      window.addEventListener('offline', () => { indicator.textContent = 'オフライン'; });
+      window.addEventListener('online', () => { indicator.textContent = ''; });
+      if (isSyncConfigured) syncProgress().catch(() => {});
+
+      // オフライン閲覧（PWA）：開発サーバーでは登録しない
+      if ('serviceWorker' in navigator && import.meta.env.PROD) {
+        const base = document.body.dataset.base || '';
+        navigator.serviceWorker.register(`${base}/sw.js`, { scope: `${base}/` }).catch(() => {});
+      }
+    </script>
+  </body>
+</html>

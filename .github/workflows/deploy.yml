@@ -1,0 +1,54 @@
+# main への push で公開ビルドを作り、GitHub Pages に配信する。
+# 事前にリポジトリの Settings → Pages → Source を「GitHub Actions」にしておく。
+# Supabase の接続先はリポジトリの Variables（Settings → Secrets and variables → Actions → Variables）に置く：
+#   PUBLIC_SUPABASE_URL / PUBLIC_SUPABASE_ANON_KEY（ATHENA 専用プロジェクトのもの。未設定なら同期なしで動く）
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: npm ci
+      - run: npm run validate
+      - name: 公開ビルド（検証レベル L1 以上の教材だけ）
+        run: npx astro build
+        env:
+          ATHENA_SITE: ${{ steps.pages.outputs.origin }}
+          ATHENA_BASE: ${{ steps.pages.outputs.base_path }}
+          PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
+          PUBLIC_SUPABASE_ANON_KEY: ${{ vars.PUBLIC_SUPABASE_ANON_KEY }}
+      - run: node scripts/check-public-build.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

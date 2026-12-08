@@ -1,0 +1,29 @@
+id: p.mn.membrane.0001
+type: calculation
+difficulty: 2
+level: ub
+concepts: [mn.nernst]
+statement: |
+  37 °C で、細胞内の K⁺ 濃度が 140 mM、細胞外が 5 mM のとき、K⁺ のネルンスト電位 $E_\mathrm{K}$ を mV 単位で求めよ。
+  ただし $R = 8.314$ J/(mol·K)、$F = 96485$ C/mol とする。
+answer:
+  kind: numeric
+  value: -89.06
+  unit: mV
+  tolerance: 0.5
+solution: |
+  $RT/F = 8.314 \times 310.15 / 96485 \approx 26.73$ mV である。$z = 1$ なので
+
+  $$
+  E_\mathrm{K} = 26.73\,\ln\frac{5}{140} \approx 26.73 \times (-3.332) \approx -89.1\ \mathrm{mV}
+  $$
+lectures: [mn.membrane.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/mn/test_problems.py::test_p_mn_membrane_0001

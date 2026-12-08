@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="アカウントと同期">
+  <h1>アカウントと同期</h1>
+  <p>学習の記録はいつもこの端末に保存される。ログインすると、ATHENA 専用のデータベースに同じ記録を保存し、他の端末と同期できる。ログインはメールに届く 6 桁のコードで行い、パスワードは使わない。</p>
+
+  <section class="card" id="not-configured" hidden>
+    <h3>同期は未設定</h3>
+    <p class="small">このサイトには同期用のデータベースが設定されていないため、記録はこの端末にだけ保存される。設定方法は リポジトリの <code>docs/supabase-setup.md</code> を参照。</p>
+  </section>
+
+  <section class="card" id="signed-out" hidden>
+    <h3>ログイン</h3>
+    <form id="email-form">
+      <label for="email" class="small">メールアドレス</label><br />
+      <input type="email" id="email" name="email" required autocomplete="email" />
+      <button type="submit" class="primary">コードを送る</button>
+    </form>
+    <form id="code-form" hidden style="margin-top:.8rem">
+      <label for="code" class="small">メールに届いた 6 桁のコード</label><br />
+      <input type="text" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required />
+      <button type="submit" class="primary">ログイン</button>
+    </form>
+    <p class="small muted" id="auth-msg" role="status"></p>
+  </section>
+
+  <section class="card" id="signed-in" hidden>
+    <h3>ログイン中</h3>
+    <p><span id="user-email"></span></p>
+    <p>
+      <button type="button" class="primary" id="sync-now">今すぐ同期</button>
+      <button type="button" id="sign-out">ログアウト</button>
+    </p>
+    <p class="small muted" id="sync-msg" role="status"></p>
+  </section>
+
+  <h2>この端末の記録</h2>
+  <p class="small" id="local-summary"></p>
+  <p>
+    <button type="button" id="export">記録を書き出す（JSON）</button>
+    <button type="button" id="clear">この端末の記録を消す</button>
+  </p>
+  <p class="small muted" id="local-msg" role="status"></p>
+  <p class="small muted">ログイン中に消した場合でも、データベース側の記録は残り、次の同期で戻る。</p>
+</Base>
+
+<script>
+  import { supabase } from '../scripts/supabase.js';
+  import { getProgress, syncProgress, onProgressChange } from '../scripts/progress.js';
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const SYNC_MSG: Record<string, string> = {
+    'not-configured': '同期は未設定。',
+    'signed-out': 'ログインしていない。',
+    offline: 'オフラインのため同期できない。オンラインに戻ると自動で同期する。',
+  };
+
+  async function refresh() {
+    if (!supabase) {
+      $('not-configured').hidden = false;
+      return;
+    }
+    const { data: { session } } = await supabase.auth.getSession();
+    $('signed-in').hidden = !session;
+    $('signed-out').hidden = Boolean(session);
+    if (session) $('user-email').textContent = session.user.email ?? '';
+  }
+
+  let pendingEmail = '';
+  $('email-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!supabase) return;
+    pendingEmail = (($('email') as HTMLInputElement).value || '').trim();
+    $('auth-msg').textContent = '送信中…';
+    const { error } = await supabase.auth.signInWithOtp({ email: pendingEmail, options: { shouldCreateUser: true } });
+    if (error) {
+      $('auth-msg').textContent = `送信できなかった：${error.message}`;
+      return;
+    }
+    $('auth-msg').textContent = `${pendingEmail} にコードを送った。数分たっても届かなければ迷惑メールも確認する。`;
+    $('code-form').hidden = false;
+    ($('code') as HTMLInputElement).focus();
+  });
+
+  $('code-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!supabase) return;
+    const token = (($('code') as HTMLInputElement).value || '').trim();
+    const { error } = await supabase.auth.verifyOtp({ email: pendingEmail, token, type: 'email' });
+    if (error) {
+      $('auth-msg').textContent = `ログインできなかった：${error.message}`;
+      return;
+    }
+    $('auth-msg').textContent = '';
+    await refresh();
+    const r = await syncProgress();
+    $('sync-msg').textContent = r.status === 'synced' ? `同期した（${r.count} 件）。` : SYNC_MSG[r.status] ?? `同期に失敗：${(r as any).message ?? ''}`;
+  });
+
+  $('sync-now').addEventListener('click', async () => {
+    $('sync-msg').textContent = '同期中…';
+    const r = await syncProgress();
+    $('sync-msg').textContent = r.status === 'synced' ? `同期した（${r.count} 件）。` : SYNC_MSG[r.status] ?? `同期に失敗：${(r as any).message ?? ''}`;
+  });
+
+  $('sign-out').addEventListener('click', async () => {
+    await supabase?.auth.signOut();
+    await refresh();
+  });
+
+  const summary = () => {
+    const p = getProgress();
+    const vals = Object.values(p) as any[];
+    $('local-summary').textContent = `講義 ${vals.length} 項の記録（読了 ${vals.filter((v) => v.status === 'read').length}・読書中 ${vals.filter((v) => v.status === 'reading').length}）`;
+  };
+  onProgressChange(summary);
+  summary();
+
+  $('export').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), lecture_progress: getProgress() }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `athena-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  let armed = false;
+  $('clear').addEventListener('click', () => {
+    if (!armed) {
+      armed = true;
+      $('clear').textContent = 'もう一度押すと消す';
+      $('local-msg').textContent = '消した記録は元に戻せない（ログイン中ならデータベース側から戻る）。';
+      setTimeout(() => { armed = false; $('clear').textContent = 'この端末の記録を消す'; $('local-msg').textContent = ''; }, 5000);
+      return;
+    }
+    try { localStorage.removeItem('athena.progress.v1'); } catch {}
+    armed = false;
+    $('clear').textContent = 'この端末の記録を消す';
+    $('local-msg').textContent = '消した。';
+    window.dispatchEvent(new CustomEvent('athena:progress', { detail: {} }));
+  });
+
+  supabase?.auth.onAuthStateChange(() => { refresh(); });
+  refresh();
+</script>

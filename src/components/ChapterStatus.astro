@@ -1,0 +1,8 @@
+---
+// 章の状態。published：公開中（L1 以上の講義あり）/ draft：下書きのみ（手元の表示モードでだけ見える）/ planned：準備中
+interface Props { status: 'published' | 'draft' | 'planned' }
+const { status } = Astro.props;
+const LABEL = { published: '公開中', draft: '下書き', planned: '準備中' };
+const CLASS = { published: 'badge-L1', draft: 'badge-L0', planned: 'badge-planned' };
+---
+<span class={`badge ${CLASS[status]}`}>{LABEL[status]}</span>

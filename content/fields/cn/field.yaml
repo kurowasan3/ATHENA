@@ -1,0 +1,67 @@
+id: cn
+name: 神経内科学・脳神経外科学
+short: 神経内科・脳外科
+track: bio
+description: >-
+  主要な神経疾患と脳神経外科手術、臨床ニーズ、医療倫理・医療機器規制を扱う。
+  すべて教育目的の内容であり、診断や治療の助言ではない。
+depends_on: [na]
+chapters:
+  - id: cn.exam
+    number: 1
+    title: 神経学的診察と局在診断
+    level: ua
+    topics: [神経学的診察, 局在診断の考え方]
+  - id: cn.stroke
+    number: 2
+    title: 脳卒中
+    level: ua
+    topics: [脳梗塞, 脳出血, リハビリテーション]
+    prerequisites: [cn.exam]
+  - id: cn.movement
+    number: 3
+    title: パーキンソン病と運動異常症
+    level: ua
+    topics: [パーキンソン病, 振戦, 基底核の病態]
+    prerequisites: [cn.exam]
+  - id: cn.als
+    number: 4
+    title: ALS と神経筋疾患
+    level: ua
+    topics: [筋萎縮性側索硬化症, 神経筋疾患]
+    prerequisites: [cn.exam]
+  - id: cn.epilepsy
+    number: 5
+    title: てんかん
+    level: ua
+    topics: [発作の分類, 脳波, 外科治療]
+    prerequisites: [cn.exam]
+  - id: cn.sci
+    number: 6
+    title: 脊髄損傷
+    level: ua
+    topics: [損傷レベルと機能障害, 機能回復]
+    prerequisites: [cn.exam]
+  - id: cn.tumor
+    number: 7
+    title: 脳腫瘍
+    level: ua
+    topics: [脳腫瘍の分類, 治療の概要]
+    prerequisites: [cn.exam]
+  - id: cn.neurosurgery
+    number: 8
+    title: 脳神経外科手術と機能的脳神経外科
+    level: gr
+    topics: [開頭手術, 定位脳手術, 脳深部刺激療法]
+    prerequisites: [cn.movement, cn.epilepsy]
+  - id: cn.ethics
+    number: 9
+    title: 医療倫理・医療機器規制・臨床研究
+    level: gr
+    topics: [研究倫理, インフォームド・コンセント, 医療機器規制, 臨床試験]
+  - id: cn.needs
+    number: 10
+    title: 神経機能の回復・補助と臨床ニーズ
+    level: rs
+    topics: [神経補綴, 未充足の臨床ニーズ]
+    prerequisites: [cn.stroke, cn.als, cn.sci, cn.ethics]

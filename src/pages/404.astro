@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url.mjs';
+---
+<Base title="ページが見つからない">
+  <h1>ページが見つからない</h1>
+  <p>このページは存在しないか、まだ公開されていない（検証待ちの講義や準備中の機能など）。</p>
+  <p><a href={href('/')}>ダッシュボードへ戻る</a> ／ <a href={href('/roadmap')}>学習ロードマップ</a></p>
+</Base>

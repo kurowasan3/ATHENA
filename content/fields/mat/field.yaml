@@ -1,0 +1,48 @@
+id: mat
+name: 材料科学・生体材料
+short: 材料・生体材料
+track: hw
+description: >-
+  電極に使う材料の電気化学的性質と、生体内で長期間使うための生体適合性・劣化・組織反応を扱う。
+depends_on: []
+chapters:
+  - id: mat.electrochem
+    number: 1
+    title: 電気化学の基礎
+    level: ub
+    topics: [電極反応, 電気二重層, ファラデー過程と非ファラデー過程]
+  - id: mat.electrodes
+    number: 2
+    title: 電極材料
+    level: ua
+    topics: [白金・イリジウム酸化物, 導電性高分子, 炭素材料]
+    prerequisites: [mat.electrochem]
+  - id: mat.biocompat
+    number: 3
+    title: 生体適合性
+    level: ua
+    topics: [生体適合性の評価, 機械的不整合]
+  - id: mat.corrosion
+    number: 4
+    title: 腐食・劣化
+    level: ua
+    topics: [腐食機構, 絶縁膜の劣化, 加速劣化試験]
+    prerequisites: [mat.electrochem]
+  - id: mat.tissue
+    number: 5
+    title: 組織反応と炎症
+    level: gr
+    topics: [異物反応, グリア瘢痕, 炎症]
+    prerequisites: [mat.biocompat]
+  - id: mat.surface
+    number: 6
+    title: 表面処理・コーティング
+    level: gr
+    topics: [表面改質, 生体活性コーティング]
+    prerequisites: [mat.electrodes, mat.tissue]
+  - id: mat.chronic
+    number: 7
+    title: 長期埋植の課題
+    level: rs
+    topics: [信号品質の経時劣化, 長期安定性の研究動向]
+    prerequisites: [mat.corrosion, mat.tissue]

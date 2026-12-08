@@ -1,0 +1,47 @@
+{
+  "name": "athena",
+  "version": "0.1.0",
+  "description": "ATHENA: ニューロテクノロジー統合学習プラットフォーム",
+  "scripts": {
+    "dev": "astro dev",
+    "validate": "node scripts/validate-content.mjs",
+    "build": "node scripts/validate-content.mjs && astro build",
+    "build:drafts": "node scripts/validate-content.mjs && ATHENA_INCLUDE_DRAFTS=1 astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "check:math": "python3 -m pytest checks -q"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kurowasan3/athena.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kurowasan3/athena/issues"
+  },
+  "homepage": "https://github.com/kurowasan3/athena#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "astro": "^7.4.14",
+    "hast-util-to-html": "^9.0.7",
+    "hast-util-to-string": "^3.0.1",
+    "js-yaml": "^5.5.1",
+    "katex": "^0.19.1",
+    "rehype-katex": "^7.0.1",
+    "rehype-raw": "^7.0.0",
+    "rehype-stringify": "^10.0.1",
+    "remark-directive": "^4.0.0",
+    "remark-math": "^6.0.0",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

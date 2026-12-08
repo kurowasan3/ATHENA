@@ -1,0 +1,45 @@
+# 教材データの検証・数式の検算・単体テスト・ビルド。push と pull request で実行する。
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  content-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 教材データの検証（形式・ID 規約・参照切れ・検証レベル・数式の描画）
+        run: npm run validate
+      - name: 単体テスト
+        run: npm test
+      - name: 公開ビルド（L1 以上だけ）
+        run: npx astro build
+      - name: 公開ビルドに下書きが含まれていないことの確認
+        run: node scripts/check-public-build.mjs
+      - name: 下書き表示ビルド（L0 も含めて描画できること）
+        run: npx astro build
+        env:
+          ATHENA_INCLUDE_DRAFTS: '1'
+
+  math-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: checks/requirements.txt
+      - run: pip install -r checks/requirements.txt
+      - name: 自動検算（SymPy・SciPy）と講義の実装例の実行
+        run: python -m pytest checks -q

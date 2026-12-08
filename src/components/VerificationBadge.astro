@@ -1,0 +1,32 @@
+---
+// 検証状態バッジ（設計書 6 章の L0〜L3）
+interface Props {
+  verification: {
+    level: 'L0' | 'L1' | 'L2' | 'L3';
+    checks?: string[];
+    reviewed_by?: string;
+    checked_on?: string;
+    sources?: { ref: string; loc: string }[];
+    expert_review?: { by: string; date: string };
+  };
+  detailed?: boolean;
+}
+const { verification: v, detailed = false } = Astro.props;
+const LABEL = {
+  L0: '下書き・未検証',
+  L1: '検算済み',
+  L2: '出典照合済み',
+  L3: '専門家レビュー済み',
+};
+const parts = [];
+if (v.checks?.length) parts.push(`自動検算 ${v.checks.length} 件`);
+if (v.reviewed_by) parts.push(`通読：${v.reviewed_by}`);
+if (v.checked_on) parts.push(`確認日 ${v.checked_on}`);
+if (v.sources?.length) parts.push(`照合先 ${v.sources.length} 件`);
+if (v.expert_review) parts.push(`レビュー：${v.expert_review.by}（${v.expert_review.date}）`);
+const detail = parts.join('・');
+---
+<span class={`badge badge-${v.level}`} title={detail || undefined}>
+  {v.level} {LABEL[v.level]}
+</span>
+{detailed && detail && <span class="small muted">{detail}</span>}

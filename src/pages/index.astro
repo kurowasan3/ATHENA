@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import { getSite } from '../lib/content/index.mjs';
+import { href } from '../lib/url.mjs';
+
+const site = getSite();
+const lectures = site.publishedLectures.map((l) => ({
+  id: l.id,
+  title: l.title,
+  field: l.field,
+  chapter: site.byId.chapter.get(l.chapter).number,
+  chapterTitle: site.byId.chapter.get(l.chapter).title,
+}));
+const drafts = site.lectures.filter((l) => l.verification.level === 'L0').length;
+const verified = site.lectures.filter((l) => l.verification.level !== 'L0').length;
+const fieldNames = Object.fromEntries(site.fields.map((f) => [f.id, f.short]));
+---
+<Base title="ATHENA">
+  <h1>ダッシュボード</h1>
+  <p class="muted">学部基礎から研究レベルまで、ニューロテクノロジーに必要な分野を体系的に学ぶための学習環境。</p>
+
+  <div class="cards" style="margin-top:1.2rem">
+    <section class="card" aria-labelledby="continue-h">
+      <h3 id="continue-h">続きから読む</h3>
+      <div id="continue"><p class="muted small">まだ読み始めた講義はない。</p></div>
+    </section>
+    <section class="card" aria-labelledby="next-h">
+      <h3 id="next-h">次の講義（章の順）</h3>
+      <div id="next">
+        {lectures.length === 0 ? <p class="planned-note">公開中の講義はまだない。講義は検証レベル L1 以上になると公開される。</p> : <p class="muted small">読み込み中</p>}
+      </div>
+    </section>
+    <section class="card" aria-labelledby="review-h">
+      <h3 id="review-h">今日の復習</h3>
+      <p class="planned-note">準備中（Phase 2：問題演習と復習スケジュール）</p>
+    </section>
+    <section class="card" aria-labelledby="papers-h">
+      <h3 id="papers-h">新着論文</h3>
+      <p class="planned-note">準備中（Phase 3：論文の定期収集）</p>
+    </section>
+  </div>
+
+  <h2 class="section-title">学習の記録</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="stat" id="stat-read">0</div>
+      <div class="small muted">読了した講義（閲覧できる {lectures.length} 項のうち）</div>
+    </div>
+    <div class="card">
+      <div class="stat" id="stat-reading">0</div>
+      <div class="small muted">読書中の講義</div>
+    </div>
+    <div class="card">
+      <div class="small" id="stat-fields"><span class="muted">分野別の読了数はここに表示される。</span></div>
+    </div>
+  </div>
+  <p class="small muted" id="sync-note"></p>
+
+  <h2 class="section-title">教材の公開状況</h2>
+  <div class="card small">
+    <p>公開中の講義 {site.lectures.filter((l) => l.verification.level !== 'L0').length} 項。検証待ちの下書き（L0）{drafts} 項は、人による通読と自動検算を終えて L1 になると公開される。</p>
+    <p class="muted">登録済みの講義は全 {site.lectures.length} 項（うち検証済み {verified} 項）。<a href={href('/roadmap')}>ロードマップ</a>で分野ごとの状況を確認できる。</p>
+  </div>
+
+  <script type="application/json" id="lectures-data" set:html={JSON.stringify({ lectures, fieldNames })} />
+</Base>
+
+<script>
+  import { getProgress, onProgressChange } from '../scripts/progress.js';
+  import { lastReading } from '../lib/progress-merge.mjs';
+  import { isSyncConfigured } from '../scripts/supabase.js';
+
+  const { lectures, fieldNames } = JSON.parse(document.getElementById('lectures-data')!.textContent!);
+  const base = document.body.dataset.base || '';
+  const byId = new Map(lectures.map((l: any) => [l.id, l]));
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+  const show = () => {
+    const p = getProgress();
+    const last = lastReading(p, lectures.map((l: any) => l.id));
+    const cont = document.getElementById('continue')!;
+    if (last) {
+      const l: any = byId.get(last.id);
+      cont.innerHTML = `<p><a href="${base}/lectures/${l.id}?resume=1${last.last_section ? '#' + esc(last.last_section) : ''}">${esc(l.title)}</a></p>
+        <p class="small muted">${esc(fieldNames[l.field])} 第 ${l.chapter} 章 ${esc(l.chapterTitle)}</p>`;
+    }
+    const next = document.getElementById('next')!;
+    if (lectures.length) {
+      const n: any = lectures.find((l: any) => p[l.id]?.status !== 'read');
+      next.innerHTML = n
+        ? `<p><a href="${base}/lectures/${n.id}">${esc(n.title)}</a></p><p class="small muted">${esc(fieldNames[n.field])} 第 ${n.chapter} 章 ${esc(n.chapterTitle)}</p><p class="small muted">解答履歴にもとづく推薦は Phase 2 で追加する。</p>`
+        : '<p>公開中の講義はすべて読了した。</p>';
+    }
+    const read = lectures.filter((l: any) => p[l.id]?.status === 'read');
+    document.getElementById('stat-read')!.textContent = String(read.length);
+    document.getElementById('stat-reading')!.textContent = String(lectures.filter((l: any) => p[l.id]?.status === 'reading').length);
+    const perField: Record<string, [number, number]> = {};
+    for (const l of lectures as any[]) {
+      perField[l.field] ??= [0, 0];
+      perField[l.field][1]++;
+      if (p[l.id]?.status === 'read') perField[l.field][0]++;
+    }
+    const rows = Object.entries(perField).map(([f, [r, t]]) => `${esc(fieldNames[f])}：${r} / ${t}`);
+    if (rows.length) document.getElementById('stat-fields')!.innerHTML = rows.join('<br>');
+  };
+  onProgressChange(show);
+  show();
+
+  let lastSync = null;
+  try { lastSync = localStorage.getItem('athena.lastSync'); } catch {}
+  document.getElementById('sync-note')!.textContent = isSyncConfigured
+    ? (lastSync ? `最終同期：${new Date(lastSync).toLocaleString('ja-JP')}` : '記録はこの端末に保存されている。ログインすると他の端末と同期できる。')
+    : '記録はこの端末にのみ保存されている（同期は未設定）。';
+</script>

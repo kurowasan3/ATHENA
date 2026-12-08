@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import LevelBadge from '../components/LevelBadge.astro';
+import { getSite } from '../lib/content/index.mjs';
+import { LEVELS } from '../lib/content/ids.mjs';
+
+const site = getSite();
+const KIND = {
+  textbook: '教科書',
+  'lecture-notes': '講義資料',
+  'open-course': '公開講義',
+  paper: '論文',
+  repository: 'リポジトリ',
+  dataset: 'データセット',
+  documentation: '技術文書',
+  organization: '学会・研究機関',
+};
+const kinds = Object.keys(KIND).filter((k) => site.references.some((r) => r.kind === k));
+const fieldName = (id: string) => site.byId.field.get(id)?.short ?? id;
+const conceptName = (id: string) => site.byId.concept.get(id)?.title ?? id;
+const refs = [...site.references].sort((a, b) => kinds.indexOf(a.kind) - kinds.indexOf(b.kind) || a.title.localeCompare(b.title));
+---
+<Base title="教材ライブラリ">
+  <h1>教材ライブラリ</h1>
+  <p>講義を書くときの照合先と、自分で読み進めるための教材。書誌（題名・著者・年）を原典で確かめたものに「書誌確認済み」と付けている。公開データセットは Phase 5 で、規約と倫理条件を確認してから登録する。</p>
+
+  <form class="filters" aria-label="絞り込み">
+    <label>分野
+      <select name="field">
+        <option value="">すべて</option>
+        {site.fields.map((f) => <option value={f.id}>{f.short}</option>)}
+      </select>
+    </label>
+    <label>種類
+      <select name="kind">
+        <option value="">すべて</option>
+        {kinds.map((k) => <option value={k}>{KIND[k]}</option>)}
+      </select>
+    </label>
+    <label>レベル
+      <select name="level">
+        <option value="">すべて</option>
+        {Object.entries(LEVELS).map(([k, v]) => <option value={k}>{v}</option>)}
+      </select>
+    </label>
+    <span class="small muted" id="lib-count">{refs.length} 件</span>
+  </form>
+
+  <ul class="list-plain" id="lib">
+    {refs.map((r) => (
+      <li data-fields={r.fields.join(' ')} data-kind={r.kind} data-levels={r.levels.join(' ')}>
+        <div class="meta-row" style="margin:0">
+          <span class="badge badge-level">{KIND[r.kind]}</span>
+          {r.levels.map((lv) => <LevelBadge level={lv} />)}
+          <span>{r.fields.map(fieldName).join('・')}</span>
+          {r.bib_checked ? <span class="badge badge-L2">書誌確認済み</span> : <span class="badge badge-planned">書誌未確認</span>}
+        </div>
+        <div>
+          <strong>{r.url ? <a href={r.url} rel="noopener" target="_blank">{r.title}</a> : r.title}</strong>
+        </div>
+        <div class="small muted">
+          {r.authors?.join(', ')}{r.publisher && ` ／ ${r.publisher}`}{r.year && ` ／ ${r.year}`}
+        </div>
+        {r.prerequisites?.length > 0 && <div class="small">前提：{r.prerequisites.map(conceptName).join('、')}</div>}
+        {r.access && <div class="small">入手：{r.access}</div>}
+        {r.license && <div class="small">利用条件：{r.license}</div>}
+        {r.notes && <div class="small">{r.notes}</div>}
+      </li>
+    ))}
+  </ul>
+  <p id="lib-empty" class="planned-note" hidden>条件に合う教材はまだ登録されていない。</p>
+</Base>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; margin: 1rem 0; font-size: 0.9rem; }
+  .filters select { font: inherit; padding: 0.25rem 0.4rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); margin-left: 0.3rem; }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.filters')!;
+  const items = [...document.querySelectorAll<HTMLElement>('#lib > li')];
+  const apply = () => {
+    const f = new FormData(form);
+    const field = String(f.get('field') || ''), kind = String(f.get('kind') || ''), level = String(f.get('level') || '');
+    let n = 0;
+    for (const li of items) {
+      const ok = (!field || li.dataset.fields!.split(' ').includes(field))
+        && (!kind || li.dataset.kind === kind)
+        && (!level || li.dataset.levels!.split(' ').includes(level));
+      li.hidden = !ok;
+      if (ok) n++;
+    }
+    document.getElementById('lib-count')!.textContent = `${n} 件`;
+    document.getElementById('lib-empty')!.hidden = n > 0;
+  };
+  form.addEventListener('change', apply);
+</script>

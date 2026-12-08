@@ -1,0 +1,35 @@
+id: p.mn.cable.0001
+type: derivation
+difficulty: 2
+level: ub
+concepts: [mn.passive-membrane]
+statement: |
+  受動膜の方程式 $\tau_m \dfrac{dV}{dt} = -(V - E_L) + R_{\mathrm{in}} I$ について、
+  $t<0$ で $V = E_L$、$t \ge 0$ で一定の電流 $I$ を注入したときの $V(t)$ を導出せよ。
+  また、$V$ が定常値までの変化の 90 % に達する時刻を $\tau_m$ で表せ。
+answer:
+  kind: sympy
+  expr: "E_L + R_in*I*(1 - exp(-t/tau_m))"
+  extra: "t_90 = tau_m*log(10)"
+rubric:
+  - 定常解 $R_{\mathrm{in}} I$ を見つけ、ずれが指数関数的に減衰することを示している
+  - 初期条件 $V(0) = E_L$ を使って係数を決めている
+  - $1 - e^{-t/\tau_m} = 0.9$ を解いて $t = \tau_m \ln 10$ を得ている
+solution: |
+  $v = V - E_L - R_{\mathrm{in}} I$ とおくと $\tau_m\,dv/dt = -v$ なので $v = v(0)e^{-t/\tau_m}$、$v(0) = -R_{\mathrm{in}} I$。よって
+
+  $$
+  V(t) = E_L + R_{\mathrm{in}} I\left(1 - e^{-t/\tau_m}\right)
+  $$
+
+  $1 - e^{-t/\tau_m} = 0.9$ より $t = \tau_m \ln 10 \approx 2.30\,\tau_m$。
+lectures: [mn.cable.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/mn/test_problems.py::test_p_mn_cable_0001

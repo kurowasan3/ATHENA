@@ -1,0 +1,62 @@
+id: na
+name: 神経解剖学・神経生理学
+short: 神経解剖・生理
+track: bio
+description: >-
+  脳と脊髄の構造、ニューロンとシナプスの生理、感覚系・運動系の経路を扱う。
+  数理神経科学・神経工学・臨床分野の生物学的な土台になる。
+depends_on: []
+chapters:
+  - id: na.cells
+    number: 1
+    title: 神経細胞とグリア
+    level: ub
+    topics: [ニューロンの形態, グリア細胞, 軸索輸送]
+  - id: na.excitability
+    number: 2
+    title: 膜興奮と活動電位の生理
+    level: ub
+    topics: [静止膜電位, イオンチャネル, 活動電位の伝導, 髄鞘]
+    prerequisites: [na.cells]
+  - id: na.synapse
+    number: 3
+    title: シナプス伝達と神経伝達物質
+    level: ub
+    topics: [化学シナプス, 電気シナプス, 受容体, 神経伝達物質]
+    prerequisites: [na.excitability]
+  - id: na.brain
+    number: 4
+    title: 脳の構造
+    level: ub
+    topics: [大脳皮質, 基底核, 小脳, 視床, 脳幹]
+    prerequisites: [na.cells]
+  - id: na.spinal
+    number: 5
+    title: 脊髄と末梢神経
+    level: ub
+    topics: [脊髄の構造, 反射弓, 末梢神経]
+    prerequisites: [na.brain]
+  - id: na.sensory
+    number: 6
+    title: 感覚系
+    level: ua
+    topics: [体性感覚, 視覚, 聴覚, 感覚の神経経路]
+    prerequisites: [na.brain, na.synapse]
+  - id: na.motor
+    number: 7
+    title: 運動系と運動制御の経路
+    level: ua
+    topics: [一次運動野, 皮質脊髄路, 基底核と小脳の役割]
+    prerequisites: [na.brain, na.spinal]
+  - id: na.plasticity
+    number: 8
+    title: 可塑性と学習の神経基盤
+    level: gr
+    topics: [長期増強, 長期抑圧, 皮質の再編成]
+    prerequisites: [na.synapse]
+  - id: na.circuits
+    number: 9
+    title: 皮質回路と神経振動
+    level: gr
+    topics: [皮質の層構造, 興奮・抑制バランス, 脳波の起源]
+    prerequisites: [na.brain, na.synapse]

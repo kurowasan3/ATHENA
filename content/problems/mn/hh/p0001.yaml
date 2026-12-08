@@ -1,0 +1,27 @@
+id: p.mn.hh.0001
+type: calculation
+difficulty: 3
+level: ua
+concepts: [mn.gating]
+statement: |
+  ゲート変数 $n$ は $\dfrac{dn}{dt} = \alpha_n(1-n) - \beta_n n$ に従う。
+  電位固定で $\alpha_n$、$\beta_n$ が一定のとき、初期値 $n(0) = n_0$ に対する解 $n(t)$ を求めよ。
+answer:
+  kind: sympy
+  expr: "alpha/(alpha + beta) + (n0 - alpha/(alpha + beta))*exp(-(alpha + beta)*t)"
+solution: |
+  $n_\infty = \alpha_n/(\alpha_n+\beta_n)$、$\tau_n = 1/(\alpha_n+\beta_n)$ とおくと $\tau_n\,dn/dt = n_\infty - n$ なので
+
+  $$
+  n(t) = n_\infty + (n_0 - n_\infty)\,e^{-t/\tau_n}
+  $$
+lectures: [mn.hh.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/mn/test_problems.py::test_p_mn_hh_0001

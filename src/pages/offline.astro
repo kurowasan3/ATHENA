@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url.mjs';
+---
+<Base title="オフライン">
+  <h1>オフライン</h1>
+  <p>このページはまだこの端末に保存されていない。オンラインのときに一度開いた講義は、オフラインでも読める。</p>
+  <p><a href={href('/')}>ダッシュボードへ戻る</a></p>
+</Base>

@@ -1,0 +1,86 @@
+id: mn
+name: 数理神経科学
+short: 数理神経
+track: theory
+description: >-
+  ニューロンの発火を物理法則と微分方程式で記述し、単一細胞から神経集団、符号化・デコーディングまでを数理的に扱う。
+  MVP（最初に完成させる範囲）は 1〜6 章。
+depends_on: [na]
+chapters:
+  - id: mn.membrane
+    number: 1
+    title: 神経細胞と膜電位
+    level: ub
+    topics: [イオン濃度勾配, ネルンスト式, GHK 式, 膜の等価回路, 膜容量]
+  - id: mn.cable
+    number: 2
+    title: 受動膜とケーブル理論
+    level: ub
+    topics: [RC 膜, 膜時定数, ケーブル方程式, 長さ定数]
+    prerequisites: [mn.membrane]
+  - id: mn.hh
+    number: 3
+    title: Hodgkin–Huxley モデル
+    level: ua
+    topics: [電位固定法, イオン電流の分離, ゲート変数, HH 方程式, 活動電位と不応期]
+    prerequisites: [mn.membrane, mn.cable]
+  - id: mn.numerics
+    number: 4
+    title: 数値解法
+    level: ua
+    topics: [Euler 法, RK4, 硬い方程式, 刻み幅と精度]
+    prerequisites: [mn.hh]
+  - id: mn.reduced
+    number: 5
+    title: 簡約モデルと相平面解析
+    level: ua
+    topics: [FitzHugh–Nagumo, Morris–Lecar, ヌルクライン, 固定点の安定性]
+    prerequisites: [mn.hh]
+  - id: mn.lif
+    number: 6
+    title: LIF と発火率モデル
+    level: ua
+    topics: [LIF, f-I 曲線, 不応期, 発火率モデル]
+    prerequisites: [mn.cable]
+  - id: mn.spikestats
+    number: 7
+    title: スパイク統計
+    level: ua
+    topics: [ポアソン過程, ISI 分布, CV, Fano 因子]
+    prerequisites: [mn.lif]
+  - id: mn.synapse
+    number: 8
+    title: シナプスと小回路
+    level: gr
+    topics: [シナプス電流モデル, 短期可塑性, 興奮・抑制回路]
+    prerequisites: [mn.hh, mn.lif]
+  - id: mn.bifurcation
+    number: 9
+    title: 分岐理論と興奮性
+    level: gr
+    topics: [Hopf 分岐, SNIC 分岐, クラス I/II 興奮性]
+    prerequisites: [mn.reduced]
+  - id: mn.population
+    number: 10
+    title: 集団ダイナミクス
+    level: gr
+    topics: [Wilson–Cowan, 平均場近似, バランスネットワーク]
+    prerequisites: [mn.lif, mn.synapse]
+  - id: mn.coding
+    number: 11
+    title: 神経符号化と情報
+    level: gr
+    topics: [チューニング曲線, Fisher 情報, 相互情報量]
+    prerequisites: [mn.spikestats]
+  - id: mn.decoding
+    number: 12
+    title: デコーディング
+    level: gr
+    topics: [ベイズ推定, 集団ベクトル, Kalman フィルタ]
+    prerequisites: [mn.coding]
+  - id: mn.frontier
+    number: 13
+    title: 研究の最前線
+    level: rs
+    topics: [低次元ダイナミクス, BCI デコーダ論文の精読と再現]
+    prerequisites: [mn.decoding]

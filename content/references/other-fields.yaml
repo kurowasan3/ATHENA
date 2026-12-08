@@ -1,0 +1,131 @@
+# 数理神経科学以外の分野の主教材（Phase 0 設計書 7 章）。
+# 書誌の版・出版年は、その分野の講義を作り始めるときに原典で確認して bib_checked を true にする。
+- id: ref.kandel-principles
+  kind: textbook
+  title: Principles of Neural Science
+  authors: [Eric R. Kandel ほか]
+  fields: [na]
+  levels: [ub, ua, gr]
+  bib_checked: false
+- id: ref.purves-neuroscience
+  kind: textbook
+  title: Neuroscience
+  authors: [Dale Purves ほか]
+  fields: [na]
+  levels: [ub]
+  bib_checked: false
+- id: ref.oppenheim-schafer
+  kind: textbook
+  title: Discrete-Time Signal Processing
+  authors: [Alan V. Oppenheim, Ronald W. Schafer]
+  fields: [sp]
+  levels: [ua, gr]
+  bib_checked: false
+- id: ref.cover-thomas
+  kind: textbook
+  title: Elements of Information Theory
+  authors: [Thomas M. Cover, Joy A. Thomas]
+  fields: [sp]
+  levels: [ua, gr]
+  bib_checked: false
+- id: ref.cohen-2014
+  kind: textbook
+  title: "Analyzing Neural Time Series Data: Theory and Practice"
+  authors: [Mike X Cohen]
+  publisher: MIT Press
+  fields: [sp]
+  levels: [ub, ua]
+  bib_checked: false
+- id: ref.bishop-prml
+  kind: textbook
+  title: Pattern Recognition and Machine Learning
+  authors: [Christopher M. Bishop]
+  publisher: Springer
+  fields: [ml]
+  levels: [ua, gr]
+  bib_checked: false
+- id: ref.goodfellow-dl
+  kind: textbook
+  title: Deep Learning
+  authors: [Ian Goodfellow, Yoshua Bengio, Aaron Courville]
+  publisher: MIT Press
+  fields: [ml]
+  levels: [gr]
+  bib_checked: false
+- id: ref.sutton-barto
+  kind: textbook
+  title: "Reinforcement Learning: An Introduction"
+  authors: [Richard S. Sutton, Andrew G. Barto]
+  publisher: MIT Press
+  fields: [ml]
+  levels: [gr]
+  bib_checked: false
+- id: ref.wolpaw-bci
+  kind: textbook
+  title: "Brain–Computer Interfaces: Principles and Practice"
+  authors: [Jonathan R. Wolpaw, Elizabeth Winter Wolpaw]
+  publisher: Oxford University Press
+  fields: [ne]
+  levels: [ua, gr]
+  bib_checked: false
+- id: ref.nunez-srinivasan
+  kind: textbook
+  title: "Electric Fields of the Brain: The Neurophysics of EEG"
+  authors: [Paul L. Nunez, Ramesh Srinivasan]
+  publisher: Oxford University Press
+  fields: [ne, sp]
+  levels: [gr]
+  bib_checked: false
+- id: ref.horowitz-hill
+  kind: textbook
+  title: The Art of Electronics
+  authors: [Paul Horowitz, Winfield Hill]
+  publisher: Cambridge University Press
+  fields: [ec]
+  levels: [ub, ua]
+  bib_checked: false
+- id: ref.astrom-murray
+  kind: textbook
+  title: "Feedback Systems: An Introduction for Scientists and Engineers"
+  authors: [Karl Johan Åström, Richard M. Murray]
+  publisher: Princeton University Press
+  fields: [ec]
+  levels: [ua]
+  bib_checked: false
+- id: ref.razavi-cmos
+  kind: textbook
+  title: Design of Analog CMOS Integrated Circuits
+  authors: [Behzad Razavi]
+  publisher: McGraw-Hill
+  fields: [ec]
+  levels: [gr]
+  bib_checked: false
+- id: ref.ratner-biomaterials
+  kind: textbook
+  title: "Biomaterials Science: An Introduction to Materials in Medicine"
+  authors: [Buddy D. Ratner ほか]
+  fields: [mat]
+  levels: [ua]
+  bib_checked: false
+- id: ref.bard-faulkner
+  kind: textbook
+  title: "Electrochemical Methods: Fundamentals and Applications"
+  authors: [Allen J. Bard, Larry R. Faulkner]
+  publisher: Wiley
+  fields: [mat]
+  levels: [gr]
+  bib_checked: false
+- id: ref.adams-victor
+  kind: textbook
+  title: Adams and Victor's Principles of Neurology
+  authors: [Allan H. Ropper ほか]
+  fields: [cn]
+  levels: [ua, gr]
+  bib_checked: false
+- id: ref.greenberg-neurosurgery
+  kind: textbook
+  title: Handbook of Neurosurgery
+  authors: [Mark S. Greenberg]
+  fields: [cn]
+  levels: [gr]
+  bib_checked: false

@@ -1,0 +1,50 @@
+id: ne
+name: 神経工学・生体電子工学
+short: 神経工学
+track: hw
+description: >-
+  EEG・ECoG・微小電極による神経信号の取得、電極と組織の界面、取得回路、神経刺激、
+  埋植型デバイスを扱い、電子工学・材料・信号処理・神経生理を統合する。
+depends_on: [na, ec, mat, sp]
+chapters:
+  - id: ne.recording
+    number: 1
+    title: 神経信号の記録手法
+    level: ua
+    topics: [EEG, ECoG, 微小電極, 空間分解能と侵襲性]
+  - id: ne.interface
+    number: 2
+    title: 電極—組織界面とインピーダンス
+    level: ua
+    topics: [界面の等価回路, インピーダンス分光, 電極雑音]
+    prerequisites: [ne.recording]
+  - id: ne.electrode-design
+    number: 3
+    title: 電極設計
+    level: gr
+    topics: [電極の幾何形状, 多チャネル電極, 柔軟電極]
+    prerequisites: [ne.interface]
+  - id: ne.frontend
+    number: 4
+    title: 神経信号取得回路
+    level: gr
+    topics: [前置増幅, 帯域設計, 多チャネル化]
+    prerequisites: [ne.interface]
+  - id: ne.stimulation
+    number: 5
+    title: 神経刺激
+    level: gr
+    topics: [電気刺激の原理, 電荷注入の安全限界, 刺激波形]
+    prerequisites: [ne.interface]
+  - id: ne.implant
+    number: 6
+    title: 埋植型デバイス
+    level: gr
+    topics: [封止, 無線給電と通信, 発熱]
+    prerequisites: [ne.frontend, ne.stimulation]
+  - id: ne.bci
+    number: 7
+    title: BCI システム統合
+    level: rs
+    topics: [閉ループ BCI, システム設計, 評価指標]
+    prerequisites: [ne.implant]

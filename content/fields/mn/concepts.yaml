@@ -1,0 +1,57 @@
+# 数理神経科学の概念と前提関係。講義の teaches / prerequisites はこの id を参照する。
+- id: mn.ion-gradient
+  title: イオン濃度勾配
+  level: ub
+  prerequisites: [chem.diffusion]
+- id: mn.nernst
+  title: ネルンスト電位
+  level: ub
+  prerequisites: [mn.ion-gradient, phys.boltzmann, phys.electrostatics]
+- id: mn.ghk
+  title: GHK 式と静止膜電位
+  level: ub
+  prerequisites: [mn.nernst, chem.diffusion]
+- id: mn.membrane-capacitance
+  title: 膜の等価回路と膜容量
+  level: ub
+  prerequisites: [mn.nernst, phys.circuits]
+- id: mn.passive-membrane
+  title: 受動膜の応答と膜時定数
+  level: ub
+  prerequisites: [mn.membrane-capacitance, math.linear-ode]
+- id: mn.cable-equation
+  title: ケーブル方程式と長さ定数
+  level: ub
+  prerequisites: [mn.passive-membrane, math.diffusion-pde]
+- id: mn.voltage-clamp
+  title: 電位固定法とイオン電流の分離
+  level: ua
+  prerequisites: [mn.membrane-capacitance]
+- id: mn.gating
+  title: ゲート変数の動力学
+  level: ua
+  prerequisites: [mn.voltage-clamp, math.linear-ode]
+- id: mn.hh-model
+  title: Hodgkin–Huxley 方程式
+  level: ua
+  prerequisites: [mn.gating, mn.passive-membrane]
+- id: mn.action-potential
+  title: 活動電位の生成と不応期
+  level: ua
+  prerequisites: [mn.hh-model]
+- id: mn.numerical-integration
+  title: 神経モデルの数値積分
+  level: ua
+  prerequisites: [mn.hh-model, prog.numerical-ode]
+- id: mn.phase-plane
+  title: 簡約モデルの相平面解析
+  level: ua
+  prerequisites: [mn.hh-model, math.nonlinear-ode]
+- id: mn.lif-model
+  title: LIF モデル
+  level: ua
+  prerequisites: [mn.passive-membrane]
+- id: mn.fi-curve
+  title: f-I 曲線と発火率
+  level: ua
+  prerequisites: [mn.lif-model]

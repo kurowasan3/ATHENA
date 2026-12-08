@@ -1,0 +1,167 @@
+---
+import Base from '../layouts/Base.astro';
+import ChapterStatus from '../components/ChapterStatus.astro';
+import LevelBadge from '../components/LevelBadge.astro';
+import { getSite, chapterStatus } from '../lib/content/index.mjs';
+import { layout } from '../lib/graph.mjs';
+import { href } from '../lib/url.mjs';
+
+const site = getSite();
+const TRACKS = [
+  { id: 'bio', name: '生体・臨床' },
+  { id: 'theory', name: '理論' },
+  { id: 'data', name: 'データ' },
+  { id: 'hw', name: 'ハードウェア' },
+];
+const count = (f, s) => f.chapters.filter((c) => chapterStatus(c) === s).length;
+
+// 数理神経科学の概念グラフ。基礎概念は mn の概念が直接の前提にするものだけを左端に並べる
+// （基礎どうしの前提関係は描かない：線が増えて読みにくくなるため）
+const mnConcepts = site.concepts.filter((c) => c.id.startsWith('mn.'));
+const directFoundations = new Set(mnConcepts.flatMap((c) => c.prerequisites ?? []).filter((p) => !p.startsWith('mn.')));
+const graphNodes = [
+  ...site.concepts.filter((c) => directFoundations.has(c.id)).map((c) => ({ ...c, prerequisites: [] })),
+  ...mnConcepts,
+];
+const g = layout(graphNodes);
+const nodeInfo = graphNodes.map((c) => {
+  const lectures = site.taughtBy.get(c.id) ?? [];
+  const foundation = !c.id.startsWith('mn.');
+  return { ...c, ...g.nodes.get(c.id), lectures, foundation };
+});
+// 長い名前は 2 行に分ける
+const lines = (t: string) => {
+  if (t.length <= 12) return [t];
+  // 区切りのよい位置（読点・スペース・括弧の前）で 2 行に分ける
+  const cut = [...t.slice(4, 13)].map((ch, i) => ({ ch, i: i + 4 })).reverse().find(({ ch }) => /[・ 　（(と]/.test(ch))?.i ?? 12;
+  const a = t.slice(0, cut).trim(), b = t.slice(cut).trim();
+  return [a, b.length > 13 ? b.slice(0, 12) + '…' : b];
+};
+---
+<Base title="学習ロードマップ">
+  <h1>学習ロードマップ</h1>
+  <p>8 分野を 4 つのトラックに分け、並行して学べるようにしている。各トラックは上から下へ進み、最後に神経デコーディングと統合研究で合流する。数学・物理の基礎が既習なら、生体・理論・データの 3 トラックを同時に始められる。</p>
+
+  <section aria-labelledby="tracks-h">
+    <h2 id="tracks-h">トラックと分野</h2>
+    <div class="card small" style="margin-bottom:1rem">
+      <strong>基礎</strong>：数学（線形代数・微分方程式・確率統計）・物理（電磁気・統計力学）・化学（電気化学）・プログラミング（Python）。
+      <span class="muted">基礎分野の講義は設けず、各分野の講義で必要な前提として示す。</span>
+    </div>
+    <div class="tracks">
+      {TRACKS.map((t) => (
+        <div class="track">
+          <h3>{t.name}</h3>
+          {site.fields.filter((f) => f.track === t.id).map((f) => (
+            <a class="card track-card" href={href(`/fields/${f.id}`)}>
+              <strong>{f.name}</strong>
+              <span class="small muted">全 {f.chapters.length} 章</span>
+              <span class="small">
+                {count(f, 'published') > 0 && <span class="badge badge-L1">公開中 {count(f, 'published')} 章</span>}
+                {count(f, 'draft') > 0 && <span class="badge badge-L0">下書き {count(f, 'draft')} 章</span>}
+                {count(f, 'planned') > 0 && <span class="badge badge-planned">準備中 {count(f, 'planned')} 章</span>}
+              </span>
+              {f.depends_on.length > 0 && (
+                <span class="small muted">前提：{f.depends_on.map((d) => site.byId.field.get(d).short).join('、')}</span>
+              )}
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
+    <div class="card small" style="margin-top:1rem">
+      <strong>合流点</strong>：神経デコーディングと制御（数理神経 12 章・機械学習 11 章）→ 統合研究開発（BCI：論文の再現 → 手法の比較 → 新しい手法の提案）。
+      <span class="planned-note">準備中</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="graph-h">
+    <h2 id="graph-h">概念の依存関係（数理神経科学）</h2>
+    <p class="small">左から右へ、前提 → 発展の順に並ぶ。<span class="legend legend-pub">公開中の講義あり</span> <span class="legend legend-plan">準備中</span> <span class="legend legend-found">基礎（既習の前提）</span> <span class="legend legend-read">読了（この端末の記録）</span></p>
+    <div class="graph-wrap">
+      <svg viewBox={`0 0 ${g.width} ${g.height}`} width={g.width} height={g.height} role="img" aria-label="数理神経科学の概念の依存関係">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="var(--ink-3)" />
+          </marker>
+        </defs>
+        <g fill="none" stroke="var(--line)" stroke-width="1.3">
+          {g.edges.map((e) => <path d={e.d} marker-end="url(#arrow)" data-edge-to={e.to} />)}
+        </g>
+        {nodeInfo.map((n) => {
+          const cls = n.foundation ? 'node found' : n.lectures.length ? 'node pub' : 'node plan';
+          const body = (
+            <g class={cls} data-concept={n.id} data-lectures={n.lectures.join(' ')}>
+              <title>{n.title}{n.lectures.length ? '' : n.foundation ? '（基礎）' : '（講義は準備中）'}</title>
+              <rect x={n.x} y={n.y} width={g.nodeW} height={g.nodeH} rx="6" />
+              {lines(n.title).map((ln, i, arr) => (
+                <text x={n.x + g.nodeW / 2} y={n.y + g.nodeH / 2 + (i - (arr.length - 1) / 2) * 15 + 4.5} text-anchor="middle">{ln}</text>
+              ))}
+            </g>
+          );
+          return n.lectures.length ? <a href={href(`/lectures/${n.lectures[0]}`)}>{body}</a> : body;
+        })}
+      </svg>
+    </div>
+    <p class="small muted">他の 7 分野の概念グラフは、各分野の講義を作るときに追加する（準備中）。</p>
+  </section>
+
+  <section aria-labelledby="chapters-h">
+    <h2 id="chapters-h">全分野の章構成</h2>
+    {site.fields.map((f) => (
+      <details class="field-chapters" open={f.id === 'mn'}>
+        <summary><strong>{f.name}</strong> <span class="muted small">（{f.chapters.length} 章）</span></summary>
+        <ul class="list-plain">
+          {f.chapters.map((ch) => (
+            <li class="chapter-row">
+              <span>第 {ch.number} 章　{ch.publishedLectures.length > 0 ? <a href={href(`/lectures/${ch.publishedLectures[0].id}`)}>{ch.title}</a> : ch.title}</span>
+              <span><LevelBadge level={ch.level} /> <ChapterStatus status={chapterStatus(ch)} /></span>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .tracks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
+  .track h3 { margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--ink-2); }
+  .track-card { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.7rem; text-decoration: none; color: var(--ink); }
+  .track-card:hover { border-color: var(--accent); }
+  .track-card .badge { margin-right: 0.3rem; }
+  @media (max-width: 860px) { .tracks { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .tracks { grid-template-columns: 1fr; } }
+  .graph-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .graph-wrap svg { display: block; font-size: 12.5px; }
+  .node rect { stroke-width: 1.2; }
+  .node text { fill: var(--ink); }
+  .node.pub rect { fill: var(--v1-bg); stroke: var(--v1); }
+  .node.plan rect { fill: var(--planned-bg); stroke: var(--line); stroke-dasharray: 4 3; }
+  .node.plan text { fill: var(--ink-3); }
+  .node.found rect { fill: var(--surface); stroke: var(--line); }
+  .node.found text { fill: var(--ink-2); }
+  .node.read rect { fill: var(--v2-bg); stroke: var(--v2); stroke-width: 2; }
+  a .node:hover rect { stroke-width: 2.2; }
+  .legend::before { content: ''; display: inline-block; width: 0.9em; height: 0.9em; border-radius: 3px; margin: 0 0.25em 0 0.6em; vertical-align: -0.1em; border: 1px solid; }
+  .legend-pub::before { background: var(--v1-bg); border-color: var(--v1); }
+  .legend-plan::before { background: var(--planned-bg); border-color: var(--line); border-style: dashed; }
+  .legend-found::before { background: var(--surface); border-color: var(--line); }
+  .legend-read::before { background: var(--v2-bg); border-color: var(--v2); }
+  .field-chapters { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.5rem 0.9rem; margin-bottom: 0.6rem; }
+  .chapter-row { display: flex; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; font-size: 0.93rem; }
+</style>
+
+<script>
+  import { getProgress, onProgressChange } from '../scripts/progress.js';
+  // 概念を教える講義をすべて読了していれば「読了」として色を変える
+  const show = () => {
+    const p = getProgress();
+    document.querySelectorAll<SVGGElement>('[data-concept]').forEach((g) => {
+      const ls = (g.dataset.lectures || '').split(' ').filter(Boolean);
+      g.classList.toggle('read', ls.length > 0 && ls.every((l) => p[l]?.status === 'read'));
+    });
+  };
+  onProgressChange(show);
+  show();
+</script>

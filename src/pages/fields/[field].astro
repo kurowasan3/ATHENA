@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import LevelBadge from '../../components/LevelBadge.astro';
+import ChapterStatus from '../../components/ChapterStatus.astro';
+import VerificationBadge from '../../components/VerificationBadge.astro';
+import { getSite, chapterStatus } from '../../lib/content/index.mjs';
+import { LEVELS } from '../../lib/content/ids.mjs';
+import { href } from '../../lib/url.mjs';
+
+export function getStaticPaths() {
+  return getSite().fields.map((f) => ({ params: { field: f.id } }));
+}
+
+const site = getSite();
+const field = site.byId.field.get(Astro.params.field);
+const TRACK = { bio: '生体・臨床トラック', theory: '理論トラック', data: 'データトラック', hw: 'ハードウェアトラック' };
+const deps = (field.depends_on ?? []).map((d) => site.byId.field.get(d));
+const levels = Object.keys(LEVELS).filter((lv) => field.chapters.some((c) => c.level === lv));
+const refs = site.references.filter((r) => r.fields.includes(field.id));
+const published = field.chapters.flatMap((c) => c.publishedLectures);
+---
+<Base title={field.name} description={field.description}>
+  <div class="breadcrumb"><a href={href('/roadmap')}>学習ロードマップ</a> › {TRACK[field.track]}</div>
+  <h1>{field.name}</h1>
+  <p>{field.description}</p>
+  <div class="meta-row">
+    <span>全 {field.chapters.length} 章</span>
+    <span>公開中の講義 {published.length} 項</span>
+    {deps.length > 0 && (
+      <span>先に（または並行して）学ぶ分野：{deps.map((d, i) => <>{i > 0 && '、'}<a href={href(`/fields/${d.id}`)}>{d.short}</a></>)}</span>
+    )}
+  </div>
+  <p class="small muted" id="field-progress" data-ids={JSON.stringify(published.map((l) => l.id))}></p>
+
+  {levels.map((lv) => (
+    <section>
+      <h2>{LEVELS[lv]}</h2>
+      <ul class="list-plain">
+        {field.chapters.filter((c) => c.level === lv).map((ch) => {
+          const status = chapterStatus(ch);
+          return (
+            <li>
+              <div style="display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap">
+                <strong>第 {ch.number} 章　{ch.title}</strong>
+                <ChapterStatus status={status} />
+              </div>
+              {ch.topics && <div class="small muted">{ch.topics.join(' ・ ')}</div>}
+              {ch.publishedLectures.length > 0 ? (
+                <ol style="margin:.4rem 0 0;padding-left:1.4rem">
+                  {ch.publishedLectures.map((l) => (
+                    <li>
+                      <a href={href(`/lectures/${l.id}`)}>{l.title}</a>{' '}
+                      <VerificationBadge verification={l.verification} />{' '}
+                      <span class="badge" data-progress-for={l.id} hidden></span>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <div class="planned-note">講義は準備中です。</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+
+  <h2>主教材（教材ライブラリより）</h2>
+  {refs.length === 0 ? <p class="planned-note">準備中</p> : (
+    <ul>
+      {refs.map((r) => (
+        <li>
+          {r.url ? <a href={r.url} rel="noopener" target="_blank">{r.title}</a> : r.title}
+          <span class="muted small">　{r.authors?.join(', ')}{r.year && `（${r.year}）`}</span>
+          {r.levels.map((lv) => <> <LevelBadge level={lv} /></>)}
+        </li>
+      ))}
+    </ul>
+  )}
+</Base>
+
+<script>
+  import { getProgress, onProgressChange } from '../../scripts/progress.js';
+  const el = document.getElementById('field-progress')!;
+  const ids: string[] = JSON.parse(el.dataset.ids || '[]');
+  const show = () => {
+    const p = getProgress();
+    const read = ids.filter((i) => p[i]?.status === 'read').length;
+    el.textContent = ids.length ? `この端末の記録：公開中 ${ids.length} 項のうち ${read} 項を読了` : '';
+    document.querySelectorAll<HTMLElement>('[data-progress-for]').forEach((b) => {
+      const s = p[b.dataset.progressFor!]?.status;
+      b.hidden = !s;
+      b.textContent = s === 'read' ? '読了' : '読書中';
+      b.className = `badge ${s === 'read' ? 'badge-read' : 'badge-reading'}`;
+    });
+  };
+  onProgressChange(show);
+  show();
+</script>

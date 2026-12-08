@@ -1,0 +1,67 @@
+id: sp
+name: 信号処理・情報理論
+short: 信号処理
+track: data
+description: >-
+  神経信号を取り出し、雑音から分け、特徴として表すための信号処理と、
+  情報量で神経表現を測るための情報理論を扱う。
+depends_on: []
+chapters:
+  - id: sp.signals
+    number: 1
+    title: 信号とシステム
+    level: ub
+    topics: [線形時不変システム, 畳み込み, インパルス応答]
+  - id: sp.fourier
+    number: 2
+    title: フーリエ解析と標本化定理
+    level: ub
+    topics: [フーリエ級数, フーリエ変換, 標本化定理, エイリアシング]
+    prerequisites: [sp.signals]
+  - id: sp.dft
+    number: 3
+    title: DFT・FFT とスペクトル推定
+    level: ua
+    topics: [DFT, FFT, 窓関数, パワースペクトル密度]
+    prerequisites: [sp.fourier]
+  - id: sp.filters
+    number: 4
+    title: デジタルフィルタ設計
+    level: ua
+    topics: [FIR, IIR, 位相特性, 双一次変換]
+    prerequisites: [sp.dft]
+  - id: sp.denoise
+    number: 5
+    title: ノイズ除去とアーチファクト処理
+    level: ua
+    topics: [電源ノイズ, 独立成分分析, 参照電極の扱い]
+    prerequisites: [sp.filters]
+  - id: sp.wavelet
+    number: 6
+    title: 時間周波数解析とウェーブレット
+    level: ua
+    topics: [短時間フーリエ変換, 連続ウェーブレット変換, 不確定性]
+    prerequisites: [sp.dft]
+  - id: sp.info
+    number: 7
+    title: 情報理論
+    level: ua
+    topics: [エントロピー, 相互情報量, 通信路容量]
+  - id: sp.timeseries
+    number: 8
+    title: 時系列解析
+    level: gr
+    topics: [AR モデル, コヒーレンス, Granger 因果]
+    prerequisites: [sp.dft]
+  - id: sp.features
+    number: 9
+    title: 神経信号の特徴抽出
+    level: gr
+    topics: [帯域パワー, スパイク検出と分類, 共通空間パターン]
+    prerequisites: [sp.denoise, sp.wavelet]
+  - id: sp.neuroinfo
+    number: 10
+    title: 神経信号の情報量とデコーディング
+    level: gr
+    topics: [スパイク列の情報量推定, 偏りの補正, デコーディングとの関係]
+    prerequisites: [sp.info, sp.features]

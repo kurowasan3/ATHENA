@@ -1,0 +1,266 @@
+---
+import '../../styles/lecture.css';
+import Base from '../../layouts/Base.astro';
+import VerificationBadge from '../../components/VerificationBadge.astro';
+import LevelBadge from '../../components/LevelBadge.astro';
+import { getSite } from '../../lib/content/index.mjs';
+import { renderMarkdown } from '../../lib/content/markdown.mjs';
+import { href } from '../../lib/url.mjs';
+
+export function getStaticPaths() {
+  // 公開対象（L1 以上。下書き表示モードでは L0 も）の講義だけページを作る
+  return getSite().publishedLectures.map((l) => ({ params: { id: l.id } }));
+}
+
+const site = getSite();
+const { id } = Astro.params;
+const lecture = site.byId.lecture.get(id);
+const field = site.byId.field.get(lecture.field);
+const chapter = site.byId.chapter.get(lecture.chapter);
+const { html, toc } = await renderMarkdown(lecture.body, { source: lecture._file });
+const resume = lecture.resume ? await renderMarkdown(lecture.resume, { source: lecture._file }) : null;
+const inline = async (md: string) => (await renderMarkdown(md, { source: lecture._file })).html.replace(/^<p>|<\/p>\s*$/g, '');
+const objectivesHtml = await Promise.all(lecture.objectives.map(inline));
+
+const idx = site.publishedLectures.findIndex((l) => l.id === lecture.id);
+const prev = site.publishedLectures[idx - 1];
+const next = site.publishedLectures[idx + 1];
+
+const conceptLink = (cid: string) => {
+  const c = site.byId.concept.get(cid);
+  const taught = site.taughtBy.get(cid)?.filter((x) => x !== lecture.id) ?? [];
+  return { id: cid, title: c?.title ?? cid, lecture: taught[0] };
+};
+const prereqs = (lecture.prerequisites ?? []).map(conceptLink);
+const teaches = (lecture.teaches ?? []).map((cid) => site.byId.concept.get(cid));
+
+const problems = (lecture.problems ?? []).map((pid) => site.byId.problem.get(pid));
+const publishedProblems = await Promise.all(
+  problems.filter((p) => p.published).map(async (p) => ({
+    ...p,
+    statementHtml: (await renderMarkdown(p.statement, { source: p._file })).html,
+    solutionHtml: (await renderMarkdown(p.solution, { source: p._file })).html,
+  })),
+);
+const unpublishedProblemCount = problems.length - publishedProblems.length;
+const sims = (lecture.simulations ?? []).map((sid) => site.byId.sim.get(sid));
+const refs = (lecture.references ?? []).map((r) => ({ ...r, item: site.byId.reference.get(r.ref) }));
+const TYPE_LABEL = { knowledge: '知識', calculation: '計算', derivation: '導出', programming: 'プログラミング', design: '設計' };
+---
+<Base title={lecture.title} description={lecture.objectives[0]}>
+  <div class="breadcrumb">
+    <a href={href(`/fields/${field.id}`)}>{field.name}</a> › 第 {chapter.number} 章 {chapter.title}
+  </div>
+  <header class="lecture-head">
+    <h1>{lecture.title}</h1>
+    <div class="meta-row">
+      <LevelBadge level={lecture.level} />
+      <VerificationBadge verification={lecture.verification} detailed />
+      <span>約 {lecture.estimated_minutes} 分</span>
+      <span class="badge" id="read-state" hidden></span>
+    </div>
+  </header>
+
+  {lecture.verification.level === 'L0' && (
+    <div class="draft-banner">
+      この講義は下書き（L0）です。AI の補助で執筆し、自動検算は通過していますが、人による通読が済んでいません。内容をうのみにせず、参考文献で確かめてください。
+    </div>
+  )}
+
+  <div class="mobile-sheets">
+    <details>
+      <summary>目次</summary>
+      <nav class="lecture-toc" aria-label="目次（スマートフォン）">
+        <ol>{toc.map((t) => <li class={`d${t.depth}`}><a href={`#${t.id}`} set:html={t.html} /></li>)}</ol>
+      </nav>
+    </details>
+    <details>
+      <summary>関連する問題・シミュレーション・文献</summary>
+      <div data-aside-copy></div>
+    </details>
+  </div>
+
+  <div class="lecture-grid" id="lecture" data-lecture-id={lecture.id} data-view="body">
+    <nav class="lecture-toc" aria-label="目次">
+      <p class="small muted" style="margin:0 0 .3rem">目次</p>
+      <ol>{toc.map((t) => <li class={`d${t.depth}`}><a href={`#${t.id}`} data-toc={t.id} set:html={t.html} /></li>)}</ol>
+    </nav>
+
+    <article>
+      <section class="objectives" aria-label="学習目標と前提知識">
+        <h2>学習目標</h2>
+        <ul>{objectivesHtml.map((o) => <li set:html={o} />)}</ul>
+        {prereqs.length > 0 && (
+          <>
+            <h2>前提知識</h2>
+            <ul>
+              {prereqs.map((p) => (
+                <li>
+                  {p.lecture ? <a href={href(`/lectures/${p.lecture}`)}>{p.title}</a> : p.title}
+                  {!p.lecture && p.id.split('.')[0] === lecture.field && <span class="planned-note">（講義は準備中）</span>}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {teaches.length > 0 && (
+          <p class="small muted" style="margin:0">この講義で学ぶ概念：{teaches.map((c) => c.title).join('、')}</p>
+        )}
+      </section>
+
+      {resume && (
+        <div class="view-switch" role="group" aria-label="表示の切り替え">
+          <button type="button" data-view-btn="body" aria-pressed="true">講義本文</button>
+          <button type="button" data-view-btn="resume" aria-pressed="false">レジュメ</button>
+        </div>
+      )}
+      {resume && <section class="lecture-resume" aria-label="レジュメ" set:html={resume.html} />}
+      <div class="lecture-body" set:html={html} />
+
+      <section aria-labelledby="problems-h">
+        <h2 id="problems-h">理解度確認問題</h2>
+        {publishedProblems.map((p) => (
+          <div class="problem">
+            <div class="meta-row" style="margin-bottom:.3rem">
+              <span class="badge badge-level">{TYPE_LABEL[p.type]}</span>
+              <span>難易度 {p.difficulty}/5</span>
+              <VerificationBadge verification={p.verification} />
+            </div>
+            <div set:html={p.statementHtml} />
+            <details><summary>解答・解説</summary><div set:html={p.solutionHtml} /></details>
+          </div>
+        ))}
+        {publishedProblems.length === 0 && unpublishedProblemCount === 0 && <p class="planned-note">この講義の確認問題は準備中です。</p>}
+        {unpublishedProblemCount > 0 && <p class="planned-note">検証待ちの問題が {unpublishedProblemCount} 問あります（準備中）。採点・復習つきの演習画面は Phase 2 で公開します。</p>}
+      </section>
+
+      <div class="read-panel">
+        <button type="button" class="primary" id="mark-read">読了にする</button>
+        <span class="small muted" id="read-note">読了の記録はこの端末に保存され、ログイン中は同期されます。</span>
+      </div>
+      <nav class="pager" aria-label="前後の講義">
+        <span>{prev && <a href={href(`/lectures/${prev.id}`)}>← {prev.title}</a>}</span>
+        <span>{next && <a href={href(`/lectures/${next.id}`)}>{next.title} →</a>}</span>
+      </nav>
+    </article>
+
+    <aside class="lecture-aside" aria-label="関連情報">
+      <div data-aside>
+        <div class="aside-box">
+          <h2>シミュレーション</h2>
+          {sims.length === 0 ? <p class="muted small">なし</p> : (
+            <ul>{sims.map((s) => <li>{s.title}{s.status === 'planned' && <span class="planned-note">（準備中）</span>}</li>)}</ul>
+          )}
+        </div>
+        <div class="aside-box">
+          <h2>関連論文</h2>
+          {(lecture.papers ?? []).length === 0 ? <p class="muted small">なし</p> : (
+            <ul>{lecture.papers.map((p) => <li><a href={`https://doi.org/${p.doi}`} rel="noopener" target="_blank">{p.citation}</a></li>)}</ul>
+          )}
+          <p class="small muted">論文の自動収集と解説は準備中（Phase 3）。</p>
+        </div>
+        <div class="aside-box">
+          <h2>参考文献</h2>
+          <ul>
+            {refs.map((r) => (
+              <li>
+                {r.item.url ? <a href={r.item.url} rel="noopener" target="_blank">{r.item.title}</a> : r.item.title}
+                {r.loc && <span class="muted">（{r.loc}）</span>}
+              </li>
+            ))}
+          </ul>
+          <p class="small"><a href={href('/library')}>教材ライブラリで見る</a></p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</Base>
+
+<script>
+  import { getProgress, markRead, markReading, markUnread, onProgressChange } from '../../scripts/progress.js';
+
+  const root = document.getElementById('lecture')!;
+  const id = root.dataset.lectureId!;
+
+  // スマホ用：関連情報を折りたたみに複製する
+  const aside = document.querySelector('[data-aside]');
+  const copy = document.querySelector('[data-aside-copy]');
+  if (aside && copy) copy.innerHTML = aside.innerHTML;
+
+  // 講義本文とレジュメの切り替え
+  document.querySelectorAll<HTMLButtonElement>('[data-view-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      root.dataset.view = btn.dataset.viewBtn!;
+      document.querySelectorAll('[data-view-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+  });
+
+  // 導出ブロック：一段ずつ表示する（自分で先を考えてから確かめるため）
+  document.querySelectorAll<HTMLElement>('.block-derivation').forEach((block) => {
+    const steps = [...block.querySelectorAll<HTMLElement>('[data-step]')];
+    if (steps.length < 3) return;
+    block.classList.add('steps-on');
+    let shown = 1;
+    const render = () => steps.forEach((s, i) => s.classList.toggle('step-hidden', i >= shown));
+    const controls = document.createElement('div');
+    controls.className = 'step-controls';
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.textContent = 'すべて表示';
+    const label = () => { nextBtn.textContent = `次の行を表示（${shown}/${steps.length}）`; };
+    nextBtn.addEventListener('click', () => { shown = Math.min(steps.length, shown + 1); render(); label(); if (shown === steps.length) controls.remove(); });
+    allBtn.addEventListener('click', () => { shown = steps.length; render(); controls.remove(); });
+    controls.append(nextBtn, allBtn);
+    block.querySelector('.block-body')!.after(controls);
+    render();
+    label();
+  });
+
+  // 読了状態
+  const state = document.getElementById('read-state')!;
+  const btn = document.getElementById('mark-read') as HTMLButtonElement;
+  const show = () => {
+    const p = getProgress()[id];
+    state.hidden = !p;
+    if (p?.status === 'read') {
+      state.textContent = '読了';
+      state.className = 'badge badge-read';
+      btn.textContent = '読了を取り消す';
+    } else {
+      state.textContent = '読書中';
+      state.className = 'badge badge-reading';
+      btn.textContent = '読了にする';
+    }
+  };
+  btn.addEventListener('click', () => {
+    if (getProgress()[id]?.status === 'read') markUnread(id);
+    else markRead(id);
+  });
+  onProgressChange(show);
+  show();
+
+  // 読んでいる節を記録し、目次で強調する
+  const heads = [...document.querySelectorAll<HTMLElement>('.lecture-body h2, .lecture-body h3')];
+  let current: string | null = null;
+  const tocLinks = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')].map((a) => [a.dataset.toc!, a]));
+  let started = false;
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      current = e.target.id;
+      tocLinks.forEach((a, k) => a.classList.toggle('active', k === current));
+      if (started) markReading(id, current);
+    }
+  }, { rootMargin: '0px 0px -70% 0px' });
+  heads.forEach((h) => io.observe(h));
+  // 開いた時点で「読書中」として記録（2 秒以上開いていた場合）
+  setTimeout(() => { started = true; markReading(id, current); }, 2000);
+
+  // 「続きから読む」で節の位置へ戻る
+  if (location.hash === '' && new URLSearchParams(location.search).get('resume') === '1') {
+    const sec = getProgress()[id]?.last_section;
+    if (sec) document.getElementById(sec)?.scrollIntoView();
+  }
+</script>

@@ -1,0 +1,82 @@
+/* 講義・レジュメ閲覧ページ。PC は 3 列（目次・本文・関連）、スマホは本文 1 列。 */
+
+.lecture-grid {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, var(--measure)) minmax(14rem, 18rem);
+  gap: 2rem;
+  align-items: start;
+}
+.lecture-toc, .lecture-aside { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; font-size: 0.86rem; }
+.lecture-toc ol { list-style: none; padding: 0; margin: 0; }
+.lecture-toc li { margin: 0.15rem 0; }
+.lecture-toc li.d3 { padding-left: 0.9rem; }
+.lecture-toc .katex-mathml { display: none; }
+.lecture-toc a { color: var(--ink-2); text-decoration: none; display: block; padding: 0.1rem 0.4rem; border-left: 2px solid transparent; }
+.lecture-toc a.active { color: var(--accent); border-left-color: var(--accent); }
+.aside-box { border-top: 1px solid var(--line); padding: 0.8rem 0; }
+.aside-box h2 { font-size: 0.85rem; border: none; margin: 0 0 0.4rem; padding: 0; color: var(--ink-2); }
+.aside-box ul { padding-left: 1.1rem; margin: 0; }
+.mobile-sheets { display: none; }
+
+@media (max-width: 1180px) {
+  .lecture-grid { grid-template-columns: minmax(0, var(--measure)) minmax(13rem, 16rem); }
+  .lecture-toc { display: none; }
+}
+@media (max-width: 860px) {
+  .lecture-grid { grid-template-columns: minmax(0, 1fr); }
+  .lecture-aside { display: none; }
+  .mobile-sheets { display: grid; gap: 0.5rem; margin: 0 0 1rem; }
+  .mobile-sheets details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.5rem 0.8rem; font-size: 0.9rem; }
+  .mobile-sheets .lecture-toc { display: block; position: static; max-height: none; }
+}
+
+.lecture-head h1 { margin-bottom: 0.4rem; }
+.objectives { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem 1rem; margin-bottom: 1.4rem; font-size: 0.95rem; }
+.objectives h2 { font-size: 0.9rem; margin: 0 0 0.3rem; border: none; padding: 0; color: var(--ink-2); }
+.objectives ul { margin: 0 0 0.6rem; padding-left: 1.2rem; }
+.objectives ul:last-child { margin-bottom: 0; }
+
+.view-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-bottom: 1.2rem; }
+.view-switch button { border: none; border-radius: 0; padding: 0.3rem 1rem; }
+.view-switch button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+[data-view="resume"] .lecture-body { display: none; }
+[data-view="body"] .lecture-resume { display: none; }
+.lecture-resume { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; }
+.lecture-resume ul { padding-left: 1.2rem; }
+.lecture-resume li { margin-bottom: 0.5rem; }
+
+/* ---- 固定ブロック ---- */
+.block {
+  --c: var(--ink-3);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--c);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 0.7rem 1rem 0.2rem;
+  margin: 1.2rem 0 1.4rem;
+}
+.block-head { margin: 0 0 0.5rem; font-size: 0.9rem; }
+.block-kind { color: var(--c); letter-spacing: 0.04em; }
+.block-title { font-style: normal; font-weight: 600; }
+.block-note { font-size: 0.82rem; color: var(--ink-3); border-top: 1px dashed var(--line); padding-top: 0.5rem; }
+.block-definition { --c: var(--b-definition); }
+.block-derivation { --c: var(--b-derivation); }
+.block-example { --c: var(--b-example); }
+.block-experiment { --c: var(--b-experiment); }
+.block-implementation { --c: var(--b-implementation); }
+.block-established { --c: var(--b-established); }
+.block-hypothesis { --c: var(--b-hypothesis); border-style: dashed; border-left-style: solid; }
+.block-open-problem { --c: var(--b-open); border-style: dashed; border-left-style: solid; }
+.block-clinical { --c: var(--b-clinical); }
+.block pre { background: var(--bg); }
+
+/* 導出の段階表示（JS が有効なときだけ隠す） */
+.steps-on [data-step].step-hidden { display: none; }
+.step-controls { display: flex; gap: 0.5rem; margin: 0.2rem 0 0.8rem; flex-wrap: wrap; }
+.step-controls button { font-size: 0.82rem; padding: 0.2rem 0.7rem; }
+
+.read-panel { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; }
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; font-size: 0.9rem; }
+.problem { border: 1px solid var(--line); border-radius: var(--radius); padding: 0.7rem 1rem; margin-bottom: 0.8rem; background: var(--surface); }
+
+.lecture-grid > article { min-width: 0; }

@@ -1,0 +1,121 @@
+# 数理神経科学の参考文献。
+# bib_checked: true は、版元ページ・PubMed などで書誌（題名・著者・年）を確認済みのもの。
+- id: ref.gerstner-2014
+  kind: textbook
+  title: "Neuronal Dynamics: From Single Neurons to Networks and Models of Cognition"
+  authors: [Wulfram Gerstner, Werner M. Kistler, Richard Naud, Liam Paninski]
+  publisher: Cambridge University Press
+  year: 2014
+  url: https://neuronaldynamics.epfl.ch/online/
+  fields: [mn]
+  levels: [ub, ua, gr]
+  prerequisites: [math.linear-ode, math.probability]
+  access: 本文の無料オンライン版あり
+  notes: 単一ニューロンモデルからネットワークまで。MVP の 1〜6 章の主な照合先。
+  bib_checked: true
+- id: ref.dayan-abbott-2001
+  kind: textbook
+  title: "Theoretical Neuroscience: Computational and Mathematical Modeling of Neural Systems"
+  authors: [Peter Dayan, L. F. Abbott]
+  publisher: MIT Press
+  year: 2001
+  fields: [mn, sp]
+  levels: [ua, gr]
+  prerequisites: [math.linear-ode, math.probability, math.linear-algebra]
+  notes: 符号化・デコーディング（11・12 章）とモデル（3・6 章）の照合先。
+  bib_checked: false
+- id: ref.izhikevich-2007
+  kind: textbook
+  title: "Dynamical Systems in Neuroscience: The Geometry of Excitability and Bursting"
+  authors: [Eugene M. Izhikevich]
+  publisher: MIT Press
+  year: 2007
+  fields: [mn]
+  levels: [ua, gr]
+  prerequisites: [math.nonlinear-ode]
+  notes: 相平面解析と分岐（5・9 章）の照合先。
+  bib_checked: false
+- id: ref.ermentrout-terman-2010
+  kind: textbook
+  title: Mathematical Foundations of Neuroscience
+  authors: [G. Bard Ermentrout, David H. Terman]
+  publisher: Springer
+  year: 2010
+  fields: [mn]
+  levels: [gr]
+  prerequisites: [math.nonlinear-ode]
+  bib_checked: false
+- id: ref.koch-1999
+  kind: textbook
+  title: "Biophysics of Computation: Information Processing in Single Neurons"
+  authors: [Christof Koch]
+  publisher: Oxford University Press
+  year: 1999
+  fields: [mn]
+  levels: [ua, gr]
+  notes: ケーブル理論・受動膜（2 章）の照合先。
+  bib_checked: false
+- id: ref.hille-ion-channels
+  kind: textbook
+  title: Ion Channels of Excitable Membranes
+  authors: [Bertil Hille]
+  publisher: Sinauer Associates
+  fields: [mn, na]
+  levels: [ua, gr]
+  notes: GHK 式・イオンチャネル（1・3 章）の照合先。版は登録時に要確認。
+  bib_checked: false
+- id: ref.rieke-1997
+  kind: textbook
+  title: "Spikes: Exploring the Neural Code"
+  authors: [Fred Rieke, David Warland, Rob de Ruyter van Steveninck, William Bialek]
+  publisher: MIT Press
+  year: 1997
+  fields: [mn, sp]
+  levels: [gr]
+  bib_checked: false
+- id: ref.neuromatch-compneuro
+  kind: open-course
+  title: Neuromatch Academy Computational Neuroscience（オンライン教材）
+  authors: [Neuromatch Academy]
+  url: https://compneuro.neuromatch.io/
+  fields: [mn, sp, ml]
+  levels: [ua, gr]
+  license: 教材は CC BY 4.0、コードは BSD 3-Clause（再利用時は出典表示が必要）
+  notes: Python の演習ノートブック付き。演習づくりの参考にする。
+  bib_checked: true
+- id: ref.hodgkin-huxley-1952
+  kind: paper
+  title: A quantitative description of membrane current and its application to conduction and excitation in nerve
+  authors: [A. L. Hodgkin, A. F. Huxley]
+  publisher: "The Journal of Physiology 117(4): 500–544"
+  year: 1952
+  url: https://doi.org/10.1113/jphysiol.1952.sp004764
+  fields: [mn, na]
+  levels: [ua, rs]
+  access: PubMed Central で本文が無料公開（PMC1392413）
+  notes: HH モデルの原論文。3 章の照合先。
+  bib_checked: true
+- id: ref.goldman-1943
+  kind: paper
+  title: Potential, impedance, and rectification in membranes
+  authors: [David E. Goldman]
+  publisher: "The Journal of General Physiology 27(1): 37–60"
+  year: 1943
+  url: https://doi.org/10.1085/jgp.27.1.37
+  fields: [mn]
+  levels: [ua, rs]
+  access: PubMed Central で本文が無料公開（PMC2142582）
+  notes: 定電場近似による GHK 式の原点。
+  bib_checked: true
+- id: ref.hodgkin-katz-1949
+  kind: paper
+  title: The effect of sodium ions on the electrical activity of the giant axon of the squid
+  authors: [A. L. Hodgkin, B. Katz]
+  publisher: "The Journal of Physiology 108(1): 37–77"
+  year: 1949
+  url: https://doi.org/10.1113/jphysiol.1949.sp004310
+  fields: [mn, na]
+  levels: [ua, rs]
+  access: PubMed Central で本文が無料公開（PMC1392331）
+  notes: 活動電位のナトリウム仮説。静止時・興奮時の透過係数比を示した。
+  bib_checked: true

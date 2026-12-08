@@ -1,0 +1,6 @@
+---
+import { LEVELS } from '../lib/content/ids.mjs';
+interface Props { level: keyof typeof LEVELS }
+const { level } = Astro.props;
+---
+<span class="badge badge-level">{LEVELS[level]}</span>

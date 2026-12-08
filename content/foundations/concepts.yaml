@@ -1,0 +1,47 @@
+# 分野をまたいで使う基礎概念（数学・物理・化学・情報・プログラミング）。
+# 物理学科の学部生なら多くは既習。ロードマップでは「前提」として表示する。
+- id: math.calculus
+  title: 微分積分
+  level: ub
+- id: math.linear-algebra
+  title: 線形代数
+  level: ub
+- id: math.linear-ode
+  title: 線形常微分方程式
+  level: ub
+  prerequisites: [math.calculus]
+- id: math.nonlinear-ode
+  title: 非線形常微分方程式と相平面
+  level: ua
+  prerequisites: [math.linear-ode, math.linear-algebra]
+- id: math.diffusion-pde
+  title: 拡散型の偏微分方程式
+  level: ua
+  prerequisites: [math.linear-ode]
+- id: math.probability
+  title: 確率論の基礎
+  level: ub
+  prerequisites: [math.calculus]
+- id: phys.electrostatics
+  title: 静電場と電位
+  level: ub
+  prerequisites: [math.calculus]
+- id: phys.circuits
+  title: 電気回路（RC 回路とキルヒホッフ則）
+  level: ub
+  prerequisites: [phys.electrostatics, math.linear-ode]
+- id: phys.boltzmann
+  title: ボルツマン分布
+  level: ub
+  prerequisites: [math.probability]
+- id: chem.diffusion
+  title: 拡散とフィックの法則
+  level: ub
+  prerequisites: [math.calculus]
+- id: prog.python-numpy
+  title: Python と NumPy
+  level: ub
+- id: prog.numerical-ode
+  title: 常微分方程式の数値解法
+  level: ua
+  prerequisites: [math.linear-ode, prog.python-numpy]

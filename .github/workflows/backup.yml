@@ -1,0 +1,57 @@
+# 利用者データ（学習履歴）の週次バックアップ。
+# 教材は Git 自体が履歴なので対象外。public スキーマの利用者データだけを書き出す。
+# 書き出したファイルは必ず暗号化してから保存する（公開リポジトリの成果物は他人も取得できるため）。
+#
+# 必要な Secrets（Settings → Secrets and variables → Actions → Secrets）：
+#   SUPABASE_DB_URL     … ATHENA 専用 Supabase の接続文字列（Project Settings → Database → Connection string）
+#   BACKUP_PASSPHRASE   … 暗号化のパスフレーズ（自分だけが知る長い文字列。失うと復元できない）
+# 未設定のときは何もせずに終わる。
+name: Weekly backup
+
+on:
+  schedule:
+    - cron: '37 18 * * 0'   # 毎週日曜 18:37 UTC（月曜 3:37 JST）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 設定の確認
+        id: cfg
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$DB" ] || [ -z "$PASS" ]; then
+            echo "SUPABASE_DB_URL または BACKUP_PASSPHRASE が未設定のため、バックアップを行わない。"
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: 利用者データの書き出しと暗号化
+        if: steps.cfg.outputs.enabled == 'true'
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          stamp=$(date -u +%Y%m%d)
+          # サーバーより新しい pg_dump を使う（古い pg_dump は新しいサーバーを書き出せない）
+          docker run --rm -e DB="$DB" postgres:17 \
+            pg_dump "$DB" --data-only --schema=public --table=public.profiles --table=public.lecture_progress \
+            --no-owner --no-privileges > "athena-userdata-$stamp.sql"
+          test -s "athena-userdata-$stamp.sql"
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$PASS" \
+            --symmetric --cipher-algo AES256 -o "athena-userdata-$stamp.sql.gpg" "athena-userdata-$stamp.sql"
+          shred -u "athena-userdata-$stamp.sql"
+          ls -l athena-userdata-*.gpg
+      - uses: actions/upload-artifact@v4
+        if: steps.cfg.outputs.enabled == 'true'
+        with:
+          name: athena-userdata-backup
+          path: athena-userdata-*.sql.gpg
+          retention-days: 90
