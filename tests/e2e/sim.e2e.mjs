@@ -6,6 +6,13 @@ import { startServer, launch } from './harness.mjs';
 const { url, close } = await startServer();
 const browser = await launch();
 const shots = process.env.E2E_SHOTS;
+// E2E_SLOWDOWN=6 のように指定すると CPU を遅くして実行する（CI の遅い環境の再現）
+const slow = Number(process.env.E2E_SLOWDOWN || 0);
+const newPage = async (opts) => {
+  const p = await browser.newPage(opts);
+  if (slow > 1) await (await p.context().newCDPSession(p)).send('Emulation.setCPUThrottlingRate', { rate: slow });
+  return p;
+};
 const failures = [];
 const check = (cond, msg) => { if (!cond) failures.push(msg); console.log(`${cond ? '✓' : '✗'} ${msg}`); };
 const metric = async (page, label) => {
@@ -33,9 +40,24 @@ const settle = async (page, label, prev) => {
   return metric(page, label);
 };
 
+// 指標が期待した値になるまで最大 15 秒待ち、最後に読めた値を返す（遅い環境でも前の条件の結果を読まない）
+const expectMetric = async (page, label, expected) => {
+  let v = null;
+  for (let i = 0; i < 300; i++) {
+    v = await metric(page, label);
+    if (v === expected && (await page.locator('#sim-app').getAttribute('aria-busy')) === 'false') return v;
+    await page.waitForTimeout(50);
+  }
+  return v;
+};
+// 指定した文字列を含む結果が出るまで待つ（遅い環境で、前の条件の結果を読まないため）
+const waitResult = (page, text) => page.waitForFunction(
+  (t) => document.getElementById('sim-app').getAttribute('aria-busy') === 'false' && document.getElementById('sim-metrics').textContent.includes(t),
+  text, { timeout: 30000 });
+
 try {
   // ---------------- HH（PC） ----------------
-  const page = await browser.newPage({ viewport: { width: 1360, height: 900 } });
+  const page = await newPage({ viewport: { width: 1360, height: 900 } });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(`${url}/sim/hh/`);
@@ -47,7 +69,7 @@ try {
   if (shots) await page.screenshot({ path: `${shots}/sim-hh-pc.png`, fullPage: false });
 
   await setParam(page, 'g_Na', 40);
-  n = await settle(page, '活動電位の数', n);
+  n = await expectMetric(page, '活動電位の数', '1 回');
   const peak = await metric(page, '頂点');
   check(n === '1 回' && parseFloat(peak) < 15, `最大 Na コンダクタンス 40 で 1 回・頂点が下がる（${n}・${peak}）`);
 
@@ -66,7 +88,8 @@ try {
 
   // 初期値に戻す
   await page.click('#reset');
-  n = await settle(page, '活動電位の数', null);
+  await waitResult(page, '0.01 ms（10,000 ステップ）');
+  n = await metric(page, '活動電位の数');
   check(n === '3 回' && (await page.locator('input[type="number"][data-key="g_Na"]').inputValue()) === '120', '初期値に戻す');
 
   // 実験 1 の条件を読み込み、閾値を探す
@@ -106,7 +129,7 @@ try {
   await page.click('#share');
   await page.waitForTimeout(200);
   check(page.url().includes('g_K=18'), `条件を URL に入れる（${page.url().split('?')[1]}）`);
-  const shared = await browser.newPage();
+  const shared = await newPage();
   await shared.goto(page.url());
   await shared.waitForSelector('#sim-metrics > div');
   check((await shared.locator('input[type="number"][data-key="g_K"]').inputValue()) === '18', 'URL から条件を復元する');
@@ -131,7 +154,7 @@ try {
   check(errors.length === 0, `HH 画面の JavaScript エラーなし${errors.length ? '：' + errors.join(' / ') : ''}`);
 
   // ---------------- HH（スマホ） ----------------
-  const m = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const m = await newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await m.goto(`${url}/sim/hh/`);
   await m.waitForSelector('#sim-metrics > div');
   await m.waitForTimeout(500);
@@ -146,7 +169,7 @@ try {
   }
 
   // ---------------- LIF ----------------
-  const l = await browser.newPage({ viewport: { width: 1360, height: 900 } });
+  const l = await newPage({ viewport: { width: 1360, height: 900 } });
   l.on('pageerror', (e) => errors.push(e.message));
   await l.goto(`${url}/sim/lif/`);
   await l.waitForSelector('#sim-metrics > div');
@@ -155,11 +178,11 @@ try {
   const sim = await metric(l, '発火頻度（計算）');
   check(Math.abs(parseFloat(sim) - 63.0) < 0.1, `計算した発火頻度が解析解と一致（${sim}）`);
   await setParam(l, 'I_amp', 1.49);
-  r = await settle(l, 'スパイクの数', null);
+  r = await expectMetric(l, 'スパイクの数', '0 回');
   check(r === '0 回', `レオベース直下（1.49 nA）では発火しない（${r}）`);
   await setParam(l, 'I_amp', 5);
   await setParam(l, 't_ref', 5);
-  r = await settle(l, '発火頻度（解析解）', null);
+  r = await expectMetric(l, '発火頻度（解析解）', '116.7 Hz');
   check(r === '116.7 Hz', `不応期 5 ms・5 nA で 116.7 Hz（${r}）`);
   await setParam(l, 'V_reset', -40);
   await l.waitForTimeout(300);
