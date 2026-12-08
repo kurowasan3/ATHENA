@@ -80,12 +80,14 @@ experiments:
         a: |
           $1/t_{\mathrm{ref}}$。不応期 5 ms なら 200 Hz。入力が強いほど閾値までの時間が 0 に近づき、発火間隔は不応期そのものに近づく。
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-08
+  reviewed_by: reviewer
   checks:
     - checks/sim/test_sim_crosscheck.py::test_lif_matches_event_detection
     - checks/sim/test_sim_crosscheck.py::test_lif_rate_matches_analytic
     - checks/sim/test_sim_claims.py::test_lif_claims
-  notes: AI の補助で執筆。本文と実験課題の数値は自動検算で確かめているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。本文と実験課題の数値は自動検算で確かめ、2026-12-08 に通読担当が通読した（docs/reviews/）。
 authoring:
   by: ai-assisted
 ---

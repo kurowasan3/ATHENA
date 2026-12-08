@@ -114,11 +114,13 @@ experiments:
         a: |
           このモデルでは −6〜+28 μA/cm² 程度で、Na・K 電流（数百 μA/cm²）の数 % にすぎない。活動電位の形はほぼ Na と K で決まり、漏れ電流は静止電位と閾値下の応答に効く。
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-08
+  reviewed_by: reviewer
   checks:
     - checks/sim/test_sim_crosscheck.py::test_hh_matches_scipy
     - checks/sim/test_sim_claims.py::test_hh_claims
-  notes: AI の補助で執筆。本文と実験課題の数値は自動検算で確かめているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。本文と実験課題の数値は自動検算で確かめ、2026-12-08 に通読担当が通読した（docs/reviews/）。
 authoring:
   by: ai-assisted
 ---
