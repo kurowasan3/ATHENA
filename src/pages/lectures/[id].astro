@@ -45,7 +45,7 @@ const publishedProblems = await Promise.all(
   })),
 );
 const unpublishedProblemCount = problems.length - publishedProblems.length;
-const sims = (lecture.simulations ?? []).map((sid) => site.byId.sim.get(sid));
+const sims = (lecture.simulations ?? []).map((sid) => ({ ...site.byId.sim.get(sid), doc: site.simDocs.find((d) => d.id === sid && d.published) }));
 const refs = (lecture.references ?? []).map((r) => ({ ...r, item: site.byId.reference.get(r.ref) }));
 const TYPE_LABEL = { knowledge: '知識', calculation: '計算', derivation: '導出', programming: 'プログラミング', design: '設計' };
 ---
@@ -153,7 +153,7 @@ const TYPE_LABEL = { knowledge: '知識', calculation: '計算', derivation: '�
         <div class="aside-box">
           <h2>シミュレーション</h2>
           {sims.length === 0 ? <p class="muted small">なし</p> : (
-            <ul>{sims.map((s) => <li>{s.title}{s.status === 'planned' && <span class="planned-note">（準備中）</span>}</li>)}</ul>
+            <ul>{sims.map((s) => <li>{s.doc ? <a href={href(`/sim/${s.id.replace(/^sim\./, '')}`)}>{s.title}</a> : s.title}{!s.doc && <span class="planned-note">（準備中）</span>}</li>)}</ul>
           )}
         </div>
         <div class="aside-box">

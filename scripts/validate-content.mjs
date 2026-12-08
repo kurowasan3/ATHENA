@@ -32,6 +32,17 @@ for (const l of content.lectures) {
     errors.push(e.message);
   }
 }
+for (const d of content.simDocs) {
+  const texts = [d.body, d.summary, ...(d.presets ?? []).map((x) => x.desc ?? ''), ...(d.experiments ?? []).flatMap((e) => [e.goal, e.procedure, ...(e.questions ?? []).flatMap((q) => [q.q, q.a])])];
+  for (const t of texts) {
+    if (typeof t !== 'string' || !t) continue;
+    try {
+      await renderMarkdown(t, { source: d._file });
+    } catch (e) {
+      errors.push(e.message);
+    }
+  }
+}
 for (const p of content.problems) {
   for (const key of ['statement', 'solution']) {
     if (typeof p[key] !== 'string') continue;
@@ -53,9 +64,9 @@ if (errors.length) {
 }
 
 const byLevel = {};
-for (const item of [...content.lectures, ...content.problems]) {
+for (const item of [...content.lectures, ...content.problems, ...content.simDocs]) {
   const lv = item.verification.level;
   byLevel[lv] = (byLevel[lv] ?? 0) + 1;
 }
 console.log(`✓ 教材データの検証に合格（${summary}）`);
-console.log(`  講義・問題の検証レベル: ${Object.entries(byLevel).sort().map(([k, v]) => `${k}=${v}`).join(', ')}（L1 未満は公開ビルドに含めない）`);
+console.log(`  講義・問題・シミュレーション解説の検証レベル: ${Object.entries(byLevel).sort().map(([k, v]) => `${k}=${v}`).join(', ')}（L1 未満は公開ビルドに含めない）`);

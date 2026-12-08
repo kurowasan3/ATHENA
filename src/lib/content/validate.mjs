@@ -4,6 +4,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { gradePart, partsOf, isReservedName } from '../grader.mjs';
+import { validateHH } from '../sim/hh.mjs';
+import { validateLIF } from '../sim/lif.mjs';
 import {
   FIELD_IDS,
   FOUNDATION_PREFIXES,
@@ -22,6 +24,7 @@ const REFERENCE_KINDS = ['textbook', 'lecture-notes', 'open-course', 'paper', 'r
 const ANSWER_KINDS = ['numeric', 'expression', 'choice', 'self-graded'];
 const AUTHORING = ['human', 'ai-assisted'];
 const SIM_STATUS = ['planned', 'available'];
+const SIM_MODELS = { hh: validateHH, lif: validateLIF };
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const URL_RE = /^https?:\/\/\S+$/;
 
@@ -41,7 +44,7 @@ export function validateContent(content, { root } = {}) {
     else allIds.set(item.id, item._file);
   };
 
-  const { fields, concepts, lectures, problems, references, datasets, sims } = content;
+  const { fields, concepts, lectures, problems, references, datasets, sims, simDocs = [] } = content;
 
   // ---- 分野と章 ----
   const fieldById = new Map();
@@ -137,6 +140,45 @@ export function validateContent(content, { root } = {}) {
     simIds.add(s.id);
     if (!isStr(s.title)) err(s, 'title がない');
     if (!SIM_STATUS.includes(s.status)) err(s, `status は ${SIM_STATUS.join(' / ')} のどれか`);
+    if (s.model !== undefined && !(s.model in SIM_MODELS)) err(s, `model は ${Object.keys(SIM_MODELS).join(' / ')} のどれか`);
+    if (s.status === 'available' && !simDocs.some((d) => d.id === s.id)) err(s, `公開する（available）シミュレーションには content/sims/ の解説が必要`);
+  }
+
+  // ---- シミュレーションの解説 ----
+  const lectureIdSet = new Set(lectures.map((l) => l.id));
+  for (const d of simDocs) {
+    const reg = sims.find((s) => s.id === d.id);
+    if (!reg) {
+      err(d, `シミュレーション id「${d.id}」が sims.yaml にない`);
+      continue;
+    }
+    if (d._fileName !== `${d.id.replace(/^sim\./, '')}.md`) err(d, `ファイル名は ${d.id.replace(/^sim\./, '')}.md にする`);
+    if (!isStr(d.title)) err(d, 'title がない');
+    if (!(d.level in LEVELS)) err(d, `level は ${Object.keys(LEVELS).join(' / ')} のどれか`);
+    if (!isStr(d.summary)) err(d, 'summary（概要）がない');
+    for (const l of d.lectures ?? []) if (!lectureIdSet.has(l)) err(d, `関連講義「${l}」が存在しない`);
+    const check = SIM_MODELS[reg.model];
+    const checkParams = (params, where) => {
+      if (!check) return;
+      const v = check(params ?? {});
+      if (!v.ok) err(d, `${where} の条件が不正：${v.errors.join(' / ')}`);
+    };
+    for (const [i, pr] of (d.presets ?? []).entries()) {
+      if (!isStr(pr.label)) err(d, `presets[${i}].label がない`);
+      checkParams(pr.params, `presets[${i}]`);
+    }
+    const expIds = new Set();
+    for (const [i, ex] of (d.experiments ?? []).entries()) {
+      const where = `experiments[${i}]`;
+      if (!isStr(ex.id) || expIds.has(ex.id)) err(d, `${where}.id がないか重複している`);
+      expIds.add(ex.id);
+      for (const k of ['title', 'goal', 'procedure']) if (!isStr(ex[k])) err(d, `${where}.${k} がない`);
+      if (!Array.isArray(ex.questions) || ex.questions.length === 0) err(d, `${where}.questions（考察課題）がない`);
+      for (const q of ex.questions ?? []) if (!isStr(q?.q) || !isStr(q?.a)) err(d, `${where} の考察課題に q（問い）と a（解答例）がそろっていない`);
+      checkParams(ex.preset, where);
+    }
+    checkBlocks(d, err);
+    checkVerification(d, err, { root, refIds, requireAuthoring: true });
   }
 
   // ---- 講義 ----

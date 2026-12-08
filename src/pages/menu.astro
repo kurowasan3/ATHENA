@@ -10,6 +10,7 @@ const site = getSite();
   <ul class="list-plain">
     <li><a href={href('/roadmap')}>学習ロードマップ</a></li>
     <li><a href={href('/stats')}>学習記録・分析</a></li>
+    {site.simDocs.filter((d) => d.published).map((d) => <li><a href={href(`/sim/${d.id.replace(/^sim\./, '')}`)}>シミュレーション：{site.sims.find((s) => s.id === d.id)?.title}</a></li>)}
     <li><a href={href('/library')}>教材ライブラリ</a></li>
     <li><a href={href('/account')}>アカウントと同期</a></li>
   </ul>
@@ -17,5 +18,5 @@ const site = getSite();
   <ul class="list-plain">
     {site.fields.map((f) => <li><a href={href(`/fields/${f.id}`)}>{f.name}</a></li>)}
   </ul>
-  <p class="small muted">論文・シミュレーション・研究プロジェクト・AI チューターは準備中。</p>
+  <p class="small muted">論文・研究プロジェクト・AI チューターは準備中。</p>
 </Base>

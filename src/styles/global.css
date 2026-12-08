@@ -34,6 +34,17 @@
   --b-open: #8a3b3b;
   --b-clinical: #8a3b3b;
 
+  /* シミュレーションの線の色 */
+  --sim-v: #1d2126;
+  --sim-na: #b5452f;
+  --sim-k: #2f5d8a;
+  --sim-l: #8a8f98;
+  --sim-m: #b5452f;
+  --sim-h: #8a5a00;
+  --sim-n: #2f5d8a;
+  --sim-stim: #5b4b8a;
+  --sim-th: #8a3b3b;
+
   --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --radius: 8px;
@@ -71,6 +82,15 @@
   --b-hypothesis: #e6b45c;
   --b-open: #e09a9a;
   --b-clinical: #e09a9a;
+  --sim-v: #e6e7e9;
+  --sim-na: #f08f78;
+  --sim-k: #8fb4dc;
+  --sim-l: #8f96a1;
+  --sim-m: #f08f78;
+  --sim-h: #e6b45c;
+  --sim-n: #8fb4dc;
+  --sim-stim: #b3a6e0;
+  --sim-th: #e09a9a;
   color-scheme: dark;
 }
 

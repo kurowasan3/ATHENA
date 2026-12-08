@@ -72,6 +72,7 @@ export function getSite() {
     references: raw.references,
     datasets: raw.datasets,
     sims: raw.sims,
+    simDocs: raw.simDocs.map((d) => ({ ...d, published: isPublishable(d), model: raw.sims.find((s) => s.id === d.id)?.model })),
     byId,
     taughtBy,
     includeDrafts: INCLUDE_DRAFTS,

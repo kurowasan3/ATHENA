@@ -10,7 +10,7 @@
     "preview": "astro preview",
     "test": "vitest run",
     "check:math": "python3 -m pytest checks -q",
-    "e2e": "node tests/e2e/practice.e2e.mjs"
+    "e2e": "node tests/e2e/practice.e2e.mjs && node tests/e2e/sim.e2e.mjs"
   },
   "repository": {
     "type": "git",
@@ -36,7 +36,8 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "unified": "^11.0.5",
-    "unist-util-visit": "^5.2.0"
+    "unist-util-visit": "^5.2.0",
+    "uplot": "^1.6.32"
   },
   "devDependencies": {
     "playwright-core": "^1.65.2",

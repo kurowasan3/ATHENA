@@ -54,6 +54,17 @@ const nav = [
           <li><a href={href('/practice')} aria-current={current('/practice')}>問題演習</a></li>
           <li><a href={href('/stats')} aria-current={current('/stats')}>学習記録・分析</a></li>
         </ul>
+        {site.simDocs.some((d) => d.published) && (
+          <>
+            <p class="nav-label">シミュレーション</p>
+            <ul class="nav nav-sub">
+              {site.simDocs.filter((d) => d.published).map((d) => {
+                const slug = d.id.replace(/^sim\./, '');
+                return <li><a href={href(`/sim/${slug}`)} aria-current={current(`/sim/${slug}`)}>{site.sims.find((s) => s.id === d.id)?.title}</a></li>;
+              })}
+            </ul>
+          </>
+        )}
         <p class="nav-label">分野別の学習</p>
         <ul class="nav nav-sub">
           {site.fields.map((f) => (
@@ -65,7 +76,7 @@ const nav = [
             <li><a href={href(n.path)} aria-current={current(n.path)}>{n.label}</a></li>
           ))}
         </ul>
-        <p class="sidebar-foot">論文・シミュレーション・研究プロジェクト・AI チューターは準備中。</p>
+        <p class="sidebar-foot">論文・研究プロジェクト・AI チューターは準備中。</p>
       </aside>
       <div class="main">
         <div class="topbar">

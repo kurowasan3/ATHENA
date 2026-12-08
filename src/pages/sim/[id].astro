@@ -1,0 +1,228 @@
+---
+import '../../styles/lecture.css';
+import Base from '../../layouts/Base.astro';
+import VerificationBadge from '../../components/VerificationBadge.astro';
+import LevelBadge from '../../components/LevelBadge.astro';
+import { getSite } from '../../lib/content/index.mjs';
+import { renderMarkdown } from '../../lib/content/markdown.mjs';
+import { href } from '../../lib/url.mjs';
+import { HH_PARAMS, HH_DEFAULTS, E_NA, E_K, E_L as HH_EL, sweepHH } from '../../lib/sim/hh.mjs';
+import { LIF_PARAMS, LIF_DEFAULTS } from '../../lib/sim/lif.mjs';
+
+export function getStaticPaths() {
+  return getSite().simDocs.filter((d) => d.published).map((d) => ({ params: { id: d.id.replace(/^sim\./, '') } }));
+}
+
+const site = getSite();
+const doc = site.simDocs.find((d) => d.id === `sim.${Astro.params.id}`);
+const model = doc.model;
+const SPEC = model === 'hh' ? HH_PARAMS : LIF_PARAMS;
+const DEFAULTS = model === 'hh' ? HH_DEFAULTS : LIF_DEFAULTS;
+const md = async (s: string) => (await renderMarkdown(s ?? '', { source: doc._file })).html;
+const inline = async (s: string) => (await md(s)).replace(/^<p>|<\/p>\s*$/g, '');
+const body = await renderMarkdown(doc.body, { source: doc._file });
+const symbols = Object.fromEntries(await Promise.all(SPEC.map(async (p) => [p.key, await inline(`$${p.symbol}$`)])));
+const GROUPS = model === 'hh'
+  ? [['stim', '刺激'], ['membrane', '膜'], ['channel', 'コンダクタンス'], ['numeric', '計算']]
+  : [['stim', '入力'], ['membrane', '膜'], ['spike', 'スパイクの規則'], ['numeric', '計算']];
+const experiments = await Promise.all((doc.experiments ?? []).map(async (e, i) => ({
+  ...e,
+  n: i + 1,
+  goalHtml: await md(e.goal),
+  procedureHtml: await md(e.procedure),
+  questions: await Promise.all(e.questions.map(async (q) => ({ q: await md(q.q), a: await md(q.a) }))),
+})));
+const presets = await Promise.all((doc.presets ?? []).map(async (p) => ({ ...p, descHtml: p.desc ? await inline(p.desc) : '' })));
+const lectures = (doc.lectures ?? []).map((l) => site.byId.lecture.get(l)).filter((l) => l?.published);
+const lectureIdsWithProblems = lectures.filter((l) => site.problems.some((p) => p.published && (p.lectures ?? []).includes(l.id)));
+
+// LIF の画面には、HH モデル（標準パラメータ・490 ms の刺激）の f-I 曲線を比較用に載せる（ビルド時に計算）
+const hhStandardFI = model === 'lif'
+  ? sweepHH({ ...HH_DEFAULTS, t_on: 10, t_dur: 490, t_max: 500 }, Array.from({ length: 41 }, (_, i) => i)).map(({ I_amp, rate_hz }) => ({ I_amp, rate_hz }))
+  : null;
+const fiAmps = model === 'lif' ? Array.from({ length: 101 }, (_, i) => Math.round(i * 0.1 * 100) / 100) : null;
+const data = { model, simId: doc.id, params: SPEC.map(({ key, label, unit, min, max }) => ({ key, label, unit, min, max })), defaults: DEFAULTS, hhStandardFI, fiAmps };
+---
+<Base title={doc.title} description={doc.summary}>
+  <div class="breadcrumb"><a href={href('/fields/mn')}>数理神経科学</a> › シミュレーション</div>
+  <h1>{doc.title}</h1>
+  <div class="meta-row">
+    <LevelBadge level={doc.level} />
+    <span class="small">解説：</span><VerificationBadge verification={doc.verification} detailed />
+  </div>
+  {doc.verification.level === 'L0' && (
+    <div class="draft-banner">この画面の解説と実験課題は下書き（L0）です。計算そのものは自動テストと Python の独立検算で確かめていますが、解説は人による通読が済んでいません。</div>
+  )}
+  <p>{doc.summary}</p>
+
+  <section id="sim-app" class="sim-app" aria-busy="false">
+    <form id="sim-form" class="sim-controls card" aria-label="パラメータ" onsubmit="return false">
+      {GROUPS.map(([g, label]) => (
+        <details open={g !== 'numeric'}>
+          <summary>{label}</summary>
+          {SPEC.filter((p) => p.group === g).map((p) => (
+            <div class="param">
+              <label for={`num-${p.key}`}>
+                {p.label} <span class="sym" set:html={symbols[p.key]} />
+              </label>
+              <div class="param-row">
+                <input type="range" data-key={p.key} min={p.min} max={p.max} step={p.step} value={DEFAULTS[p.key]} aria-label={`${p.label}（スライダー）`} />
+                <input type="number" id={`num-${p.key}`} data-key={p.key} min={p.min} max={p.max} step={p.step} value={DEFAULTS[p.key]} inputmode="decimal" />
+                <span class="unit">{p.unit}</span>
+              </div>
+              <p class="param-desc">{p.desc}</p>
+            </div>
+          ))}
+        </details>
+      ))}
+      {model === 'hh' && (
+        <p class="small muted">反転電位は固定：E<sub>Na</sub> = {E_NA} mV、E<sub>K</sub> = {E_K} mV、E<sub>L</sub> = {HH_EL} mV（6.3 °C）</p>
+      )}
+      <div class="sim-buttons">
+        <button type="button" id="reset">初期値に戻す</button>
+        <button type="button" id="share">条件の URL をコピー</button>
+      </div>
+      <p class="small muted" id="share-status" role="status"></p>
+      <details>
+        <summary>実験条件の保存</summary>
+        <div class="param-row" style="margin-top:.4rem">
+          <input type="text" id="save-name" placeholder="名前（例：gNa を 60 に）" aria-label="保存する条件の名前" />
+          <button type="button" id="save">保存</button>
+        </div>
+        <ul class="list-plain saved" id="saved-list"></ul>
+        <p class="small muted">この端末のブラウザに保存する。</p>
+      </details>
+    </form>
+
+    <div class="sim-output">
+      <div id="sim-status" class="sim-status" role="status" aria-live="polite"></div>
+      <dl id="sim-metrics" class="sim-metrics"></dl>
+      <figure class="plot"><figcaption>膜電位{model === 'lif' && '（縦線はスパイク。破線は閾値電位、点線はリセット電位）'}</figcaption><div id="plot-v"></div></figure>
+      {model === 'hh' && <figure class="plot"><figcaption>イオン電流（外向きを正。Na は内向きなので負になる）</figcaption><div id="plot-i"></div></figure>}
+      {model === 'hh' && <figure class="plot"><figcaption>ゲート変数 m・h・n</figcaption><div id="plot-g"></div></figure>}
+      <figure class="plot"><figcaption>{model === 'hh' ? '刺激電流（注入する向きを正）' : '入力電流'}</figcaption><div id="plot-s"></div></figure>
+      <p class="small muted">グラフを横にドラッグすると拡大、ダブルクリックで元に戻る。グラフにカーソルを置くと、各グラフの同じ時刻の値が出る。</p>
+
+      {model === 'hh' ? (
+        <section class="card tools" aria-labelledby="tools-h">
+          <h2 id="tools-h" class="section-title" style="margin-top:0">発火の閾値と f-I 曲線</h2>
+          <p class="small">今の条件（刺激の開始時刻・持続時間・コンダクタンスなど）のまま、刺激電流だけを変えて計算する。</p>
+          <p><button type="button" id="run-threshold">閾値を探す（二分法）</button> <span class="small" id="threshold-status" role="status"></span></p>
+          <div class="param-row small">
+            <label>電流 <input type="number" id="sweep-lo" value="0" step="0.1" /> 〜 <input type="number" id="sweep-hi" value="40" step="0.1" /> μA/cm²</label>
+            <label>刻み <input type="number" id="sweep-step" value="1" step="0.1" min="0.1" /></label>
+            <button type="button" id="run-sweep">f-I 曲線を計算</button>
+          </div>
+          <p class="small" id="sweep-status" role="status">発火頻度は刺激の後半の発火間隔から求める。長い刺激（実験 4）で使う。</p>
+          <figure class="plot"><figcaption>f-I 曲線（刺激電流と発火頻度）</figcaption><div id="plot-fi"></div></figure>
+        </section>
+      ) : (
+        <>
+          <figure class="plot"><figcaption>f-I 曲線（線は解析解、赤い点は今の条件の計算結果）</figcaption><div id="plot-fi"></div></figure>
+          <figure class="plot"><figcaption>HH モデルとの比較：標準パラメータの HH モデルの f-I 曲線（490 ms の刺激）。約 6.5 μA/cm² で 0 Hz から約 55 Hz へ跳ぶ</figcaption><div id="plot-cmp"></div></figure>
+        </>
+      )}
+    </div>
+  </section>
+
+  {presets.length > 0 && (
+    <section aria-labelledby="presets-h">
+      <h2 id="presets-h">標準的な実験例</h2>
+      <ul class="list-plain">
+        {presets.map((p) => (
+          <li><button type="button" data-preset={JSON.stringify(p.params ?? {})}>{p.label}</button> <span class="small" set:html={p.descHtml} /></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <div class="lecture-body sim-doc" set:html={body.html} />
+
+  <section aria-labelledby="params-h">
+    <h2 id="params-h">パラメータの説明</h2>
+    <table>
+      <thead><tr><th>パラメータ</th><th>記号</th><th>既定値</th><th>範囲</th><th>意味</th></tr></thead>
+      <tbody>
+        {SPEC.map((p) => (
+          <tr><td>{p.label}</td><td set:html={symbols[p.key]} /><td>{DEFAULTS[p.key]} {p.unit}</td><td>{p.min}〜{p.max}</td><td>{p.desc}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="exp-h">
+    <h2 id="exp-h">実験課題</h2>
+    {experiments.map((e) => (
+      <article class="block block-experiment" id={`exp-${e.id}`}>
+        <header class="block-head"><strong class="block-kind">実験 {e.n}</strong>　<span class="block-title">{e.title}</span></header>
+        <div class="block-body">
+          <p><strong>目的</strong></p>
+          <div set:html={e.goalHtml} />
+          <p><strong>操作方法</strong> <button type="button" class="small" data-preset={JSON.stringify(e.preset ?? {})}>条件を読み込む</button></p>
+          <div set:html={e.procedureHtml} />
+          <p><strong>考察課題</strong></p>
+          <ol>
+            {e.questions.map((q) => (
+              <li>
+                <div set:html={q.q} />
+                <details><summary>解答例</summary><div set:html={q.a} /></details>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section aria-labelledby="rel-h">
+    <h2 id="rel-h">関連する講義と問題</h2>
+    {lectures.length ? (
+      <ul>{lectures.map((l) => <li><a href={href(`/lectures/${l.id}`)}>{l.title}</a></li>)}</ul>
+    ) : <p class="planned-note">関連講義は検証待ち（準備中）。</p>}
+    {lectureIdsWithProblems.length > 0 && (
+      <p>{lectureIdsWithProblems.map((l) => <a class="button" href={href(`/practice?lecture=${l.id}&start=1`)}>「{l.title}」の問題を解く</a>)}</p>
+    )}
+  </section>
+
+  <script type="application/json" id="sim-data" set:html={JSON.stringify(data)} />
+</Base>
+
+<style>
+  .sim-app { display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1.2rem; align-items: start; margin: 1rem 0 2rem; }
+  .sim-controls { position: sticky; top: 0.6rem; max-height: calc(100vh - 1.2rem); overflow-y: auto; padding: 0.6rem 0.9rem; }
+  .sim-controls details { border-bottom: 1px solid var(--line-2); padding: 0.35rem 0; }
+  .sim-controls summary { font-weight: 600; font-size: 0.9rem; }
+  .param { margin: 0.45rem 0 0.6rem; }
+  .param label { font-size: 0.86rem; display: block; }
+  .sym { color: var(--ink-3); margin-left: 0.2rem; }
+  .param-row { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
+  .param-row input[type="range"] { flex: 1 1 8rem; min-width: 6rem; accent-color: var(--accent); }
+  .param-row input[type="number"], .tools input[type="number"] { width: 5.6rem; font: inherit; font-size: 0.88rem; padding: 0.15rem 0.3rem; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--ink); }
+  .param-row input[type="text"] { flex: 1; font-size: 0.88rem; }
+  .param-row input[aria-invalid="true"] { border-color: var(--v0); }
+  .unit { font-size: 0.78rem; color: var(--ink-3); white-space: nowrap; }
+  .param-desc { font-size: 0.76rem; color: var(--ink-3); margin: 0.1rem 0 0; line-height: 1.5; }
+  .sim-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.7rem 0 0.2rem; }
+  .saved :global(li) { display: flex; gap: 0.4rem; align-items: center; padding: 0.25rem 0; }
+  .sim-status :global(ul) { margin: 0 0 0.6rem; padding-left: 1.1rem; font-size: 0.86rem; color: var(--ink-2); }
+  .sim-status :global(li.err) { color: var(--v0); font-weight: 600; }
+  .sim-metrics { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.4rem 0.8rem; margin: 0 0 0.8rem; }
+  .sim-metrics :global(div) { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0.35rem 0.6rem; }
+  .sim-metrics :global(dt) { font-size: 0.74rem; color: var(--ink-3); }
+  .sim-metrics :global(dd) { margin: 0; font-weight: 600; font-size: 0.95rem; }
+  .plot { margin: 0 0 0.6rem; }
+  .plot figcaption { font-size: 0.8rem; color: var(--ink-2); margin-bottom: 0.1rem; }
+  .plot > div { width: 100%; }
+  .tools { margin-top: 1rem; }
+  .sim-app[aria-busy="true"] .sim-output { opacity: 0.85; }
+  :global(.u-legend) { font-size: 0.78rem; }
+  :global(.u-legend .u-marker) { width: 0.8em; height: 0.8em; }
+  @media (max-width: 960px) {
+    .sim-app { grid-template-columns: minmax(0, 1fr); }
+    .sim-controls { position: static; max-height: none; }
+  }
+</style>
+
+<script>
+  import '../../scripts/sim-app.js';
+</script>

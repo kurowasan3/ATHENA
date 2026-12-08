@@ -30,7 +30,7 @@ jobs:
         run: npx astro build
         env:
           ATHENA_INCLUDE_DRAFTS: '1'
-      - name: ブラウザでの演習の一連の流れ（出題・採点・記録・復習）
+      - name: ブラウザでの確認（演習の一連の流れ、シミュレーションの操作・入力拒否・保存・負荷・スマホ幅）
         run: npm run e2e
 
   math-checks:
@@ -43,5 +43,13 @@ jobs:
           cache: pip
           cache-dependency-path: checks/requirements.txt
       - run: pip install -r checks/requirements.txt
-      - name: 自動検算（SymPy・SciPy）と講義の実装例の実行
+      # シミュレーションの独立検算は、JS の実装を Node で動かして SciPy の結果と突き合わせる
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 自動検算（SymPy・SciPy）・シミュレーションの独立検算・講義の実装例の実行
         run: python -m pytest checks -q
+        env:
+          ATHENA_REQUIRE_NODE: '1'

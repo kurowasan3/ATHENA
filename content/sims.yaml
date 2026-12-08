@@ -1,11 +1,13 @@
 # シミュレーション（設計書 2 章 D）。status: planned は「準備中」と表示する。
 - id: sim.hh
   title: Hodgkin–Huxley モデル
-  status: planned
-  phase: MVP（Phase 2 で実装）
+  model: hh
+  status: available
+  phase: MVP（Phase 2）
   description: 膜電位・ゲート変数・イオン電流を実際に数値積分し、刺激電流や最大コンダクタンスを変えて応答を見る。
 - id: sim.lif
   title: LIF モデルと f-I 曲線
-  status: planned
-  phase: MVP（Phase 2 で実装）
+  model: lif
+  status: available
+  phase: MVP（Phase 2）
   description: 膜電位とスパイク列を計算し、f-I 曲線を解析解と比べる。

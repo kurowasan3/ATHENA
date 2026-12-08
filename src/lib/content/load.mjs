@@ -99,6 +99,11 @@ export function loadContent(root) {
   const datasets = walk(path.join(contentDir, 'datasets'), (p) => p.endsWith('.yaml')).flatMap((f) => readList(f, rel));
   const simsFile = path.join(contentDir, 'sims.yaml');
   const sims = fs.existsSync(simsFile) ? readList(simsFile, rel) : [];
+  // シミュレーション画面の解説（1 つのシミュレーション = 1 ファイル）
+  const simDocs = walk(path.join(contentDir, 'sims'), (p) => p.endsWith('.md')).map((file) => {
+    const { data, body } = splitFrontmatter(fs.readFileSync(file, 'utf8'), rel(file));
+    return { ...data, body, _file: rel(file), _fileName: path.basename(file) };
+  });
 
-  return { fields, concepts, lectures, problems, references, datasets, sims };
+  return { fields, concepts, lectures, problems, references, datasets, sims, simDocs };
 }

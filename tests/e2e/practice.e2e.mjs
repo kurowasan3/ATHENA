@@ -2,27 +2,11 @@
 // 演習の一連の流れをブラウザで確かめる（下書き表示ビルド dist/ に対して実行する）。
 //   ATHENA_INCLUDE_DRAFTS=1 npx astro build && node tests/e2e/practice.e2e.mjs
 // 環境変数 CHROME_PATH で Chrome の場所を指定できる（既定は /usr/bin/google-chrome）。
-import http from 'node:http';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { startServer, launch } from './harness.mjs';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../dist');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
-const server = http.createServer((req, res) => {
-  let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  let file = path.join(root, p);
-  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
-  if (!fs.existsSync(file)) { res.writeHead(404); return res.end(); }
-  res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream' });
-  fs.createReadStream(file).pipe(res);
-});
-await new Promise((r) => server.listen(0, r));
-const url = `http://localhost:${server.address().port}`;
-
+const { url, close } = await startServer();
 const shots = process.env.E2E_SHOTS;
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const browser = await launch();
 const failures = [];
 const check = (cond, msg) => { if (!cond) failures.push(msg); console.log(`${cond ? '✓' : '✗'} ${msg}`); };
 
@@ -126,7 +110,7 @@ try {
   check(errors.length === 0, `ページの JavaScript エラーなし${errors.length ? '：' + errors.join(' / ') : ''}`);
 } finally {
   await browser.close();
-  server.close();
+  close();
 }
 
 if (failures.length) {
