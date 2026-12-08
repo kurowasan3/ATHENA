@@ -37,6 +37,13 @@ def test_hh_claims():
     tlong = thr(t_on=10, t_dur=190, t_max=200)["threshold"]
     assert near(t1, 6.92, 0.02) and near(t05, 13.3, 0.05) and near(tlong, 2.25, 0.02)
     assert near(t1 * 1, 6.9, 0.05) and near(t05 * 0.5, 6.6, 0.05)
+    # 積（電荷）は刺激が長いほど大きい：0.1 ms で約 6.5、2 ms で約 7.7 nC/cm²
+    q = [d * thr(t_on=10, t_dur=d, t_max=50)["threshold"] for d in (0.1, 0.5, 1, 2)]
+    assert q == sorted(q) and near(q[0], 6.5, 0.05) and near(q[-1], 7.7, 0.05)
+    # 静止時のコンダクタンス：K 約 0.37、漏れ 0.3 mS/cm²（電荷が逃げる経路）
+    import hh_reference as ref
+    n_rest = ref.steady(-65.0)["n"][0]
+    assert near(36 * n_rest**4, 0.37, 0.005)
     # 長い刺激では閾値を超えても 1 回だけ（反復発火には実験 4 の強さが要る）
     assert all(hh(I_amp=I, t_dur=190, t_max=200)["count"] == 1 for I in (2.3, 3, 5))
 
@@ -138,6 +145,9 @@ def test_lif_claims():
     # 実験 4
     assert near(full(I_amp=5), 179.6, 0.05) and near(full(I_amp=5, t_ref=5), 116.7, 0.05)
     assert full(I_amp=20, t_ref=5) < 200
+    # HH 解説の実験 4：LIF の f-I 曲線は始まりで傾きが無限大（差分の傾きが ε → 0 で増え続ける）
+    slopes = [full(I_amp=1.5 + 2 * e) / e - full(I_amp=1.5 + e) / e for e in (1e-2, 1e-3, 1e-4)]
+    assert slopes[0] < slopes[1] < slopes[2]
     # 既定（約 63 Hz）
     assert near(lif()["rate_hz"], 63, 1)
     # 不応期 0 なら、強い入力で 1/t_ref の上限はない
