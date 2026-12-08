@@ -119,7 +119,7 @@ const data = { model, simId: doc.id, params: SPEC.map(({ key, label, unit, min, 
       ) : (
         <>
           <figure class="plot"><figcaption>f-I 曲線（線は解析解、赤い点は今の条件の計算結果）</figcaption><div id="plot-fi"></div></figure>
-          <figure class="plot"><figcaption>HH モデルとの比較：標準パラメータの HH モデルの f-I 曲線（490 ms の刺激）。約 6.5 μA/cm² で 0 Hz から約 55 Hz へ跳ぶ</figcaption><div id="plot-cmp"></div></figure>
+          <figure class="plot"><figcaption>HH モデルとの比較：標準パラメータの HH モデルの f-I 曲線（490 ms の刺激）。1 刻みの計算では 6 と 7 μA/cm² の間で 0 Hz から約 58 Hz へ跳ぶ（境目は約 6.26 μA/cm²）</figcaption><div id="plot-cmp"></div></figure>
         </>
       )}
     </div>

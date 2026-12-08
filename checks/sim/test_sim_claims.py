@@ -128,6 +128,13 @@ def test_hh_claims():
     assert sub["count"] == 0 and near(sub["max_V"], -60, 1)  # 「少し上がって落ち着く」
     reb = hh(I_amp=-5, t_on=5, t_dur=20, t_max=60)
     assert reb["count"] == 1 and 25 < reb["spikes"][0]["time"] < 35  # 解放の「直後」に 1 回
+    # 仕組み（LIF 解説の実験 3）：過分極の間に h が増え n が減る
+    g = js("hh", {**HH_DEFAULTS, "I_amp": -5, "t_on": 5, "t_dur": 20, "t_max": 60}, at=[4.99, 24.99])["at"]
+    assert g[1]["h"] > g[0]["h"] + 0.1 and g[1]["n"] < g[0]["n"] - 0.03
+
+    # LIF 画面の比較グラフ（1 刻みの f-I）：6 では続かず、7 で約 58 Hz
+    assert hh(I_amp=6, t_dur=490, t_max=500)["rate_hz"] is None
+    assert near(hh(I_amp=7, t_dur=490, t_max=500)["rate_hz"], 58, 1)
 
 
 def test_lif_claims():
@@ -148,6 +155,25 @@ def test_lif_claims():
     # HH 解説の実験 4：LIF の f-I 曲線は始まりで傾きが無限大（差分の傾きが ε → 0 で増え続ける）
     slopes = [full(I_amp=1.5 + 2 * e) / e - full(I_amp=1.5 + e) / e for e in (1e-2, 1e-3, 1e-4)]
     assert slopes[0] < slopes[1] < slopes[2]
+    # 実験 3 の考察：LIF でも閾値電流は刺激の長さで変わる（1 ms で約 15.8、20 ms で約 1.7 nA）。解析解とも一致
+    def lif_threshold(d):
+        lo, hi = 0.0, 20.0
+        while hi - lo > 1e-3:
+            mid = (lo + hi) / 2
+            if lif(I_amp=mid, t_on=10, t_dur=d, t_max=60)["count"] > 0:
+                hi = mid
+            else:
+                lo = mid
+        return hi
+    for d, expect in ((1, 15.8), (20, 1.7)):
+        analytic = 15 / (10 * (1 - math.exp(-d / 10)))
+        assert near(lif_threshold(d), analytic, 2e-3) and near(analytic, expect, 0.05)
+    # 過分極からの解放では LIF は発火しない
+    assert lif(I_amp=-5, t_on=5, t_dur=20, t_max=60)["count"] == 0
+    # 強い入力と長い不応期の例：10 nA・5 ms で約 151 Hz
+    assert near(full(I_amp=10, t_ref=5), 151, 0.5)
+    # 既定値は細胞全体の膜容量 1 nF に当たる（τ_m / R_in = 10 ms / 10 MΩ）
+    assert LIF_DEFAULTS["tau_m"] / LIF_DEFAULTS["R_m"] == 1.0
     # 既定（約 63 Hz）
     assert near(lif()["rate_hz"], 63, 1)
     # 不応期 0 なら、強い入力で 1/t_ref の上限はない

@@ -65,7 +65,11 @@ function hhDetail(r) {
     const a = s.I_Na[i - 1], b = s.I_Na[i], c = s.I_Na[i + 1];
     if (Math.abs(b) > 50 && ((b < a && b <= c) || (b > a && b >= c))) ext.push({ t: s.t[i], I_Na: b, V: s.V[i] });
   }
+  // 指定した時刻の膜電位とゲート変数（req.at、ms）
+  const dt = s.t[1] - s.t[0];
+  const at = (req.at ?? []).map((x) => { const i = Math.min(s.t.length - 1, Math.round(x / dt)); return { t: s.t[i], V: s.V[i], m: s.m[i], h: s.h[i], n: s.n[i] }; });
   return {
+    at,
     first_peak: { t: s.t[ip], V: s.V[ip], m: s.m[ip], h: s.h[ip], n: s.n[ip], I_Na: s.I_Na[ip], I_K: s.I_K[ip] },
     I_Na_min_t: s.t[iNa],
     I_K_max_t: s.t[iK],

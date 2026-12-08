@@ -1,10 +1,10 @@
 // Leaky Integrate-and-Fire モデル（ブラウザ・単体テスト・Python 検算で共用する純粋関数）。
 //
-//   τ_m dV/dt = −(V − E_L) + R_m I(t)     （V < V_th のとき）
+//   τ_m dV/dt = −(V − E_L) + R_in I(t)    （V < V_th のとき。R_in は入力抵抗。パラメータ名は R_m のまま）
 //   V が V_th に達した時刻をスパイクとし、V を V_reset に戻して不応期 t_ref の間そのまま保つ。
 //
-// 単位：V [mV]、t [ms]、R_m [MΩ]、I [nA]（MΩ × nA = mV）。
-// 刺激電流が一定の区間では解析解 V(t) = V∞ + (V0 − V∞) e^{−t/τ}（V∞ = E_L + R_m I）でつなぎ、
+// 単位：V [mV]、t [ms]、R_in [MΩ]、I [nA]（MΩ × nA = mV）。
+// 刺激電流が一定の区間では解析解 V(t) = V∞ + (V0 − V∞) e^{−t/τ}（V∞ = E_L + R_in I）でつなぎ、
 // 閾値に達する時刻も解析的に求める。したがってスパイク時刻は時間刻みに依らず正確で、
 // 時間刻みは描画用の標本化の間隔にだけ使う。
 
@@ -12,14 +12,14 @@ export const MAX_SAMPLES = 400_000;
 
 export const LIF_PARAMS = [
   { key: 'I_amp', label: '入力電流', symbol: 'I', unit: 'nA', min: -5, max: 20, step: 0.05, default: 2, group: 'stim',
-    desc: '細胞内へ注入する電流。膜抵抗をかけた R_m I が、定常状態で静止電位から何 mV 上がるかを表す。' },
+    desc: '細胞内へ注入する電流。入力抵抗をかけた R_in I が、定常状態で静止電位から何 mV 上がるかを表す。' },
   { key: 't_on', label: '刺激の開始時刻', symbol: 't_{\\mathrm{on}}', unit: 'ms', min: 0, max: 2000, step: 1, default: 20, group: 'stim',
     desc: 'この時刻から矩形の電流を流す。' },
   { key: 't_dur', label: '刺激の持続時間', symbol: 't_{\\mathrm{dur}}', unit: 'ms', min: 0, max: 2000, step: 1, default: 160, group: 'stim',
     desc: '電流を流し続ける長さ。' },
   { key: 'tau_m', label: '膜時定数', symbol: '\\tau_m', unit: 'ms', min: 1, max: 100, step: 0.5, default: 10, group: 'membrane',
-    desc: 'R_m C_m。膜電位が定常値に近づく速さを決める。' },
-  { key: 'R_m', label: '膜抵抗（入力抵抗）', symbol: 'R_m', unit: 'MΩ', min: 1, max: 500, step: 1, default: 10, group: 'membrane',
+    desc: '比膜抵抗 × 比膜容量（= 入力抵抗 × 細胞全体の膜容量）。膜電位が定常値に近づく速さを決める。' },
+  { key: 'R_m', label: '入力抵抗', symbol: 'R_{\\mathrm{in}}', unit: 'MΩ', min: 1, max: 500, step: 1, default: 10, group: 'membrane',
     desc: '細胞全体の入力抵抗。大きいほど同じ電流で大きく脱分極する。' },
   { key: 'E_L', label: '静止膜電位', symbol: 'E_L', unit: 'mV', min: -90, max: -40, step: 0.5, default: -65, group: 'membrane',
     desc: '入力がないときに膜電位が落ち着く電位。' },

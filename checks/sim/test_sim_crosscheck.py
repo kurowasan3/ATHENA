@@ -25,9 +25,9 @@ HH_DEFAULTS = dict(I_amp=10, t_on=10, t_dur=40, C_m=1, V0=-65, g_Na=120, g_K=36,
 LIF_DEFAULTS = dict(I_amp=2, t_on=20, t_dur=160, tau_m=10, R_m=10, E_L=-65, V_th=-50, V_reset=-65, t_ref=2, t_max=200, dt=0.1)
 
 
-def js(model, params, sample_ms=0.5):
+def js(model, params, sample_ms=0.5, at=None):
     out = subprocess.run(
-        [NODE, str(ROOT / "scripts" / "sim-dump.mjs"), json.dumps({"model": model, "params": params, "sample_ms": sample_ms})],
+        [NODE, str(ROOT / "scripts" / "sim-dump.mjs"), json.dumps({"model": model, "params": params, "sample_ms": sample_ms, "at": at or []})],
         capture_output=True, text=True, check=True, cwd=ROOT,
     )
     return json.loads(out.stdout)
