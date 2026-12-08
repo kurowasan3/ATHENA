@@ -23,14 +23,16 @@ problems: [p.mn.membrane.0001]
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-08
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_membrane.py::test_nernst_from_boltzmann
     - checks/mn/test_membrane.py::test_nernst_from_zero_flux
     - checks/mn/test_membrane.py::test_nernst_example_values
     - checks/mn/test_membrane.py::test_nernst_is_linear_in_log_concentration
     - checks/mn/test_membrane.py::test_lecture_numbers_misc
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-08 に通読担当が通読した（docs/reviews/mn-ch01.md）。
 authoring:
   by: ai-assisted
 ---

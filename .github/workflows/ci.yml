@@ -26,6 +26,8 @@ jobs:
         run: npx astro build
       - name: 公開ビルドに下書きが含まれていないことの確認
         run: node scripts/check-public-build.mjs
+      - name: 公開ビルドでのブラウザ確認（公開中の講義・演習・シミュレーション）
+        run: npm run e2e
       - name: 下書き表示ビルド（L0 も含めて描画できること）
         run: npx astro build
         env:

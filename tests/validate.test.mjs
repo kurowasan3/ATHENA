@@ -66,6 +66,7 @@ describe('検証レベルの規則', () => {
     const c = fresh();
     const l = c.lectures.find((x) => x.authoring.by === 'ai-assisted');
     l.verification = { ...l.verification, level: 'L1', checked_on: '2026-12-08' };
+    delete l.verification.reviewed_by; // すでに L1 の講義でも、通読の記録を消せば拒否される
     expect(errorsOf(c).join('\n')).toMatch(/reviewed_by/);
     l.verification.reviewed_by = 'reviewer';
     expect(errorsOf(c)).toEqual([]);

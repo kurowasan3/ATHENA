@@ -38,7 +38,9 @@ origin:
 authoring:
   by: ai-assisted
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-08
+  reviewed_by: reviewer
   checks:
     - checks/test_problem_answers.py::test_answers_recomputed
     - checks/test_problem_answers.py::test_expression_variants_match_sympy

@@ -23,14 +23,16 @@ problems: []
 papers: []
 simulations: [sim.hh, sim.lif]
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-08
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_membrane.py::test_bilayer_capacitance_estimate
     - checks/mn/test_membrane.py::test_charge_fraction_is_small
     - checks/mn/test_membrane.py::test_chord_conductance_steady_state
     - checks/mn/test_membrane.py::test_equivalent_circuit_relaxes_with_time_constant
     - checks/mn/test_membrane.py::test_lecture_numbers_misc
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-08 に通読担当が通読した（docs/reviews/mn-ch01.md）。
 authoring:
   by: ai-assisted
 ---

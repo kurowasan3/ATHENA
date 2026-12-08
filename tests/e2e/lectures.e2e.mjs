@@ -6,6 +6,7 @@
 import { startServer, launch } from './harness.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import fs from 'node:fs';
 import { loadContent } from '../../src/lib/content/load.mjs';
 
 const STRICT = ['mn.membrane.'];
@@ -18,15 +19,13 @@ const check = (cond, msg) => { if (!cond) failures.push(msg); console.log(`${con
 
 try {
   for (const l of lectures) {
+    // このビルドに含まれていない講義（公開ビルドの L0）は飛ばす
+    if (!fs.existsSync(path.join(root, 'dist', 'lectures', l.id, 'index.html'))) continue;
     const strict = l.verification.level !== 'L0' || STRICT.some((p) => l.id.startsWith(p));
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    const res = await page.goto(`${url}/lectures/${l.id}/`);
-    if (!res || res.status() !== 200) {
-      await page.close();
-      continue; // このビルドに含まれていない講義
-    }
+    await page.goto(`${url}/lectures/${l.id}/`);
     await page.waitForTimeout(150);
     const r = await page.evaluate(() => {
       document.querySelectorAll('details').forEach((d) => { d.open = true; });

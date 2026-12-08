@@ -30,7 +30,9 @@ papers:
     citation: "Hodgkin AL, Katz B (1949) The effect of sodium ions on the electrical activity of the giant axon of the squid. J Physiol 108(1): 37–77"
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-08
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_membrane.py::test_ghk_current_from_constant_field
     - checks/mn/test_membrane.py::test_ghk_voltage_is_zero_current
@@ -42,7 +44,7 @@ verification:
     - checks/mn/test_membrane.py::test_ghk_current_zero_at_nernst_and_rectifies
     - checks/mn/test_membrane.py::test_ghk_chloride_rewrite
     - checks/mn/test_membrane.py::test_ghk_voltage_symbolic
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-08 に通読担当が通読した（docs/reviews/mn-ch01.md）。
 authoring:
   by: ai-assisted
 ---
