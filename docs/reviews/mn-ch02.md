@@ -55,3 +55,5 @@ L0 → L1 に上げるための監査（2026-12-08）。第 1 章（[mn-ch01.md]
 ## 5. L1 にする手順
 
 問題がなければ、講義 2 項と問題 6 問の `verification` を `level: L1` にし、`checked_on` と `reviewed_by: reviewer` を足す。
+
+**2026-12-09**：通読担当の通読を受けて、講義 2 項と問題 6 問を L1 に上げた（`reviewed_by: reviewer`）。

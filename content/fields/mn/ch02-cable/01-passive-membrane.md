@@ -22,14 +22,16 @@ problems: [p.mn.cable.0001]
 papers: []
 simulations: [sim.lif]
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_cable.py::test_rc_step_response
     - checks/mn/test_cable.py::test_rc_example_numbers
     - checks/test_code_blocks.py::test_lecture_code_blocks_run
     - checks/mn/test_cable.py::test_euler_is_first_order
     - checks/mn/test_cable.py::test_time_constant_does_not_depend_on_size
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch02.md）。
 authoring:
   by: ai-assisted
 ---

@@ -22,7 +22,9 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_cable.py::test_cable_equation_from_conservation
     - checks/mn/test_cable.py::test_cable_steady_state_solution
@@ -30,7 +32,7 @@ verification:
     - checks/mn/test_cable.py::test_cable_equation_from_ohm_and_conservation
     - checks/mn/test_cable.py::test_compartment_chain_decays_with_length_constant
     - checks/mn/test_cable.py::test_finite_difference_implementation_value
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch02.md）。
 authoring:
   by: ai-assisted
 ---
