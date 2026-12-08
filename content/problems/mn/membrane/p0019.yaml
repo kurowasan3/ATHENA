@@ -34,7 +34,11 @@ solution: |
   J = P\,u\,\frac{c_{\mathrm{in}} - c_{\mathrm{out}}e^{-u}}{1 - e^{-u}}
   $$
 
-  よくある誤りは、積分の上端で $e^{-ux/L}$ を $e^{-u}$ でなく $e^{u}$ とすること（内外の役割が逆の式になる）と、$\int_0^L e^{-ux/L}dx = \frac{L}{u}(1 - e^{-u})$ の $u$ を落とすことである。後者では $V$ によらない式になってしまう。
+  つまずきやすいのは次の 3 か所である。
+
+  1. **積分因子**：$e^{+ux/L}$ をかけると左辺が 1 つの微分にまとまらない。$\frac{d}{dx}(c\,e^{-ux/L}) = e^{-ux/L}\left(\frac{dc}{dx} - \frac{u}{L}c\right)$ を確かめてから進む。
+  2. **積分**：$\int_0^L e^{-ux/L}dx = \frac{L}{u}(1 - e^{-u})$。ここで $u$ を落とすと、$V$ によらない式（`P*(c_in - c_out*exp(-u))/(1 - exp(-u))`）になってしまう。
+  3. **境界条件**：上端 $x = L$ が外側なので $c(L)e^{-u} = \beta c_{\mathrm{out}}e^{-u}$。内外を取り違えると $e^{u}$ の付いた、内外の役割が逆の式になる。$u \to 0$ で $P(c_{\mathrm{in}} - c_{\mathrm{out}})$ になるか、$c_{\mathrm{out}}e^{-u} = c_{\mathrm{in}}$（ネルンスト電位）で $J = 0$ になるかで、結果を確かめられる。
   $u \to 0$ では $J \to P(c_{\mathrm{in}} - c_{\mathrm{out}})$（純粋な拡散）になることも確かめるとよい。
 lectures: [mn.membrane.02]
 papers: []
