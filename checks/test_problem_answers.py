@@ -153,9 +153,30 @@ def test_expression_variants_match_sympy(problem):
         for x in spec.get("accept", []):
             d = sp.simplify(sp.expand_log(to_sympy(x, syms) - ref, force=True))
             assert d == 0, f"受理例「{x}」が正解と等価でない"
+            # 記号計算に加え、高精度の数値でも範囲内のすべての点で一致すること
+            assert _max_rel_diff(to_sympy(x, syms), ref, spec["variables"], syms) < 1e-30, f"受理例「{x}」が数値で一致しない"
         for x in spec.get("reject", []):
-            d = sp.simplify(sp.expand_log(to_sympy(x, syms) - ref, force=True))
-            assert d != 0, f"拒否例「{x}」が正解と等価になっている"
+            # simplify が 0 にできないだけでは「等価でない」証明にならない。値が違う点（反例）を実際に示す
+            assert _max_rel_diff(to_sympy(x, syms), ref, spec["variables"], syms) > 1e-6, f"拒否例「{x}」が正解と区別できない（反例が見つからない）"
+
+
+def _max_rel_diff(a, b, variables, syms, n=40):
+    """変数の範囲内の点で、2 つの式の相対差の最大値を 50 桁の精度で求める（範囲の両端も含める）。"""
+    import random
+    import mpmath
+    mpmath.mp.dps = 50
+    rnd = random.Random(12345)
+    names = list(variables)
+    fa = sp.lambdify([syms[k] for k in names], a, "mpmath")
+    fb = sp.lambdify([syms[k] for k in names], b, "mpmath")
+    worst = mpmath.mpf(0)
+    for j in range(n):
+        pt = [mpmath.mpf(variables[k][0] if j == 0 else variables[k][1] if j == 1 else variables[k][0] + (variables[k][1] - variables[k][0]) * rnd.random()) for k in names]
+        va, vb = fa(*pt), fb(*pt)
+        if not (mpmath.isfinite(va) and mpmath.isfinite(vb)) or mpmath.im(va) != 0 or mpmath.im(vb) != 0:
+            continue
+        worst = max(worst, abs(va - vb) / max(abs(va), abs(vb), mpmath.mpf("1e-40")))
+    return worst
 
 
 def test_self_graded_have_rubric():

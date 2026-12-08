@@ -18,7 +18,10 @@ solution: |
   $P_\mathrm{Na}$ を 20 にすると
 
   $$
-  V = 24.08\,\ln\frac{20 + 20\times 440 + 0.45\times 40}{400 + 20\times 50 + 0.45\times 560} = 24.08\,\ln\frac{8838}{1652} \approx +40.4\ \mathrm{mV}
+  \begin{aligned}
+  V &= 24.08\,\ln\frac{20 + 20\times 440 + 0.45\times 40}{400 + 20\times 50 + 0.45\times 560} \\
+  &= 24.08\,\ln\frac{8838}{1652} \approx +40.4\ \mathrm{mV}
+  \end{aligned}
   $$
 
   $E_\mathrm{Na} \approx +52$ mV に近づくが一致はしない。活動電位の頂点が $E_\mathrm{Na}$ に届かないことと対応している。

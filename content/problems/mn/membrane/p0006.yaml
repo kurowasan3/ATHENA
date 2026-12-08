@@ -21,6 +21,8 @@ solution: |
   $$
   V = -\frac{RT}{zF}\ln\frac{c_{\mathrm{in}}}{c_{\mathrm{out}}} = \frac{RT}{zF}\ln\frac{c_{\mathrm{out}}}{c_{\mathrm{in}}}
   $$
+
+  右辺のマイナスを落とすと、比が内/外のまま符号だけが逆の式になる。比を外/内に直すときにマイナスが消えることを確かめる。
 lectures: [mn.membrane.01]
 papers: []
 origin:

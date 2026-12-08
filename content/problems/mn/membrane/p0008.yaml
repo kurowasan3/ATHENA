@@ -23,6 +23,8 @@ solution: |
   $$
 
   なので $c_{\mathrm{out}}/c_{\mathrm{in}} = e^{kV}$。$V$ について解けばネルンスト式になる。
+
+  積分の上端が外側なので $\int d\phi = \phi_{\mathrm{out}} - \phi_{\mathrm{in}} = -V$ になる。ここを $+V$ とすると、答えが $e^{-kV}$ になる誤りが起こる。
 lectures: [mn.membrane.01]
 papers: []
 origin:

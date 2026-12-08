@@ -18,7 +18,10 @@ solution: |
   $RT/F \approx 24.08$ mV。陰イオンの Cl⁻ だけ内外を入れ替えることに注意して
 
   $$
-  V = 24.08\,\ln\frac{20 + 0.04\times 440 + 0.45\times 40}{400 + 0.04\times 50 + 0.45\times 560} = 24.08\,\ln\frac{55.6}{654} \approx -59.4\ \mathrm{mV}
+  \begin{aligned}
+  V &= 24.08\,\ln\frac{20 + 0.04\times 440 + 0.45\times 40}{400 + 0.04\times 50 + 0.45\times 560} \\
+  &= 24.08\,\ln\frac{55.6}{654} \approx -59.4\ \mathrm{mV}
+  \end{aligned}
   $$
 
   Cl⁻ の内外を入れ替え忘れると約 −9 mV になる。

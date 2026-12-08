@@ -10,7 +10,7 @@
     "preview": "astro preview",
     "test": "vitest run",
     "check:math": "python3 -m pytest checks -q",
-    "e2e": "node tests/e2e/practice.e2e.mjs && node tests/e2e/sim.e2e.mjs"
+    "e2e": "node tests/e2e/practice.e2e.mjs && node tests/e2e/sim.e2e.mjs && node tests/e2e/lectures.e2e.mjs"
   },
   "repository": {
     "type": "git",

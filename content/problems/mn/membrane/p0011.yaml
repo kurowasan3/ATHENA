@@ -18,7 +18,10 @@ solution: |
   $v = FV/RT$ とおくと、電流の和が 0 になる条件は
 
   $$
-  P_\mathrm{K}\left([\mathrm{K}]_i - [\mathrm{K}]_o e^{-v}\right) + P_\mathrm{Na}\left([\mathrm{Na}]_i - [\mathrm{Na}]_o e^{-v}\right) = 0
+  \begin{aligned}
+  &P_\mathrm{K}\left([\mathrm{K}]_i - [\mathrm{K}]_o e^{-v}\right) \\
+  &\quad + P_\mathrm{Na}\left([\mathrm{Na}]_i - [\mathrm{Na}]_o e^{-v}\right) = 0
+  \end{aligned}
   $$
 
   $e^{-v}$ について解いて
@@ -26,6 +29,8 @@ solution: |
   $$
   V = \frac{RT}{F}\ln\frac{P_\mathrm{K}[\mathrm{K}]_o + P_\mathrm{Na}[\mathrm{Na}]_o}{P_\mathrm{K}[\mathrm{K}]_i + P_\mathrm{Na}[\mathrm{Na}]_i}
   $$
+
+  透過係数は、それぞれのイオンの濃度にだけかかる。$P$ を落として濃度を足し合わせると、透過のしやすさの違いが消えてしまう。
 lectures: [mn.membrane.02]
 papers: []
 origin:

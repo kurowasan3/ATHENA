@@ -2,7 +2,7 @@
 id: sim.lif
 title: LIF モデルの数値実験と HH モデルとの比較
 level: ua
-lectures: [mn.cable.01]
+lectures: [mn.membrane.03, mn.cable.01]
 summary: >-
   受動膜にスパイクの規則（閾値に達したらリセット）を足しただけの最も簡単なスパイクモデル。
   膜電位とスパイク時刻を解析解で正確に求め、f-I 曲線を HH モデルと比べる。

@@ -4,7 +4,7 @@ difficulty: 2
 level: ub
 concepts: [mn.nernst]
 statement: |
-  20 °C で、1 価の陽イオンの外液濃度を 10 倍にすると、そのイオンのネルンスト電位は何 mV 変化するか。$R = 8.314$ J/(mol·K)、$F = 96485$ C/mol とする。
+  20 °C で、1 価の陽イオンの外液濃度を 10 倍にすると、そのイオンのネルンスト電位はどれだけ変化するか。増える向きを正として mV 単位で答えよ。$R = 8.314$ J/(mol·K)、$F = 96485$ C/mol とする。
 answer:
   kind: numeric
   value: 58.17
@@ -21,7 +21,7 @@ solution: |
   \Delta E = \frac{RT}{F}\ln 10 \approx 58.2\ \mathrm{mV}
   $$
 
-  37 °C なら約 61.5 mV になる。
+  外液濃度が増えると $\ln(c_{\mathrm{out}}/c_{\mathrm{in}})$ が増えるので、陽イオンの平衡電位は上がる（正の変化）。37 °C なら約 61.5 mV になる。常用対数と取り違えて $RT/F$ だけを答える（約 25.3 mV）誤りに注意する。
 lectures: [mn.membrane.01]
 papers: []
 origin:

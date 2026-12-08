@@ -21,7 +21,7 @@ solution: |
   E_\mathrm{Na} = 26.73\,\ln\frac{145}{15} \approx +60.6\ \mathrm{mV}
   $$
 
-  外側の濃度が高いので正になる。
+  外側の濃度が高いので正になる。濃度の比を内/外と逆にすると、符号が逆の −60.6 mV になる。
 lectures: [mn.membrane.01]
 papers: []
 origin:

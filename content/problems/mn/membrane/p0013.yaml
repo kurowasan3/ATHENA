@@ -16,7 +16,10 @@ hints:
   - 1 m² = 10⁴ cm²、1 F = 10⁶ μF。
 solution: |
   $$
-  c_m = \frac{2.1 \times 8.854\times10^{-12}}{3\times10^{-9}}\ \mathrm{F/m^2} \approx 6.20\times10^{-3}\ \mathrm{F/m^2}
+  \begin{aligned}
+  C_m &= \frac{2.1 \times 8.854\times10^{-12}}{3\times10^{-9}}\ \mathrm{F/m^2} \\
+  &\approx 6.20\times10^{-3}\ \mathrm{F/m^2}
+  \end{aligned}
   $$
 
   1 F/m² = 100 μF/cm² なので約 0.62 μF/cm²。単位換算で桁を誤りやすい。

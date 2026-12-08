@@ -36,6 +36,12 @@ verification:
     - checks/mn/test_membrane.py::test_ghk_voltage_is_zero_current
     - checks/mn/test_membrane.py::test_ghk_reduces_to_nernst
     - checks/mn/test_membrane.py::test_ghk_squid_example
+    - checks/mn/test_membrane.py::test_np_with_constant_field_gives_linear_ode
+    - checks/mn/test_membrane.py::test_ghk_current_numeric_for_negative_u
+    - checks/mn/test_membrane.py::test_ghk_current_limit_at_zero_voltage
+    - checks/mn/test_membrane.py::test_ghk_current_zero_at_nernst_and_rectifies
+    - checks/mn/test_membrane.py::test_ghk_chloride_rewrite
+    - checks/mn/test_membrane.py::test_ghk_voltage_symbolic
   notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
 authoring:
   by: ai-assisted
@@ -46,6 +52,8 @@ authoring:
 前の項では、1 種類のイオンだけが膜を通る場合の平衡を考えた。実際の静止膜は K⁺ をよく通し、Na⁺ と Cl⁻ も少し通す。このとき 1 つの電位ですべてのイオンを同時に平衡にすることはできない。
 
 静止状態で成り立っているのは「各イオンの流れは 0 ではないが、電流の合計が 0」という条件である。流れ続けるイオンによって濃度差は少しずつ崩れるが、ポンプがそれを補うので濃度は一定に保たれる。つまり静止膜電位は熱平衡ではなく、エネルギーを使って保たれる定常状態である。
+
+なお、Na⁺/K⁺ ポンプは 1 回の動作で 3 個の Na⁺ を外へ、2 個の K⁺ を内へ運ぶので、それ自体も小さな外向き電流になる。以下の GHK 電位式は、チャネルを通る受動的な電流だけの和を 0 とおいたもので、ポンプの電流は小さいとして無視している。
 
 正味の電流が 0 になる電位を求めるには、各イオンの電流を膜電位の関数として知る必要がある。Goldman（1943）は膜内の電場を一定とみなす近似でこれを求め、Hodgkin と Katz（1949）が神経の静止電位と活動電位の解釈に使った。
 
@@ -101,6 +109,8 @@ $$
 を得る。
 :::
 
+$V = 0$（$u = 0$）では分子と分母がともに 0 になるが、極限は有限で、$u/(1-e^{-u}) \to 1$ から $I = zFP\,(c_{\mathrm{in}} - c_{\mathrm{out}})$ となる。膜の両側の電位が等しいので、純粋な拡散の流れだけが残る。
+
 $V = E$（ネルンスト電位）のとき $c_{\mathrm{out}}e^{-u} = c_{\mathrm{in}}$ となり $I=0$ である。また、この電流と電圧の関係は直線ではない。内外の濃度が違うと、電流が流れやすい向きが生じる（整流）。
 
 ## GHK 電位式の導出
@@ -129,7 +139,11 @@ $$
 3 つの電流の和を 0 にすると、共通の因子 $Fv/(1-e^{-v})$ が消える。
 
 $$
-P_\mathrm{K}\left([\mathrm{K}]_i - [\mathrm{K}]_o e^{-v}\right) + P_\mathrm{Na}\left([\mathrm{Na}]_i - [\mathrm{Na}]_o e^{-v}\right) + P_\mathrm{Cl}\left([\mathrm{Cl}]_o - [\mathrm{Cl}]_i e^{-v}\right) = 0
+\begin{aligned}
+&P_\mathrm{K}\left([\mathrm{K}]_i - [\mathrm{K}]_o e^{-v}\right) \\
+&\quad + P_\mathrm{Na}\left([\mathrm{Na}]_i - [\mathrm{Na}]_o e^{-v}\right) \\
+&\quad + P_\mathrm{Cl}\left([\mathrm{Cl}]_o - [\mathrm{Cl}]_i e^{-v}\right) = 0
+\end{aligned}
 $$
 
 $e^{-v}$ について解き、対数をとる。
@@ -147,10 +161,15 @@ $P_\mathrm{Na} = P_\mathrm{Cl} = 0$ とすると、右辺は $\frac{RT}{F}\ln([\
 透過係数の比を、Hodgkin と Katz（1949）が静止状態について示した $P_\mathrm{K}:P_\mathrm{Na}:P_\mathrm{Cl} = 1:0.04:0.45$ とする。濃度は例示値として、K⁺ が内 400・外 20、Na⁺ が内 50・外 440、Cl⁻ が内 40・外 560（いずれも mM）を使う。6.3 °C では $RT/F \approx 24.1$ mV なので
 
 $$
-V = 24.1\,\ln\frac{20 + 0.04\times 440 + 0.45\times 40}{400 + 0.04\times 50 + 0.45\times 560} \approx -59\ \mathrm{mV}
+\begin{aligned}
+V &= 24.1\,\ln\frac{20 + 0.04\times 440 + 0.45\times 40}{400 + 0.04\times 50 + 0.45\times 560} \\
+&\approx -59\ \mathrm{mV}
+\end{aligned}
 $$
 
 となる。同じ条件で $E_\mathrm{K} \approx -72$ mV なので、Na⁺ と Cl⁻ のわずかな透過によって静止電位が $E_\mathrm{K}$ から十数 mV 上がることがわかる。
+
+3 章の Hodgkin–Huxley モデルは $E_\mathrm{K} = -77$ mV を使う。これは Hodgkin と Huxley が測定から決めた値で、ここで使った例示の濃度から計算した値とは少し違う。
 :::
 
 :::experiment[活動電位の頂点と外液 Na⁺]
@@ -158,7 +177,7 @@ Hodgkin と Katz（1949）は、外液の Na⁺ 濃度を下げると活動電�
 :::
 
 :::established
-GHK 式は定電場と、イオンどうしが互いに影響しないこと（独立性）を仮定した近似である。Goldman 自身、人工膜のデータとの一致は桁が合う程度にとどまると述べている。それでも静止電位の濃度依存性をよく説明するため、透過係数の比を見積もる標準的な道具として使われている。
+GHK 式は定電場と、イオンどうしが互いに影響しないこと（独立性）を仮定した近似である。Goldman 自身、人工膜のデータとの一致は桁が合う程度にとどまる一方、ヤリイカ巨大軸索の膜電位のデータとはよく一致すると述べている。静止電位の濃度依存性をよく説明するため、透過係数の比を見積もる標準的な道具として使われている。
 :::
 
 ## 実装

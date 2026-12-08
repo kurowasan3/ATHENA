@@ -19,7 +19,10 @@ solution: |
   Cl⁻ は $z = -1$ なので
 
   $$
-  E_\mathrm{Cl} = \frac{RT}{-F}\ln\frac{110}{10} = -26.73 \times 2.398 \approx -64.1\ \mathrm{mV}
+  \begin{aligned}
+  E_\mathrm{Cl} &= \frac{RT}{-F}\ln\frac{110}{10} = -26.73 \times 2.398 \\
+  &\approx -64.1\ \mathrm{mV}
+  \end{aligned}
   $$
 
   外側に多い陰イオンの平衡電位は負になる。符号は $z$ の符号で決まる。

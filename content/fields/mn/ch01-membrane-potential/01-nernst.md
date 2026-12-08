@@ -28,6 +28,8 @@ verification:
     - checks/mn/test_membrane.py::test_nernst_from_boltzmann
     - checks/mn/test_membrane.py::test_nernst_from_zero_flux
     - checks/mn/test_membrane.py::test_nernst_example_values
+    - checks/mn/test_membrane.py::test_nernst_is_linear_in_log_concentration
+    - checks/mn/test_membrane.py::test_lecture_numbers_misc
   notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
 authoring:
   by: ai-assisted
@@ -35,7 +37,7 @@ authoring:
 
 ## 膜電位とは何か
 
-神経細胞の細胞膜は厚さ数 nm の脂質二重層で、イオンをほとんど通さない。膜の内外ではイオン濃度が大きく異なり、この非対称が膜をはさむ電位差を生む。
+神経細胞の細胞膜は厚さ数 nm の脂質二重層で、イオンをほとんど通さない。膜にはイオンを選んで通すチャネルがあり、膜の内外ではイオン濃度が大きく異なる。濃度の非対称と、イオンの種類による通しやすさの違い（選択的透過性）の 2 つがそろって、膜をはさむ電位差が生まれる（どう生まれるかは、この項と次の項で式にする）。
 
 :::definition[膜電位]
 細胞内の電位 $\phi_{\mathrm{in}}$ と細胞外の電位 $\phi_{\mathrm{out}}$ の差
@@ -69,7 +71,7 @@ K⁺ は内側に、Na⁺・Cl⁻・Ca²⁺ は外側に多い。
 :::derivation[ボルツマン分布から]
 電位 $\phi$ の場所にある価数 $z$ のイオン 1 mol のポテンシャルエネルギーは $zF\phi$ である（$F$ はファラデー定数）。
 
-熱平衡では、イオンの濃度はボルツマン分布に従う。
+熱平衡では、イオンの濃度はボルツマン分布に従う。ここでは溶液を十分に薄い理想溶液とみなし、活量を濃度で置き換える。また、膜の内外でイオンの電位以外の環境（溶媒・温度）は同じとする。
 
 $$
 c(\phi) \propto \exp\!\left(-\frac{zF\phi}{RT}\right)
@@ -140,7 +142,7 @@ $$
 静止膜電位（およそ −60〜−70 mV）は $E_\mathrm{K}$ に近いが一致しない。この差は、静止状態でも K⁺ 以外のイオンが少し膜を通ることから生じる。
 
 :::experiment[外液の K⁺ 濃度を変える]
-外液の K⁺ 濃度 $[\mathrm{K}^+]_{\mathrm{out}}$ を変えて静止膜電位を測る実験を考える。膜が K⁺ だけを通すなら、ネルンスト式から $V$ は $\ln[\mathrm{K}^+]_{\mathrm{out}}$ に比例し、37 °C では 10 倍ごとに
+外液の K⁺ 濃度 $[\mathrm{K}^+]_{\mathrm{out}}$ を変えて静止膜電位を測る実験を考える。膜が K⁺ だけを通すなら、ネルンスト式から $V$ は $\ln[\mathrm{K}^+]_{\mathrm{out}}$ の一次関数（傾き $RT/F$ の直線）になり、37 °C では 10 倍ごとに
 
 $$
 \frac{RT}{F}\ln 10 \approx 61.5\ \mathrm{mV}

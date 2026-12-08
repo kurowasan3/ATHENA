@@ -20,7 +20,10 @@ solution: |
   $RT/F = 8.314 \times 310.15 / 96485 \approx 26.73$ mV である。$z = 1$ なので
 
   $$
-  E_\mathrm{K} = 26.73\,\ln\frac{5}{140} \approx 26.73 \times (-3.332) \approx -89.1\ \mathrm{mV}
+  \begin{aligned}
+  E_\mathrm{K} &= 26.73\,\ln\frac{5}{140} \approx 26.73 \times (-3.332) \\
+  &\approx -89.1\ \mathrm{mV}
+  \end{aligned}
   $$
 lectures: [mn.membrane.01]
 papers: []

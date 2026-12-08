@@ -13,7 +13,7 @@ answer:
   accept: ["4990", "5.0e3"]
   reject: ["4.99e11", "499"]
 hints:
-  - $Q = c_m \Delta V$。
+  - $Q = C_m \Delta V$。
   - 1 μm² = 10⁻⁸ cm²。
 solution: |
   1 cm² あたりの電荷は $Q = 10^{-6} \times 0.08 = 8\times10^{-8}$ C。1 μm² = $10^{-8}$ cm² なので $8\times10^{-16}$ C。素電荷で割って
@@ -21,6 +21,8 @@ solution: |
   $$
   \frac{8\times10^{-16}}{1.602\times10^{-19}} \approx 5.0\times10^{3}\ \text{個}
   $$
+
+  1 μm² = $10^{-8}$ cm² の換算を忘れると、1 cm² あたりの約 $5\times10^{11}$ 個を答えてしまう。
 lectures: [mn.membrane.03]
 papers: []
 origin:

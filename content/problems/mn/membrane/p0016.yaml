@@ -15,11 +15,13 @@ answer:
 hints:
   - 定常状態では $dV/dt = 0$。
 solution: |
-  $c_m\,dV/dt = -g_1(V - E_1) - g_2(V - E_2) = 0$ より
+  $C_m\,dV/dt = -g_1(V - E_1) - g_2(V - E_2) = 0$ より
 
   $$
   V_\infty = \frac{g_1 E_1 + g_2 E_2}{g_1 + g_2}
   $$
+
+  コンダクタンスの大きいイオンの平衡電位に引き寄せられる。$g_1 = g_2$ のときだけ単純な平均 $(E_1 + E_2)/2$ になる。
 lectures: [mn.membrane.03]
 papers: []
 origin:
