@@ -1,0 +1,34 @@
+id: p.mn.membrane.0006
+type: derivation
+difficulty: 2
+level: ub
+concepts: [mn.nernst]
+statement: |
+  熱平衡では、膜の内外の濃度比がボルツマン因子で表される：$\dfrac{c_{\mathrm{in}}}{c_{\mathrm{out}}} = \exp\!\left(-\dfrac{zFV}{RT}\right)$。
+  これを膜電位 $V$ について解け。
+  （入力では `R`, `T`, `z`, `F`, `c_in`, `c_out` を使い、自然対数は `ln` または `log` と書く）
+answer:
+  kind: expression
+  expr: "R*T/(z*F)*log(c_out/c_in)"
+  variables: { R: [1, 10], T: [1, 10], z: [1, 3], F: [1, 10], c_in: [0.1, 10], c_out: [0.1, 10] }
+  accept: ["-R*T/(z*F)*ln(c_in/c_out)", "(R*T/(z*F))*(ln(c_out) - ln(c_in))"]
+  reject: ["R*T/(z*F)*ln(c_in/c_out)", "z*F/(R*T)*ln(c_out/c_in)", "R*T*z/F*ln(c_out/c_in)"]
+hints:
+  - 両辺の自然対数をとる。
+solution: |
+  両辺の対数をとると $\ln(c_{\mathrm{in}}/c_{\mathrm{out}}) = -zFV/(RT)$。よって
+
+  $$
+  V = -\frac{RT}{zF}\ln\frac{c_{\mathrm{in}}}{c_{\mathrm{out}}} = \frac{RT}{zF}\ln\frac{c_{\mathrm{out}}}{c_{\mathrm{in}}}
+  $$
+lectures: [mn.membrane.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

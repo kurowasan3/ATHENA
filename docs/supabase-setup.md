@@ -10,13 +10,14 @@ ATHENA は Lemma 系とは**別の Supabase プロジェクト**を使う。接�
 
 ## 2. テーブルと RLS を作る
 
-SQL Editor で `supabase/migrations/20261208000000_phase1_learning_base.sql` の内容を実行する（Supabase CLI を使う場合は `supabase db push`）。
+SQL Editor で `supabase/migrations/` の SQL をファイル名の古い順にすべて実行する（Supabase CLI を使う場合は `supabase db push`）。
 
 作られるもの：
 
 - `profiles`：利用者の設定。新規登録時に自動で 1 行作られる。
 - `lecture_progress`：講義ごとの読書状態。古い記録で新しい記録を上書きしないトリガー付き。
-- どちらも行単位セキュリティ（RLS）が有効で、本人の行だけを読み書きできる。匿名ロールには権限がない。
+- `attempts`：解答履歴の正本。追記と削除だけができ、更新はできない。復習予定と理解度はここから毎回計算する。
+- すべて行単位セキュリティ（RLS）が有効で、本人の行だけを読み書きできる。匿名ロールには権限がない。
 
 ## 3. メール OTP（6 桁のコード）でログインできるようにする
 

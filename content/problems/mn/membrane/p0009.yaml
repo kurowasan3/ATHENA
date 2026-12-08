@@ -1,0 +1,35 @@
+id: p.mn.membrane.0009
+type: calculation
+difficulty: 3
+level: ub
+concepts: [mn.ghk]
+statement: |
+  透過係数の比を $P_\mathrm{K}:P_\mathrm{Na}:P_\mathrm{Cl} = 1:0.04:0.45$、濃度を K⁺ 内 400・外 20、Na⁺ 内 50・外 440、Cl⁻ 内 40・外 560（mM）とする。6.3 °C での GHK 電位を mV 単位で求めよ。$R = 8.314$ J/(mol·K)、$F = 96485$ C/mol とする。
+answer:
+  kind: numeric
+  value: -59.36
+  tolerance: 0.5
+  unit: mV
+  accept: ["-59.4", "-59"]
+  reject: ["-72.1", "-8.95"]
+hints:
+  - 分子は「外の陽イオン」と「内の陰イオン」、分母は「内の陽イオン」と「外の陰イオン」。
+solution: |
+  $RT/F \approx 24.08$ mV。陰イオンの Cl⁻ だけ内外を入れ替えることに注意して
+
+  $$
+  V = 24.08\,\ln\frac{20 + 0.04\times 440 + 0.45\times 40}{400 + 0.04\times 50 + 0.45\times 560} = 24.08\,\ln\frac{55.6}{654} \approx -59.4\ \mathrm{mV}
+  $$
+
+  Cl⁻ の内外を入れ替え忘れると約 −9 mV になる。
+lectures: [mn.membrane.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

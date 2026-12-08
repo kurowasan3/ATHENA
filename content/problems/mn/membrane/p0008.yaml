@@ -1,0 +1,36 @@
+id: p.mn.membrane.0008
+type: derivation
+difficulty: 3
+level: ub
+concepts: [mn.nernst]
+statement: |
+  ネルンスト・プランク式で流束が 0 のとき、$\dfrac{d\ln c}{dx} = -k\dfrac{d\phi}{dx}$（$k = zF/RT$）が成り立つ。
+  これを膜の内側から外側まで積分し、$\dfrac{c_{\mathrm{out}}}{c_{\mathrm{in}}}$ を $k$ と膜電位 $V = \phi_{\mathrm{in}} - \phi_{\mathrm{out}}$ で表せ。
+  （入力では `k` と `V` を使う）
+answer:
+  kind: expression
+  expr: "exp(k*V)"
+  variables: { k: [0.01, 0.1], V: [-100, 100] }
+  accept: ["1/exp(-k*V)", "exp(V*k)", "e^(k*V)"]
+  reject: ["exp(-k*V)", "k*V", "exp(k/V)"]
+hints:
+  - $\phi_{\mathrm{out}} - \phi_{\mathrm{in}} = -V$ に注意する。
+solution: |
+  内側から外側まで積分すると
+
+  $$
+  \ln\frac{c_{\mathrm{out}}}{c_{\mathrm{in}}} = -k(\phi_{\mathrm{out}} - \phi_{\mathrm{in}}) = kV
+  $$
+
+  なので $c_{\mathrm{out}}/c_{\mathrm{in}} = e^{kV}$。$V$ について解けばネルンスト式になる。
+lectures: [mn.membrane.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

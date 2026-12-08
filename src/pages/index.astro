@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getSite } from '../lib/content/index.mjs';
+import { buildSummaryData } from '../lib/problem-data.mjs';
 import { href } from '../lib/url.mjs';
 
 const site = getSite();
@@ -14,6 +15,7 @@ const lectures = site.publishedLectures.map((l) => ({
 const drafts = site.lectures.filter((l) => l.verification.level === 'L0').length;
 const verified = site.lectures.filter((l) => l.verification.level !== 'L0').length;
 const fieldNames = Object.fromEntries(site.fields.map((f) => [f.id, f.short]));
+const summary = buildSummaryData(site);
 ---
 <Base title="ATHENA">
   <h1>ダッシュボード</h1>
@@ -25,14 +27,14 @@ const fieldNames = Object.fromEntries(site.fields.map((f) => [f.id, f.short]));
       <div id="continue"><p class="muted small">まだ読み始めた講義はない。</p></div>
     </section>
     <section class="card" aria-labelledby="next-h">
-      <h3 id="next-h">次の講義（章の順）</h3>
+      <h3 id="next-h">次に学ぶこと</h3>
       <div id="next">
         {lectures.length === 0 ? <p class="planned-note">公開中の講義はまだない。講義は検証レベル L1 以上になると公開される。</p> : <p class="muted small">読み込み中</p>}
       </div>
     </section>
     <section class="card" aria-labelledby="review-h">
       <h3 id="review-h">今日の復習</h3>
-      <p class="planned-note">準備中（Phase 2：問題演習と復習スケジュール）</p>
+      <div id="review"><p class="muted small">公開中の問題はまだない。</p></div>
     </section>
     <section class="card" aria-labelledby="papers-h">
       <h3 id="papers-h">新着論文</h3>
@@ -62,15 +64,17 @@ const fieldNames = Object.fromEntries(site.fields.map((f) => [f.id, f.short]));
     <p class="muted">登録済みの講義は全 {site.lectures.length} 項（うち検証済み {verified} 項）。<a href={href('/roadmap')}>ロードマップ</a>で分野ごとの状況を確認できる。</p>
   </div>
 
-  <script type="application/json" id="lectures-data" set:html={JSON.stringify({ lectures, fieldNames })} />
+  <script type="application/json" id="lectures-data" set:html={JSON.stringify({ lectures, fieldNames, summary })} />
 </Base>
 
 <script>
   import { getProgress, onProgressChange } from '../scripts/progress.js';
   import { lastReading } from '../lib/progress-merge.mjs';
+  import { getAttempts, onAttemptsChange } from '../scripts/attempts.js';
+  import { dueReviews, wrongProblems, masteryByConcept, recommendNext } from '../lib/review.mjs';
   import { isSyncConfigured } from '../scripts/supabase.js';
 
-  const { lectures, fieldNames } = JSON.parse(document.getElementById('lectures-data')!.textContent!);
+  const { lectures, fieldNames, summary } = JSON.parse(document.getElementById('lectures-data')!.textContent!);
   const base = document.body.dataset.base || '';
   const byId = new Map(lectures.map((l: any) => [l.id, l]));
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -85,11 +89,37 @@ const fieldNames = Object.fromEntries(site.fields.map((f) => [f.id, f.short]));
         <p class="small muted">${esc(fieldNames[l.field])} 第 ${l.chapter} 章 ${esc(l.chapterTitle)}</p>`;
     }
     const next = document.getElementById('next')!;
+    const attempts = getAttempts();
+    const problemsById = new Map<string, any>(summary.problems.map((x: any) => [x.id, x]));
+    const pids = [...problemsById.keys()];
     if (lectures.length) {
-      const n: any = lectures.find((l: any) => p[l.id]?.status !== 'read');
-      next.innerHTML = n
-        ? `<p><a href="${base}/lectures/${n.id}">${esc(n.title)}</a></p><p class="small muted">${esc(fieldNames[n.field])} 第 ${n.chapter} 章 ${esc(n.chapterTitle)}</p><p class="small muted">解答履歴にもとづく推薦は Phase 2 で追加する。</p>`
-        : '<p>公開中の講義はすべて読了した。</p>';
+      // 前提が身についた概念のうち、後に続く概念が多いものを勧める（解答履歴と読了記録から計算）
+      const rec = recommendNext({
+        concepts: summary.concepts,
+        taughtBy: summary.taughtBy,
+        mastery: masteryByConcept(attempts, problemsById),
+        progress: p,
+        problemsByConcept: summary.problemsByConcept,
+      });
+      if (rec.length) {
+        next.innerHTML = `<ul class="list-plain">${rec.map((r: any) => {
+          const l: any = byId.get(r.lecture);
+          const hasProblems = (summary.problemsByConcept[r.id] ?? 0) > 0;
+          return `<li><strong>${esc(r.title)}</strong><br><span class="small"><a href="${base}/lectures/${r.lecture}">講義：${esc(l?.title ?? r.lecture)}</a>${hasProblems ? `　<a href="${base}/practice?lecture=${r.lecture}&start=1">問題を解く</a>` : ''}</span><br><span class="small muted">${esc(r.reason)}・この先 ${r.unlocks} 概念につながる</span></li>`;
+        }).join('')}</ul>`;
+      } else {
+        const n: any = lectures.find((l: any) => p[l.id]?.status !== 'read');
+        next.innerHTML = n
+          ? `<p><a href="${base}/lectures/${n.id}">${esc(n.title)}</a></p><p class="small muted">${esc(fieldNames[n.field])} 第 ${n.chapter} 章 ${esc(n.chapterTitle)}</p>`
+          : '<p>公開中の講義はすべて読了した。</p>';
+      }
+    }
+    if (pids.length) {
+      const due = dueReviews(attempts, pids).length;
+      const wrong = wrongProblems(attempts, pids).length;
+      document.getElementById('review')!.innerHTML = `<p><span class="stat">${due}</span> <span class="small muted">問の復習予定</span></p>
+        <p class="small">${due ? `<a class="button primary" href="${base}/practice?mode=review&start=1">復習を始める</a>` : '<span class="muted">いま復習する問題はない。</span>'}</p>
+        ${wrong ? `<p class="small"><a href="${base}/practice?mode=wrong&start=1">誤答した ${wrong} 問を解き直す</a></p>` : ''}`;
     }
     const read = lectures.filter((l: any) => p[l.id]?.status === 'read');
     document.getElementById('stat-read')!.textContent = String(read.length);
@@ -104,6 +134,7 @@ const fieldNames = Object.fromEntries(site.fields.map((f) => [f.id, f.short]));
     if (rows.length) document.getElementById('stat-fields')!.innerHTML = rows.join('<br>');
   };
   onProgressChange(show);
+  onAttemptsChange(show);
   show();
 
   let lastSync = null;

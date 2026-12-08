@@ -1,0 +1,164 @@
+"""問題の正解と受理例・拒否例の検算（設計書 6 章の検証手順 2〜4）。
+
+- 数値の問題：正解値を独立に計算し直し、問題ファイルの値と一致すること
+- 式の問題：正解の式が物理的に正しいこと（微分方程式を満たす等）を SymPy で確かめる
+- 受理例は正解と記号的に等価で、拒否例は等価でないこと（ブラウザの採点器とは独立に確認）
+"""
+
+import math
+import re
+from pathlib import Path
+
+import pytest
+import sympy as sp
+import yaml
+
+from conftest import ROOT
+
+R, F, NA, QE, EPS0 = 8.314, 96485, 6.022e23, 1.602e-19, 8.854e-12
+
+
+def rt_f(temp_c):
+    return 1000 * R * (temp_c + 273.15) / F
+
+
+def ghk(p_na):
+    p, ci, co = {"K": 1, "Na": p_na, "Cl": 0.45}, {"K": 400, "Na": 50, "Cl": 40}, {"K": 20, "Na": 440, "Cl": 560}
+    num = p["K"] * co["K"] + p["Na"] * co["Na"] + p["Cl"] * ci["Cl"]
+    den = p["K"] * ci["K"] + p["Na"] * ci["Na"] + p["Cl"] * co["Cl"]
+    return rt_f(6.3) * math.log(num / den)
+
+
+def sphere_fraction():
+    r = 5e-4  # cm
+    need = 1e-6 * 0.1 / QE * 4 * math.pi * r**2
+    k = 0.140 * 4 / 3 * math.pi * r**3 * 1e-3 * NA
+    return need / k
+
+
+# 数値の問題：問題文の定数で独立に計算した値
+NUMERIC = {
+    "p.mn.membrane.0001": lambda: rt_f(37) * math.log(5 / 140),
+    "p.mn.membrane.0002": lambda: rt_f(37) * math.log(145 / 15),
+    "p.mn.membrane.0003": lambda: -rt_f(37) * math.log(110 / 10),
+    "p.mn.membrane.0004": lambda: rt_f(37) / 2 * math.log(2 / 1e-4),
+    "p.mn.membrane.0005": lambda: rt_f(20) * math.log(10),
+    "p.mn.membrane.0007": lambda: 140 * math.exp(-70 / rt_f(37)),
+    "p.mn.membrane.0009": lambda: ghk(0.04),
+    "p.mn.membrane.0010": lambda: ghk(20),
+    "p.mn.membrane.0013": lambda: 2.1 * EPS0 / 3e-9 * 100,
+    "p.mn.membrane.0014": lambda: 1e-6 * 0.08 * 1e-8 / QE,
+    "p.mn.membrane.0015": sphere_fraction,
+    "p.mn.membrane.0017": lambda: (1 * -89 + 0.05 * 61 + 0.3 * -64) / 1.35,
+}
+
+
+def _ode_rc(expr, s):
+    t, tau, R_in, I, EL = s["t"], s["tau_m"], s["R_in"], s["I"], s["E_L"]
+    assert sp.simplify(tau * sp.diff(expr, t) - (-(expr - EL) + R_in * I)) == 0
+    assert sp.simplify(expr.subs(t, 0) - EL) == 0
+
+
+def _t90(expr, s):
+    tau = s["tau_m"]
+    assert sp.simplify(1 - sp.exp(-expr / tau) - sp.Rational(9, 10)) == 0
+
+
+def _gating(expr, s):
+    t, a, b, n0 = s["t"], s["alpha"], s["beta"], s["n0"]
+    assert sp.simplify(sp.diff(expr, t) - (a * (1 - expr) - b * expr)) == 0
+    assert sp.simplify(expr.subs(t, 0) - n0) == 0
+
+
+def _nernst_boltzmann(expr, s):
+    # c_in / c_out = exp(-z F V / (R T)) を満たす
+    lhs = s["c_in"] / s["c_out"]
+    rhs = sp.exp(-s["z"] * s["F"] * expr / (s["R"] * s["T"]))
+    assert sp.simplify(sp.expand_log(sp.log(lhs) - sp.log(rhs), force=True)) == 0
+
+
+def _zero_flux(expr, s):
+    # d ln c/dx = -k dphi/dx を内（phi = V）から外（phi = 0）へ積分した結果と一致
+    x, k, V = sp.symbols("x"), s["k"], s["V"]
+    integral = sp.integrate(-k * 1, (x, V, 0))  # ∫_{phi_in}^{phi_out} -k dphi
+    assert sp.simplify(sp.log(expr) - integral) == 0
+
+
+def _ghk_two_ions(expr, s):
+    v = sp.symbols("v", real=True)
+    total = s["P_K"] * (s["K_i"] - s["K_o"] * sp.exp(-v)) + s["P_Na"] * (s["Na_i"] - s["Na_o"] * sp.exp(-v))
+    v_sol = expr * s["F"] / (s["R"] * s["T"])
+    assert sp.simplify(total.subs(v, v_sol)) == 0
+
+
+def _chord(expr, s):
+    g1, g2, E1, E2 = s["g1"], s["g2"], s["E1"], s["E2"]
+    assert sp.simplify(g1 * (expr - E1) + g2 * (expr - E2)) == 0
+
+
+# 式の問題：正解の式そのものが正しいことの確認（問題 ID と解答欄の番号ごと）
+TRUTH = {
+    ("p.mn.cable.0001", 0): _ode_rc,
+    ("p.mn.cable.0001", 1): _t90,
+    ("p.mn.hh.0001", 0): _gating,
+    ("p.mn.membrane.0006", 0): _nernst_boltzmann,
+    ("p.mn.membrane.0008", 0): _zero_flux,
+    ("p.mn.membrane.0011", 0): _ghk_two_ions,
+    ("p.mn.membrane.0016", 0): _chord,
+}
+
+
+def problems():
+    for path in sorted((ROOT / "content" / "problems").rglob("*.yaml")):
+        yield yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def parts(p):
+    a = p["answer"]
+    return a.get("parts", [a])
+
+
+def to_sympy(text, symbols):
+    t = text.replace("−", "-").replace("×10^", "e").replace("^", "**")
+    t = re.sub(r"\bln\s*\(", "log(", t)
+    t = re.sub(r"\be\*\*", "E**", t)
+    return sp.sympify(t, locals={**symbols, "log": sp.log, "exp": sp.exp, "E": sp.E}, rational=True)
+
+
+def test_answers_recomputed():
+    seen = set()
+    for p in problems():
+        for spec in parts(p):
+            if spec["kind"] != "numeric":
+                continue
+            assert p["id"] in NUMERIC, f"{p['id']}: 正解値を計算し直す関数が NUMERIC にない"
+            expected = NUMERIC[p["id"]]()
+            tol = spec.get("tolerance") or abs(spec["value"]) * spec["rel_tolerance"]
+            # 正解値は、独立に計算した値から許容誤差の 1/5 以内にあること
+            assert abs(spec["value"] - expected) <= tol / 5, f"{p['id']}: 正解 {spec['value']} と再計算 {expected}"
+            seen.add(p["id"])
+    assert seen, "数値の問題が 1 つもない"
+
+
+@pytest.mark.parametrize("problem", list(problems()), ids=lambda p: p["id"])
+def test_expression_variants_match_sympy(problem):
+    for i, spec in enumerate(parts(problem)):
+        if spec["kind"] != "expression":
+            continue
+        syms = {name: sp.Symbol(name, positive=lo >= 0, real=True) for name, (lo, hi) in spec["variables"].items()}
+        ref = to_sympy(spec["expr"], syms)
+        key = (problem["id"], i)
+        assert key in TRUTH, f"{problem['id']}#{i}: 正解の式を確かめる関数が TRUTH にない"
+        TRUTH[key](ref, syms)
+        for x in spec.get("accept", []):
+            d = sp.simplify(sp.expand_log(to_sympy(x, syms) - ref, force=True))
+            assert d == 0, f"受理例「{x}」が正解と等価でない"
+        for x in spec.get("reject", []):
+            d = sp.simplify(sp.expand_log(to_sympy(x, syms) - ref, force=True))
+            assert d != 0, f"拒否例「{x}」が正解と等価になっている"
+
+
+def test_self_graded_have_rubric():
+    for p in problems():
+        if any(spec["kind"] == "self-graded" for spec in parts(p)):
+            assert p.get("rubric"), f"{p['id']}: 採点基準がない"

@@ -48,6 +48,13 @@ import Base from '../layouts/Base.astro';
 <script>
   import { supabase } from '../scripts/supabase.js';
   import { getProgress, syncProgress, onProgressChange } from '../scripts/progress.js';
+  import { getAttempts, syncAttempts, onAttemptsChange } from '../scripts/attempts.js';
+
+  async function syncAll() {
+    const [r, a] = await Promise.all([syncProgress(), syncAttempts()]);
+    if (r.status === 'synced' && a.status === 'synced') return { status: 'synced', count: (r as any).count, attempts: (a as any).count };
+    return r.status !== 'synced' ? r : a;
+  }
 
   const $ = (id: string) => document.getElementById(id)!;
   const SYNC_MSG: Record<string, string> = {
@@ -94,14 +101,14 @@ import Base from '../layouts/Base.astro';
     }
     $('auth-msg').textContent = '';
     await refresh();
-    const r = await syncProgress();
-    $('sync-msg').textContent = r.status === 'synced' ? `同期した（${r.count} 件）。` : SYNC_MSG[r.status] ?? `同期に失敗：${(r as any).message ?? ''}`;
+    const r: any = await syncAll();
+    $('sync-msg').textContent = r.status === 'synced' ? `同期した（講義 ${r.count} 件・解答 ${r.attempts} 件）。` : SYNC_MSG[r.status] ?? `同期に失敗：${r.message ?? ''}`;
   });
 
   $('sync-now').addEventListener('click', async () => {
     $('sync-msg').textContent = '同期中…';
-    const r = await syncProgress();
-    $('sync-msg').textContent = r.status === 'synced' ? `同期した（${r.count} 件）。` : SYNC_MSG[r.status] ?? `同期に失敗：${(r as any).message ?? ''}`;
+    const r: any = await syncAll();
+    $('sync-msg').textContent = r.status === 'synced' ? `同期した（講義 ${r.count} 件・解答 ${r.attempts} 件）。` : SYNC_MSG[r.status] ?? `同期に失敗：${r.message ?? ''}`;
   });
 
   $('sign-out').addEventListener('click', async () => {
@@ -112,13 +119,14 @@ import Base from '../layouts/Base.astro';
   const summary = () => {
     const p = getProgress();
     const vals = Object.values(p) as any[];
-    $('local-summary').textContent = `講義 ${vals.length} 項の記録（読了 ${vals.filter((v) => v.status === 'read').length}・読書中 ${vals.filter((v) => v.status === 'reading').length}）`;
+    $('local-summary').textContent = `講義 ${vals.length} 項の記録（読了 ${vals.filter((v) => v.status === 'read').length}・読書中 ${vals.filter((v) => v.status === 'reading').length}）、解答 ${getAttempts().length} 件`;
   };
   onProgressChange(summary);
+  onAttemptsChange(summary);
   summary();
 
   $('export').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), lecture_progress: getProgress() }, null, 2)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), lecture_progress: getProgress(), attempts: getAttempts() }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `athena-progress-${new Date().toISOString().slice(0, 10)}.json`;
@@ -135,11 +143,12 @@ import Base from '../layouts/Base.astro';
       setTimeout(() => { armed = false; $('clear').textContent = 'この端末の記録を消す'; $('local-msg').textContent = ''; }, 5000);
       return;
     }
-    try { localStorage.removeItem('athena.progress.v1'); } catch {}
+    try { localStorage.removeItem('athena.progress.v1'); localStorage.removeItem('athena.attempts.v1'); } catch {}
     armed = false;
     $('clear').textContent = 'この端末の記録を消す';
     $('local-msg').textContent = '消した。';
     window.dispatchEvent(new CustomEvent('athena:progress', { detail: {} }));
+    window.dispatchEvent(new CustomEvent('athena:attempts', { detail: [] }));
   });
 
   supabase?.auth.onAuthStateChange(() => { refresh(); });

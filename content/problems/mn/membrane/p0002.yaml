@@ -1,0 +1,35 @@
+id: p.mn.membrane.0002
+type: calculation
+difficulty: 1
+level: ub
+concepts: [mn.nernst]
+statement: |
+  細胞内の Na⁺ 濃度が 15 mM、細胞外が 145 mM のとき、Na⁺ のネルンスト電位を mV 単位で求めよ。37 °C、$R = 8.314$ J/(mol·K)、$F = 96485$ C/mol とする。
+answer:
+  kind: numeric
+  value: 60.63
+  tolerance: 0.5
+  unit: mV
+  accept: ["60.6", "+61", "26.73*ln(145/15)"]
+  reject: ["-60.63", "26.4"]
+hints:
+  - 外側の濃度が高い陽イオンの平衡電位は正になる。
+solution: |
+  $RT/F \approx 26.73$ mV、$z = 1$ なので
+
+  $$
+  E_\mathrm{Na} = 26.73\,\ln\frac{145}{15} \approx +60.6\ \mathrm{mV}
+  $$
+
+  外側の濃度が高いので正になる。
+lectures: [mn.membrane.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

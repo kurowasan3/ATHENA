@@ -40,6 +40,46 @@
 - 実装ブロックの Python コードは CI でそのまま実行される。結果を `print` すること。
 - 確立した知見と仮説・未解決問題を混ぜない。
 
+## 問題ファイル
+
+1 問 = 1 ファイル（`content/problems/<分野>/<章の名前>/pNNNN.yaml`）。必須項目：`id`、`type`（knowledge / calculation / derivation / programming / design）、`difficulty`（1〜5）、`level`、`concepts`、`statement`、`answer`、`solution`、`verification`、`authoring`。任意：`hints`（段階的なヒント）、`rubric`（採点基準）、`lectures`。
+
+`answer.kind` の書き方：
+
+```yaml
+# 数値：tolerance（絶対誤差）か rel_tolerance（相対誤差）
+answer:
+  kind: numeric
+  value: -89.06
+  tolerance: 0.5
+  unit: mV
+  accept: ["-89.1", "26.73*ln(5/140)"]   # 正解にすべき書き方
+  reject: ["89.06"]                      # 誤答にすべき典型例（符号の誤りなど）
+
+# 数式：変数に範囲内の乱数を代入して値で比べる（等価な書き換えはすべて正解）
+answer:
+  kind: expression
+  expr: "R*T/(z*F)*log(c_out/c_in)"
+  variables: { R: [1, 10], T: [1, 10], z: [1, 3], F: [1, 10], c_in: [0.1, 10], c_out: [0.1, 10] }
+  accept: ["-R*T/(z*F)*ln(c_in/c_out)"]
+  reject: ["R*T/(z*F)*ln(c_in/c_out)"]
+
+# 自己採点（導出・設計）：rubric を必ず書く
+answer:
+  kind: self-graded
+```
+
+解答欄が複数あるときは `answer.parts` に並べ、それぞれに `label` を付ける。
+
+CI が確かめること：
+
+- 受理例はすべて正解、拒否例はすべて不正解と採点器が判定すること
+- 数値の正解を `checks/test_problem_answers.py` の `NUMERIC` で独立に計算し直して一致すること（新しい数値問題を足したら、ここに計算式を書く）
+- 数式の正解が物理的に正しいこと（`TRUTH` に確かめる関数を書く）と、受理例・拒否例が SymPy でも等価・非等価であること
+
+数式の変数名に `e`、`E`、`pi`、`i`、`tau`、`phi` などの定数名は使えない（`tau_m` のように添字を付ける）。
+`a/b c` のように割り算のあとに記号なしの掛け算が続く式は、読み方が分かれるので採点せず、括弧での明示を求める。
+
 ## 検証レベルの上げ方
 
 | レベル | 条件（CI が確かめる） |

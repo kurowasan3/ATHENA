@@ -11,7 +11,7 @@ const VERSION = ${JSON.stringify(VERSION)};
 const BASE = ${JSON.stringify(base)};
 const PAGES = 'athena-pages-' + VERSION;
 const ASSETS = 'athena-assets-' + VERSION;
-const PRECACHE = [BASE + '/', BASE + '/offline/', BASE + '/roadmap/', BASE + '/library/', BASE + '/account/'];
+const PRECACHE = [BASE + '/', BASE + '/offline/', BASE + '/roadmap/', BASE + '/library/', BASE + '/account/', BASE + '/practice/', BASE + '/stats/', BASE + '/menu/'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(PAGES).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));

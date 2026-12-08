@@ -1,0 +1,33 @@
+id: p.mn.membrane.0016
+type: derivation
+difficulty: 2
+level: ub
+concepts: [mn.membrane-capacitance]
+statement: |
+  コンダクタンス $g_1, g_2$、平衡電位 $E_1, E_2$ の 2 種類のイオンだけが膜を通るとき、外部電流がない定常状態の膜電位 $V_\infty$ を求めよ。
+  （入力では `g1`, `g2`, `E1`, `E2` を使う）
+answer:
+  kind: expression
+  expr: "(g1*E1 + g2*E2)/(g1 + g2)"
+  variables: { g1: [0.1, 5], g2: [0.1, 5], E1: [-100, 60], E2: [-100, 60] }
+  accept: ["E1 + g2*(E2 - E1)/(g1 + g2)", "(E1*g1 + E2*g2)/(g2 + g1)"]
+  reject: ["(E1 + E2)/2", "(g1*E2 + g2*E1)/(g1 + g2)", "(g1*E1 + g2*E2)/(g1*g2)"]
+hints:
+  - 定常状態では $dV/dt = 0$。
+solution: |
+  $c_m\,dV/dt = -g_1(V - E_1) - g_2(V - E_2) = 0$ より
+
+  $$
+  V_\infty = \frac{g_1 E_1 + g_2 E_2}{g_1 + g_2}
+  $$
+lectures: [mn.membrane.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

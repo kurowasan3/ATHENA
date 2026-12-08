@@ -1,0 +1,33 @@
+id: p.mn.membrane.0017
+type: calculation
+difficulty: 2
+level: ub
+concepts: [mn.membrane-capacitance]
+statement: |
+  K⁺・Na⁺・Cl⁻ の平衡電位を −89 mV・+61 mV・−64 mV、相対コンダクタンスを 1・0.05・0.3 とする。外部電流がない定常状態の膜電位を mV 単位で求めよ。
+answer:
+  kind: numeric
+  value: -77.89
+  tolerance: 0.3
+  unit: mV
+  accept: ["-77.9", "-78", "(-89 + 0.05*61 - 0.3*64)/1.35"]
+  reject: ["-30.67", "-89"]
+hints:
+  - コンダクタンスで重み付けした平均をとる。
+solution: |
+  $$
+  V_\infty = \frac{1\times(-89) + 0.05\times 61 + 0.3\times(-64)}{1 + 0.05 + 0.3} = \frac{-105.15}{1.35} \approx -77.9\ \mathrm{mV}
+  $$
+
+  コンダクタンスで重み付けしない単純な平均（約 −30.7 mV）とは大きく違う。
+lectures: [mn.membrane.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

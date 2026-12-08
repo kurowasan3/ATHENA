@@ -11,6 +11,11 @@ answer:
   value: -89.06
   unit: mV
   tolerance: 0.5
+  accept: ["-89.1", "-89", "−89.06 mV", "26.73*ln(5/140)"]
+  reject: ["89.06", "-36.1", "-77"]
+hints:
+  - K⁺ は 1 価の陽イオンなので $z = 1$。
+  - 37 °C を絶対温度に直してから $RT/F$ を計算する。
 solution: |
   $RT/F = 8.314 \times 310.15 / 96485 \approx 26.73$ mV である。$z = 1$ なので
 
@@ -26,4 +31,5 @@ authoring:
 verification:
   level: L0
   checks:
-    - checks/mn/test_problems.py::test_p_mn_membrane_0001
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

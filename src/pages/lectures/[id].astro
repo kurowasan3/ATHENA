@@ -34,7 +34,9 @@ const conceptLink = (cid: string) => {
 const prereqs = (lecture.prerequisites ?? []).map(conceptLink);
 const teaches = (lecture.teaches ?? []).map((cid) => site.byId.concept.get(cid));
 
-const problems = (lecture.problems ?? []).map((pid) => site.byId.problem.get(pid));
+// 講義の先頭情報に書いた問題と、問題側から講義を指している問題を合わせる
+const problemIds = [...new Set([...(lecture.problems ?? []), ...site.problems.filter((p) => (p.lectures ?? []).includes(lecture.id)).map((p) => p.id)])];
+const problems = problemIds.map((pid) => site.byId.problem.get(pid)).sort((a, b) => a.difficulty - b.difficulty || a.id.localeCompare(b.id));
 const publishedProblems = await Promise.all(
   problems.filter((p) => p.published).map(async (p) => ({
     ...p,
@@ -119,7 +121,7 @@ const TYPE_LABEL = { knowledge: '知識', calculation: '計算', derivation: '�
 
       <section aria-labelledby="problems-h">
         <h2 id="problems-h">理解度確認問題</h2>
-        {publishedProblems.map((p) => (
+        {publishedProblems.slice(0, 3).map((p) => (
           <div class="problem">
             <div class="meta-row" style="margin-bottom:.3rem">
               <span class="badge badge-level">{TYPE_LABEL[p.type]}</span>
@@ -130,8 +132,10 @@ const TYPE_LABEL = { knowledge: '知識', calculation: '計算', derivation: '�
             <details><summary>解答・解説</summary><div set:html={p.solutionHtml} /></details>
           </div>
         ))}
+        {publishedProblems.length > 3 && <p class="small muted">ほかに {publishedProblems.length - 3} 問。</p>}
+        {publishedProblems.length > 0 && <p><a class="button primary" href={href(`/practice?lecture=${lecture.id}&start=1`)}>この講義の問題を演習画面で解く（採点・復習つき）</a></p>}
         {publishedProblems.length === 0 && unpublishedProblemCount === 0 && <p class="planned-note">この講義の確認問題は準備中です。</p>}
-        {unpublishedProblemCount > 0 && <p class="planned-note">検証待ちの問題が {unpublishedProblemCount} 問あります（準備中）。採点・復習つきの演習画面は Phase 2 で公開します。</p>}
+        {unpublishedProblemCount > 0 && <p class="planned-note">検証待ちの問題が {unpublishedProblemCount} 問あります（準備中）。</p>}
       </section>
 
       <div class="read-panel">

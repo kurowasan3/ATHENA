@@ -8,13 +8,25 @@ statement: |
   $t<0$ で $V = E_L$、$t \ge 0$ で一定の電流 $I$ を注入したときの $V(t)$ を導出せよ。
   また、$V$ が定常値までの変化の 90 % に達する時刻を $\tau_m$ で表せ。
 answer:
-  kind: sympy
-  expr: "E_L + R_in*I*(1 - exp(-t/tau_m))"
-  extra: "t_90 = tau_m*log(10)"
+  parts:
+    - label: V(t)
+      kind: expression
+      expr: "E_L + R_in*I*(1 - exp(-t/tau_m))"
+      variables: { E_L: [-80, -50], R_in: [0.5, 3], I: [1, 20], t: [0, 100], tau_m: [5, 50] }
+      accept: ["E_L + R_in*I - R_in*I*exp(-t/tau_m)", "E_L - R_in*I*(exp(-t/tau_m) - 1)"]
+      reject: ["E_L + R_in*I*exp(-t/tau_m)", "R_in*I*(1 - exp(-t/tau_m))", "E_L + R_in*I*(1 - exp(-t*tau_m))"]
+    - label: 90 % に達する時刻
+      kind: expression
+      expr: "tau_m*log(10)"
+      variables: { tau_m: [5, 50] }
+      accept: ["ln(10)*tau_m", "-tau_m*ln(0.1)"]
+      reject: ["tau_m*log(0.9)", "0.9*tau_m", "tau_m*log(9)"]
 rubric:
   - 定常解 $R_{\mathrm{in}} I$ を見つけ、ずれが指数関数的に減衰することを示している
   - 初期条件 $V(0) = E_L$ を使って係数を決めている
   - $1 - e^{-t/\tau_m} = 0.9$ を解いて $t = \tau_m \ln 10$ を得ている
+hints:
+  - $v = V - E_L - R_{\mathrm{in}} I$ とおくと、$v$ は斉次方程式 $\tau_m\,dv/dt = -v$ に従う。
 solution: |
   $v = V - E_L - R_{\mathrm{in}} I$ とおくと $\tau_m\,dv/dt = -v$ なので $v = v(0)e^{-t/\tau_m}$、$v(0) = -R_{\mathrm{in}} I$。よって
 
@@ -32,4 +44,4 @@ authoring:
 verification:
   level: L0
   checks:
-    - checks/mn/test_problems.py::test_p_mn_cable_0001
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

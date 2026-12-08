@@ -30,6 +30,8 @@ jobs:
         run: npx astro build
         env:
           ATHENA_INCLUDE_DRAFTS: '1'
+      - name: ブラウザでの演習の一連の流れ（出題・採点・記録・復習）
+        run: npm run e2e
 
   math-checks:
     runs-on: ubuntu-latest

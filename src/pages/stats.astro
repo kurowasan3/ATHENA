@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import { getSite } from '../lib/content/index.mjs';
+import { buildSummaryData } from '../lib/problem-data.mjs';
+import { MASTERY_THRESHOLD } from '../lib/review.mjs';
+
+const site = getSite();
+const summary = buildSummaryData(site);
+---
+<Base title="学習記録・分析">
+  <h1>学習記録・分析</h1>
+  <p class="muted small">解答履歴から計算している。理解度は最近の解答ほど重く数えた正答の割合の推定で、{Math.round(MASTERY_THRESHOLD * 100)}% 以上かつ 2 回以上解いた概念を「身についた」とみなす。</p>
+
+  <div class="cards">
+    <div class="card"><div class="stat" id="s-total">0</div><div class="small muted">解答した回数</div></div>
+    <div class="card"><div class="stat" id="s-acc">—</div><div class="small muted">正答率（各問題の最新の解答）</div></div>
+    <div class="card"><div class="stat" id="s-due">0</div><div class="small muted">いま復習の予定が来ている問題</div></div>
+  </div>
+
+  <h2>単元別</h2>
+  <div id="by-chapter"><p class="muted small">まだ解答がない。</p></div>
+
+  <h2>苦手な単元</h2>
+  <div id="weak"><p class="muted small">まだ判定できない（単元ごとに 3 問以上解くと表示する）。</p></div>
+
+  <h2>概念ごとの理解度</h2>
+  <div id="mastery"><p class="muted small">まだ解答がない。</p></div>
+
+  <h2>この先 7 日の復習予定</h2>
+  <div id="upcoming"><p class="muted small">予定はない。</p></div>
+
+  <h2>最近の解答</h2>
+  <div id="recent"><p class="muted small">まだ解答がない。</p></div>
+
+  <script type="application/json" id="summary-data" set:html={JSON.stringify(summary)} />
+</Base>
+
+<style>
+  :global(.bar) { display: inline-block; height: 0.55rem; border-radius: 3px; background: var(--line); width: 8rem; vertical-align: middle; overflow: hidden; }
+  :global(.bar > span) { display: block; height: 100%; background: var(--v1); }
+  :global(.bar.ok > span) { background: var(--v2); }
+  :global(#by-chapter th), :global(#mastery th), :global(#by-chapter td:not(:first-child)), :global(#mastery td:not(:first-child)) { white-space: nowrap; }
+  :global(#by-chapter td:first-child), :global(#mastery td:first-child) { min-width: 9rem; }
+</style>
+
+<script>
+  import { getAttempts, onAttemptsChange } from '../scripts/attempts.js';
+  import { groupByProblem, scheduleOf, dueReviews, masteryByConcept, isLearned, statsByChapter, qualityOf } from '../lib/review.mjs';
+
+  const data = JSON.parse(document.getElementById('summary-data')!.textContent!);
+  const problems = new Map<string, any>(data.problems.map((p: any) => [p.id, p]));
+  const ids = [...problems.keys()];
+  const chapterLabel = new Map<string, string>(data.chapters.map((c: any) => [c.id, c.label]));
+  const conceptTitle = new Map<string, string>(data.concepts.map((c: any) => [c.id, c.title]));
+  const base = document.body.dataset.base || '';
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const pct = (x: number) => `${Math.round(x * 100)}%`;
+  const fmt = (iso: string) => new Date(iso).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+  function render() {
+    const attempts = getAttempts().filter((a: any) => problems.has(a.problem_id));
+    const groups = groupByProblem(attempts);
+    document.getElementById('s-total')!.textContent = String(attempts.length);
+    const latestOk = [...groups.values()].filter((l: any[]) => qualityOf(l.at(-1)) >= 3).length;
+    document.getElementById('s-acc')!.textContent = groups.size ? pct(latestOk / groups.size) : '—';
+    document.getElementById('s-due')!.textContent = String(dueReviews(attempts, ids).length);
+    if (!attempts.length) return;
+
+    const byCh = statsByChapter(attempts, problems, (pid: string) => problems.get(pid).chapter);
+    const totalByCh = new Map<string, number>();
+    for (const p of problems.values()) totalByCh.set(p.chapter, (totalByCh.get(p.chapter) ?? 0) + 1);
+    const order = new Map<string, number>(data.chapters.map((c: any, i: number) => [c.id, i]));
+    const rows = [...totalByCh.entries()].sort((x, y) => (order.get(x[0]) ?? 0) - (order.get(y[0]) ?? 0)).map(([ch, total]) => {
+      const s: any = byCh.get(ch) ?? { solved: 0, correctLatest: 0, attempts: 0 };
+      return `<tr><td>${esc(chapterLabel.get(ch) ?? ch)}</td><td>${s.solved} / ${total}</td><td>${s.solved ? pct(s.correctLatest / s.solved) : '—'}</td><td>${s.attempts}</td>
+        <td><a href="${base}/practice?mode=chapter&chapter=${encodeURIComponent(ch)}">解く</a></td></tr>`;
+    });
+    document.getElementById('by-chapter')!.innerHTML = `<table><thead><tr><th>単元</th><th>解いた問題</th><th>正答率</th><th>解答回数</th><th></th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+
+    const weak = [...byCh.entries()].filter(([, s]: any) => s.solved >= 3).map(([ch, s]: any) => ({ ch, acc: s.correctLatest / s.solved })).sort((a, b) => a.acc - b.acc).filter((x) => x.acc < 0.7);
+    document.getElementById('weak')!.innerHTML = weak.length
+      ? `<ul>${weak.map((w) => `<li>${esc(chapterLabel.get(w.ch) ?? w.ch)}（正答率 ${pct(w.acc)}）　<a href="${base}/practice?mode=chapter&chapter=${encodeURIComponent(w.ch)}">もう一度解く</a></li>`).join('')}</ul>`
+      : '<p class="muted small">正答率 70% 未満の単元はない（3 問以上解いた単元が対象）。</p>';
+
+    const mastery = masteryByConcept(attempts, problems);
+    const mrows = [...mastery.entries()].sort((a: any, b: any) => a[1].mean - b[1].mean).map(([c, m]: any) =>
+      `<tr><td>${esc(conceptTitle.get(c) ?? c)}</td><td><span class="bar ${isLearned(m) ? 'ok' : ''}"><span style="width:${pct(m.mean)}"></span></span> ${pct(m.mean)}</td><td>${m.attempts} 回</td><td>${isLearned(m) ? '身についた' : ''}</td></tr>`);
+    document.getElementById('mastery')!.innerHTML = `<table><thead><tr><th>概念</th><th>理解度の推定</th><th>解答</th><th></th></tr></thead><tbody>${mrows.join('')}</tbody></table>`;
+
+    const now = Date.now();
+    const upcoming = [...groups.entries()].map(([pid, l]) => ({ pid, s: scheduleOf(l)! })).filter((x) => Date.parse(x.s.due_at) > now && Date.parse(x.s.due_at) < now + 7 * 864e5).sort((a, b) => Date.parse(a.s.due_at) - Date.parse(b.s.due_at));
+    document.getElementById('upcoming')!.innerHTML = upcoming.length
+      ? `<ul class="list-plain">${upcoming.map((u) => `<li class="small">${fmt(u.s.due_at)}　${esc(u.pid)}　<span class="muted">${esc(chapterLabel.get(problems.get(u.pid).chapter) ?? '')}</span></li>`).join('')}</ul>`
+      : '<p class="muted small">7 日以内の予定はない。</p>';
+
+    const recent = [...attempts].reverse().slice(0, 20);
+    document.getElementById('recent')!.innerHTML = `<ul class="list-plain">${recent.map((a: any) => {
+      const mark = a.kind === 'self' ? `自己採点 ${pct(a.score)}` : a.correct ? '正解' : '不正解';
+      return `<li class="small">${fmt(a.created_at)}　${esc(a.problem_id)}　<strong>${mark}</strong>${a.hint_level ? `　ヒント ${a.hint_level}` : ''}</li>`;
+    }).join('')}</ul>`;
+  }
+  onAttemptsChange(render);
+  render();
+</script>

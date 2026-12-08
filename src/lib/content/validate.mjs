@@ -3,6 +3,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { gradePart, partsOf, isReservedName } from '../grader.mjs';
 import {
   FIELD_IDS,
   FOUNDATION_PREFIXES,
@@ -18,7 +19,7 @@ import {
 
 const TRACKS = ['bio', 'theory', 'data', 'hw'];
 const REFERENCE_KINDS = ['textbook', 'lecture-notes', 'open-course', 'paper', 'repository', 'dataset', 'documentation', 'organization'];
-const ANSWER_KINDS = ['numeric', 'sympy', 'choice', 'self-graded', 'code-tests'];
+const ANSWER_KINDS = ['numeric', 'expression', 'choice', 'self-graded'];
 const AUTHORING = ['human', 'ai-assisted'];
 const SIM_STATUS = ['planned', 'available'];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -191,12 +192,72 @@ export function validateContent(content, { root } = {}) {
     for (const c of p.concepts ?? []) if (!conceptById.has(c)) err(p, `概念「${c}」が存在しない`);
     if (!isStr(p.statement)) err(p, 'statement（問題文）がない');
     if (!isStr(p.solution)) err(p, 'solution（解説）がない');
-    if (!ANSWER_KINDS.includes(p.answer?.kind)) err(p, `answer.kind は ${ANSWER_KINDS.join(' / ')} のどれか`);
+    checkAnswer(p, err);
+    if (p.hints !== undefined && !isStrArray(p.hints)) err(p, 'hints（段階的なヒント）は文字列の配列');
     for (const lid of p.lectures ?? []) if (!lectureIds.has(lid)) err(p, `関連講義「${lid}」が存在しない`);
     checkVerification(p, err, { root, refIds, requireAuthoring: true });
   }
 
   return errors;
+}
+
+/** 解答の形式と、受理例・拒否例が採点器で期待どおりに判定されること（設計書 6 章の検証手順 2〜3）。 */
+function checkAnswer(p, err) {
+  const a = p.answer;
+  if (!a || typeof a !== 'object') return err(p, 'answer がない');
+  const parts = a.parts ?? [a];
+  if (a.parts && (!Array.isArray(a.parts) || a.parts.length === 0)) return err(p, 'answer.parts は 1 つ以上の解答欄の配列');
+  parts.forEach((spec, i) => {
+    const where = a.parts ? `answer.parts[${i}]` : 'answer';
+    if (a.parts && !isStr(spec.label)) err(p, `${where}.label（解答欄の見出し）がない`);
+    if (!ANSWER_KINDS.includes(spec.kind)) return err(p, `${where}.kind は ${ANSWER_KINDS.join(' / ')} のどれか`);
+    if (spec.kind === 'numeric') {
+      if (typeof spec.value !== 'number') err(p, `${where}.value（数値の正解）がない`);
+      if (!(spec.tolerance > 0) && !(spec.rel_tolerance > 0)) err(p, `${where} に tolerance（絶対誤差）か rel_tolerance（相対誤差）を正の数で書く`);
+    }
+    if (spec.kind === 'expression') {
+      if (!isStr(spec.expr)) err(p, `${where}.expr（正解の式）がない`);
+      const vars = spec.variables;
+      if (!vars || typeof vars !== 'object' || Object.keys(vars).length === 0) err(p, `${where}.variables（変数と代入範囲）がない`);
+      for (const [name, range] of Object.entries(vars ?? {})) {
+        if (isReservedName(name)) err(p, `${where} の変数名「${name}」は定数・関数名と衝突する`);
+        if (!Array.isArray(range) || range.length !== 2 || !(range[0] < range[1])) err(p, `${where} の変数「${name}」の範囲は [下限, 上限]`);
+      }
+    }
+    if (spec.kind === 'choice') {
+      if (!isStrArray(spec.options) || spec.options.length < 2) err(p, `${where}.options（選択肢）を 2 つ以上書く`);
+      if (!Number.isInteger(spec.correct) || spec.correct < 0 || spec.correct >= (spec.options?.length ?? 0)) err(p, `${where}.correct は選択肢の番号（0 から）`);
+    }
+    if (spec.kind === 'self-graded') {
+      if (!isStrArray(p.rubric) || p.rubric.length === 0) err(p, '自己採点の問題には rubric（採点基準）が必要');
+      return;
+    }
+    // 受理例・拒否例を実際に採点して確かめる
+    if (!isStrArray(spec.accept ?? []) || !isStrArray(spec.reject ?? [])) return err(p, `${where}.accept / reject は文字列の配列`);
+    if (spec.kind !== 'choice' && ((spec.accept ?? []).length === 0 || (spec.reject ?? []).length === 0)) {
+      err(p, `${where} に accept（正解にすべき書き方）と reject（誤答にすべき典型例）を 1 つ以上ずつ書く`);
+    }
+    const seed = `${p.id}#${i}`;
+    try {
+      if (spec.kind === 'expression') {
+        const self = gradePart(spec.expr, spec, seed);
+        if (self.status !== 'correct') err(p, `${where}: 正解の式そのものが正解と判定されない`);
+      }
+      for (const x of spec.accept ?? []) {
+        const r = gradePart(x, spec, seed);
+        if (r.status !== 'correct') err(p, `${where}: 受理例「${x}」が正解と判定されない（${r.status}${r.message ? '：' + r.message : ''}）`);
+      }
+      for (const x of spec.reject ?? []) {
+        const r = gradePart(x, spec, seed);
+        if (r.status !== 'incorrect') err(p, `${where}: 拒否例「${x}」が誤答と判定されない（${r.status}${r.message ? '：' + r.message : ''}）`);
+      }
+    } catch (e) {
+      err(p, `${where}: ${e.message}`);
+    }
+  });
+  if (['derivation', 'design'].includes(p.type) && parts.some((x) => x.kind === 'self-graded') && !isStrArray(p.rubric)) {
+    err(p, '導出・設計の自己採点問題には rubric が必要');
+  }
 }
 
 /** 本文の ::: ブロック名が固定ブロックのどれかであること。 */

@@ -51,6 +51,8 @@ const nav = [
         <ul class="nav">
           <li><a href={href('/')} aria-current={current('/')}>ダッシュボード</a></li>
           <li><a href={href('/roadmap')} aria-current={current('/roadmap')}>学習ロードマップ</a></li>
+          <li><a href={href('/practice')} aria-current={current('/practice')}>問題演習</a></li>
+          <li><a href={href('/stats')} aria-current={current('/stats')}>学習記録・分析</a></li>
         </ul>
         <p class="nav-label">分野別の学習</p>
         <ul class="nav nav-sub">
@@ -63,7 +65,7 @@ const nav = [
             <li><a href={href(n.path)} aria-current={current(n.path)}>{n.label}</a></li>
           ))}
         </ul>
-        <p class="sidebar-foot">Phase 1（学習基盤）。演習・論文・シミュレーション・研究プロジェクトは準備中。</p>
+        <p class="sidebar-foot">論文・シミュレーション・研究プロジェクト・AI チューターは準備中。</p>
       </aside>
       <div class="main">
         <div class="topbar">
@@ -85,21 +87,22 @@ const nav = [
       <a href={href('/')} aria-current={current('/')}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ホーム
       </a>
-      <a href={href('/roadmap')} aria-current={current('/roadmap')}>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 8l3.5 7.5M16.5 8L13 15.5"/></svg>ロードマップ
-      </a>
       <a href={href('/fields/mn')} aria-current={fieldsCurrent ? 'page' : undefined}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>学習
       </a>
-      <a href={href('/library')} aria-current={current('/library')}>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 3h4v18H5zM10 3h4v18h-4zM15.5 4.5l3.8-1 3.2 17-3.8 1z"/></svg>ライブラリ
+      <a href={href('/practice')} aria-current={current('/practice')}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>演習
       </a>
-      <a href={href('/account')} aria-current={current('/account')}>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>アカウント
+      <a href={href('/stats')} aria-current={current('/stats')}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>記録
+      </a>
+      <a href={href('/menu')} aria-current={['/menu', '/roadmap', '/library', '/account'].some((p) => current(p)) ? 'page' : undefined}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>その他
       </a>
     </nav>
     <script>
       import { syncProgress } from '../scripts/progress.js';
+      import { syncAttempts } from '../scripts/attempts.js';
       import { isSyncConfigured } from '../scripts/supabase.js';
 
       const order = ['system', 'light', 'dark'];
@@ -122,7 +125,10 @@ const nav = [
       if (!navigator.onLine) indicator.textContent = 'オフライン';
       window.addEventListener('offline', () => { indicator.textContent = 'オフライン'; });
       window.addEventListener('online', () => { indicator.textContent = ''; });
-      if (isSyncConfigured) syncProgress().catch(() => {});
+      if (isSyncConfigured) {
+        syncProgress().catch(() => {});
+        syncAttempts().catch(() => {});
+      }
 
       // オフライン閲覧（PWA）：開発サーバーでは登録しない
       if ('serviceWorker' in navigator && import.meta.env.PROD) {

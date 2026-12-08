@@ -9,7 +9,8 @@
     "build:drafts": "node scripts/validate-content.mjs && ATHENA_INCLUDE_DRAFTS=1 astro build",
     "preview": "astro preview",
     "test": "vitest run",
-    "check:math": "python3 -m pytest checks -q"
+    "check:math": "python3 -m pytest checks -q",
+    "e2e": "node tests/e2e/practice.e2e.mjs"
   },
   "repository": {
     "type": "git",
@@ -26,6 +27,7 @@
     "hast-util-to-string": "^3.0.1",
     "js-yaml": "^5.5.1",
     "katex": "^0.19.1",
+    "mathjs": "^15.3.0",
     "rehype-katex": "^7.0.1",
     "rehype-raw": "^7.0.0",
     "rehype-stringify": "^10.0.1",
@@ -37,6 +39,7 @@
     "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
+    "playwright-core": "^1.65.2",
     "vitest": "^5.1.2"
   },
   "private": true,

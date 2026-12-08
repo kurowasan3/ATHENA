@@ -1,0 +1,36 @@
+id: p.mn.membrane.0003
+type: calculation
+difficulty: 2
+level: ub
+concepts: [mn.nernst]
+statement: |
+  細胞内の Cl⁻ 濃度が 10 mM、細胞外が 110 mM のとき、Cl⁻ のネルンスト電位を mV 単位で求めよ。37 °C、$R = 8.314$ J/(mol·K)、$F = 96485$ C/mol とする。
+answer:
+  kind: numeric
+  value: -64.09
+  tolerance: 0.5
+  unit: mV
+  accept: ["-64.1", "-64", "-26.73*ln(110/10)"]
+  reject: ["64.09", "-26.7"]
+hints:
+  - 価数 $z$ は負になる。
+  - 外側に多い陰イオンが平衡になるには、内側が負である必要がある。
+solution: |
+  Cl⁻ は $z = -1$ なので
+
+  $$
+  E_\mathrm{Cl} = \frac{RT}{-F}\ln\frac{110}{10} = -26.73 \times 2.398 \approx -64.1\ \mathrm{mV}
+  $$
+
+  外側に多い陰イオンの平衡電位は負になる。符号は $z$ の符号で決まる。
+lectures: [mn.membrane.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

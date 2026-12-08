@@ -6,9 +6,19 @@ concepts: [mn.gating]
 statement: |
   ゲート変数 $n$ は $\dfrac{dn}{dt} = \alpha_n(1-n) - \beta_n n$ に従う。
   電位固定で $\alpha_n$、$\beta_n$ が一定のとき、初期値 $n(0) = n_0$ に対する解 $n(t)$ を求めよ。
+  （入力では $\alpha_n$ を `alpha`、$\beta_n$ を `beta`、$n_0$ を `n0` と書く）
 answer:
-  kind: sympy
+  kind: expression
   expr: "alpha/(alpha + beta) + (n0 - alpha/(alpha + beta))*exp(-(alpha + beta)*t)"
+  variables: { alpha: [0.01, 1], beta: [0.01, 1], n0: [0, 1], t: [0, 20] }
+  accept:
+    - "(alpha + (beta*n0 - alpha + alpha*n0)*exp(-(alpha+beta)*t))/(alpha+beta)"
+    - "n0*exp(-(alpha+beta)*t) + alpha/(alpha+beta)*(1 - exp(-(alpha+beta)*t))"
+  reject:
+    - "alpha/(alpha+beta) + (n0 - alpha/(alpha+beta))*exp(-t/(alpha+beta))"
+    - "beta/(alpha+beta) + (n0 - beta/(alpha+beta))*exp(-(alpha+beta)*t)"
+hints:
+  - 右辺を $n$ について整理し、$\tau_n \dfrac{dn}{dt} = n_\infty - n$ の形にする。
 solution: |
   $n_\infty = \alpha_n/(\alpha_n+\beta_n)$、$\tau_n = 1/(\alpha_n+\beta_n)$ とおくと $\tau_n\,dn/dt = n_\infty - n$ なので
 
@@ -24,4 +34,4 @@ authoring:
 verification:
   level: L0
   checks:
-    - checks/mn/test_problems.py::test_p_mn_hh_0001
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

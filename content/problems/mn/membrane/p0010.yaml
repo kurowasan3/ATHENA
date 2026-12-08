@@ -1,0 +1,35 @@
+id: p.mn.membrane.0010
+type: calculation
+difficulty: 3
+level: ub
+concepts: [mn.ghk]
+statement: |
+  透過係数の比を $P_\mathrm{K}:P_\mathrm{Na}:P_\mathrm{Cl} = 1:20:0.45$、濃度を K⁺ 内 400・外 20、Na⁺ 内 50・外 440、Cl⁻ 内 40・外 560（mM）とする。6.3 °C での GHK 電位を mV 単位で求めよ。$R = 8.314$ J/(mol·K)、$F = 96485$ C/mol とする。
+answer:
+  kind: numeric
+  value: 40.39
+  tolerance: 0.5
+  unit: mV
+  accept: ["40.4", "40"]
+  reject: ["52.4", "-59.4"]
+hints:
+  - 前問の式で $P_\mathrm{Na}$ だけを変える。
+solution: |
+  $P_\mathrm{Na}$ を 20 にすると
+
+  $$
+  V = 24.08\,\ln\frac{20 + 20\times 440 + 0.45\times 40}{400 + 20\times 50 + 0.45\times 560} = 24.08\,\ln\frac{8838}{1652} \approx +40.4\ \mathrm{mV}
+  $$
+
+  $E_\mathrm{Na} \approx +52$ mV に近づくが一致はしない。活動電位の頂点が $E_\mathrm{Na}$ に届かないことと対応している。
+lectures: [mn.membrane.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

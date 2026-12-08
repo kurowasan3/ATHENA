@@ -1,0 +1,35 @@
+id: p.mn.membrane.0012
+type: derivation
+difficulty: 3
+level: ub
+concepts: [mn.ghk, mn.nernst]
+statement: |
+  GHK 電位式
+
+  $$
+  V = \frac{RT}{F}\ln\frac{P_\mathrm{K}[\mathrm{K}]_o + P_\mathrm{Na}[\mathrm{Na}]_o + P_\mathrm{Cl}[\mathrm{Cl}]_i}{P_\mathrm{K}[\mathrm{K}]_i + P_\mathrm{Na}[\mathrm{Na}]_i + P_\mathrm{Cl}[\mathrm{Cl}]_o}
+  $$
+
+  について、(1) $P_\mathrm{K}$ 以外の透過係数が 0 のときネルンスト式に戻ることを示し、
+  (2) Cl⁻ だけ内外の濃度が入れ替わる理由を、GHK 電流式の形から説明せよ。
+answer:
+  kind: self-graded
+rubric:
+  - (1) で $P_\mathrm{K}$ が約分されて $E_\mathrm{K}$ になることを示している
+  - (2) で Cl⁻ の価数 $z = -1$ が $u$ の符号を反転させることに触れている
+  - (2) で分母をそろえる変形（$-e^{-v}$ をかける）を示している、または電場が陰イオンを逆向きに動かすことを説明している
+solution: |
+  (1) $P_\mathrm{Na} = P_\mathrm{Cl} = 0$ とすると $P_\mathrm{K}$ が約分され、$V = \frac{RT}{F}\ln([\mathrm{K}]_o/[\mathrm{K}]_i) = E_\mathrm{K}$。
+
+  (2) GHK 電流式は $u = zFV/RT$ を含む。Cl⁻ では $z = -1$ なので $u = -v$ となり、電流の式は $([\mathrm{Cl}]_i - [\mathrm{Cl}]_o e^{v})/(1 - e^{v})$ の形になる。分子と分母に $-e^{-v}$ をかけると $([\mathrm{Cl}]_o - [\mathrm{Cl}]_i e^{-v})/(1 - e^{-v})$ となり、陽イオンと同じ分母にそろえたとき内外が入れ替わる。物理的には、電場が陰イオンを陽イオンと逆向きに動かすためである。
+lectures: [mn.membrane.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

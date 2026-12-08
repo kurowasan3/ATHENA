@@ -42,7 +42,7 @@ jobs:
           stamp=$(date -u +%Y%m%d)
           # サーバーより新しい pg_dump を使う（古い pg_dump は新しいサーバーを書き出せない）
           docker run --rm -e DB="$DB" postgres:17 \
-            pg_dump "$DB" --data-only --schema=public --table=public.profiles --table=public.lecture_progress \
+            pg_dump "$DB" --data-only --schema=public --table=public.profiles --table=public.lecture_progress --table=public.attempts \
             --no-owner --no-privileges > "athena-userdata-$stamp.sql"
           test -s "athena-userdata-$stamp.sql"
           gpg --batch --yes --pinentry-mode loopback --passphrase "$PASS" \

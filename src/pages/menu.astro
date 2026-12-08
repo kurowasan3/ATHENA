@@ -1,0 +1,21 @@
+---
+// スマートフォンの「その他」：下部タブに入らない画面への入口
+import Base from '../layouts/Base.astro';
+import { getSite } from '../lib/content/index.mjs';
+import { href } from '../lib/url.mjs';
+const site = getSite();
+---
+<Base title="メニュー">
+  <h1>メニュー</h1>
+  <ul class="list-plain">
+    <li><a href={href('/roadmap')}>学習ロードマップ</a></li>
+    <li><a href={href('/stats')}>学習記録・分析</a></li>
+    <li><a href={href('/library')}>教材ライブラリ</a></li>
+    <li><a href={href('/account')}>アカウントと同期</a></li>
+  </ul>
+  <h2>分野別の学習</h2>
+  <ul class="list-plain">
+    {site.fields.map((f) => <li><a href={href(`/fields/${f.id}`)}>{f.name}</a></li>)}
+  </ul>
+  <p class="small muted">論文・シミュレーション・研究プロジェクト・AI チューターは準備中。</p>
+</Base>

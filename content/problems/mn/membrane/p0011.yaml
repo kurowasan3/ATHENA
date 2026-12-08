@@ -1,0 +1,39 @@
+id: p.mn.membrane.0011
+type: derivation
+difficulty: 3
+level: ub
+concepts: [mn.ghk]
+statement: |
+  K⁺ と Na⁺ だけが膜を通るとき、両者の GHK 電流の和が 0 になる膜電位 $V$ を求めよ。
+  （入力では `R`, `T`, `F`, `P_K`, `P_Na`, `K_i`, `K_o`, `Na_i`, `Na_o` を使う。`_i` は内、`_o` は外）
+answer:
+  kind: expression
+  expr: "R*T/F*log((P_K*K_o + P_Na*Na_o)/(P_K*K_i + P_Na*Na_i))"
+  variables: { R: [1, 10], T: [1, 10], F: [1, 10], P_K: [0.1, 2], P_Na: [0.01, 2], K_i: [10, 400], K_o: [1, 50], Na_i: [5, 50], Na_o: [100, 450] }
+  accept: ["-R*T/F*ln((P_K*K_i + P_Na*Na_i)/(P_K*K_o + P_Na*Na_o))"]
+  reject: ["R*T/F*ln((P_K*K_i + P_Na*Na_i)/(P_K*K_o + P_Na*Na_o))", "R*T/F*ln((K_o + Na_o)/(K_i + Na_i))", "R*T/F*ln((P_K*K_o + P_Na*Na_i)/(P_K*K_i + P_Na*Na_o))"]
+hints:
+  - 共通因子 $Fv/(1-e^{-v})$ は 0 にならないので割ってよい。
+solution: |
+  $v = FV/RT$ とおくと、電流の和が 0 になる条件は
+
+  $$
+  P_\mathrm{K}\left([\mathrm{K}]_i - [\mathrm{K}]_o e^{-v}\right) + P_\mathrm{Na}\left([\mathrm{Na}]_i - [\mathrm{Na}]_o e^{-v}\right) = 0
+  $$
+
+  $e^{-v}$ について解いて
+
+  $$
+  V = \frac{RT}{F}\ln\frac{P_\mathrm{K}[\mathrm{K}]_o + P_\mathrm{Na}[\mathrm{Na}]_o}{P_\mathrm{K}[\mathrm{K}]_i + P_\mathrm{Na}[\mathrm{Na}]_i}
+  $$
+lectures: [mn.membrane.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

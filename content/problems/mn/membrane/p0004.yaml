@@ -1,0 +1,35 @@
+id: p.mn.membrane.0004
+type: calculation
+difficulty: 2
+level: ub
+concepts: [mn.nernst]
+statement: |
+  細胞内の Ca²⁺ 濃度が 0.0001 mM、細胞外が 2 mM のとき、Ca²⁺ のネルンスト電位を mV 単位で求めよ。37 °C、$R = 8.314$ J/(mol·K)、$F = 96485$ C/mol とする。
+answer:
+  kind: numeric
+  value: 132.34
+  tolerance: 1.0
+  unit: mV
+  accept: ["132", "1.32e2", "26.73/2*ln(2/0.0001)"]
+  reject: ["264.7", "66.2"]
+hints:
+  - 2 価のイオンでは $RT/(zF)$ が半分になる。
+solution: |
+  $z = 2$ なので $RT/(zF) \approx 13.36$ mV。
+
+  $$
+  E_\mathrm{Ca} = 13.36\,\ln\frac{2}{10^{-4}} = 13.36 \times 9.903 \approx +132\ \mathrm{mV}
+  $$
+
+  $z = 1$ と取り違えると 2 倍の約 265 mV になる。
+lectures: [mn.membrane.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

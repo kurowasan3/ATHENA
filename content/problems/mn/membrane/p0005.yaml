@@ -1,0 +1,35 @@
+id: p.mn.membrane.0005
+type: calculation
+difficulty: 2
+level: ub
+concepts: [mn.nernst]
+statement: |
+  20 °C で、1 価の陽イオンの外液濃度を 10 倍にすると、そのイオンのネルンスト電位は何 mV 変化するか。$R = 8.314$ J/(mol·K)、$F = 96485$ C/mol とする。
+answer:
+  kind: numeric
+  value: 58.17
+  tolerance: 0.3
+  unit: mV
+  accept: ["58.2", "58", "25.26*ln(10)"]
+  reject: ["61.5", "25.3"]
+hints:
+  - $\ln(10 c) - \ln c = \ln 10$。
+solution: |
+  $T = 293.15$ K で $RT/F \approx 25.26$ mV。濃度比が 10 倍になると $\ln$ が $\ln 10 \approx 2.303$ 増えるので
+
+  $$
+  \Delta E = \frac{RT}{F}\ln 10 \approx 58.2\ \mathrm{mV}
+  $$
+
+  37 °C なら約 61.5 mV になる。
+lectures: [mn.membrane.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

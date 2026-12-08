@@ -1,0 +1,33 @@
+id: p.mn.membrane.0013
+type: calculation
+difficulty: 1
+level: ub
+concepts: [mn.membrane-capacitance]
+statement: |
+  比誘電率 2.1、厚さ 3 nm の絶縁層を平行板コンデンサとみなすとき、比膜容量を μF/cm² 単位で求めよ。真空の誘電率は $8.854\times10^{-12}$ F/m とする。
+answer:
+  kind: numeric
+  value: 0.6198
+  tolerance: 0.01
+  unit: μF/cm²
+  accept: ["0.62", "6.2e-1"]
+  reject: ["6.2", "0.0062", "62"]
+hints:
+  - 1 m² = 10⁴ cm²、1 F = 10⁶ μF。
+solution: |
+  $$
+  c_m = \frac{2.1 \times 8.854\times10^{-12}}{3\times10^{-9}}\ \mathrm{F/m^2} \approx 6.20\times10^{-3}\ \mathrm{F/m^2}
+  $$
+
+  1 F/m² = 100 μF/cm² なので約 0.62 μF/cm²。単位換算で桁を誤りやすい。
+lectures: [mn.membrane.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

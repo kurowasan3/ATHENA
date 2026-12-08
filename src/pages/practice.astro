@@ -1,0 +1,89 @@
+---
+import '../styles/lecture.css';
+import Base from '../layouts/Base.astro';
+import { getSite } from '../lib/content/index.mjs';
+import { buildPracticeData } from '../lib/problem-data.mjs';
+
+const site = getSite();
+const problems = await buildPracticeData(site);
+const chapters = [...new Map(problems.map((p) => [p.chapter, p.chapterLabel])).entries()];
+const lectures = [...new Map(problems.flatMap((p) => p.lectures.map((l) => [l.id, l.title]))).entries()];
+const TYPES = { knowledge: '知識', calculation: '計算', derivation: '導出', programming: 'プログラミング', design: '設計' };
+---
+<Base title="問題演習">
+  <h1>問題演習</h1>
+  <p class="muted small">解答は自動で採点し、結果から復習の予定を決める。導出問題は模範解答と採点基準を見て自己採点する。記録はこの端末に保存され、ログイン中は同期される。</p>
+
+  {problems.length === 0 ? (
+    <p class="planned-note">公開中の問題はまだない。問題は検証レベル L1 以上になると公開される。</p>
+  ) : (
+    <>
+      <form id="setup" class="card practice-setup">
+        <fieldset>
+          <legend class="small muted">出題のしかた</legend>
+          <label><input type="radio" name="mode" value="chapter" checked /> 単元別</label>
+          <label><input type="radio" name="mode" value="lecture" /> 講義別</label>
+          <label><input type="radio" name="mode" value="difficulty" /> 難易度別</label>
+          <label><input type="radio" name="mode" value="random" /> ランダム</label>
+          <label><input type="radio" name="mode" value="review" /> 復習（予定が来た問題）<span class="badge badge-reading" id="due-count">0</span></label>
+          <label><input type="radio" name="mode" value="wrong" /> 誤答の再出題 <span class="badge badge-L0" id="wrong-count">0</span></label>
+        </fieldset>
+        <div class="setup-row" data-for="chapter">
+          <label>単元 <select name="chapter">{chapters.map(([id, label]) => <option value={id}>{label}</option>)}</select></label>
+        </div>
+        <div class="setup-row" data-for="lecture" hidden>
+          <label>講義 <select name="lecture">{lectures.map(([id, title]) => <option value={id}>{title}</option>)}</select></label>
+        </div>
+        <div class="setup-row" data-for="difficulty" hidden>
+          <label>難易度 <select name="difficulty">{[1, 2, 3, 4, 5].map((d) => <option value={d}>{d}</option>)}</select></label>
+        </div>
+        <div class="setup-row">
+          <label>種類
+            <select name="type">
+              <option value="">すべて</option>
+              {Object.entries(TYPES).filter(([k]) => problems.some((p) => p.type === k)).map(([k, v]) => <option value={k}>{v}</option>)}
+            </select>
+          </label>
+          <label>問題数 <select name="count"><option>5</option><option selected>10</option><option>20</option><option value="999">すべて</option></select></label>
+        </div>
+        <p><button type="submit" class="primary">始める</button> <span class="small muted" id="setup-msg" role="status"></span></p>
+      </form>
+
+      <section id="session" hidden aria-live="polite">
+        <div class="meta-row" id="session-head"></div>
+        <article class="card problem-card" id="card"></article>
+      </section>
+    </>
+  )}
+
+  <script type="application/json" id="practice-data" set:html={JSON.stringify({ problems, types: TYPES })} />
+</Base>
+
+<style>
+  .practice-setup fieldset { border: none; padding: 0; margin: 0 0 0.6rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; }
+  .practice-setup legend { margin-bottom: 0.3rem; }
+  .practice-setup label { font-size: 0.93rem; }
+  .setup-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; margin: 0.4rem 0; font-size: 0.93rem; }
+  .setup-row select { font: inherit; padding: 0.2rem 0.4rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); margin-left: 0.3rem; max-width: 100%; }
+  .problem-card { margin-top: 0.6rem; }
+  :global(.answer-part) { margin: 0.9rem 0; }
+  :global(.answer-part label) { display: block; font-size: 0.88rem; color: var(--ink-2); margin-bottom: 0.2rem; }
+  :global(.answer-part input[type="text"]) { max-width: 100%; width: 100%; font-family: var(--font-mono); }
+  :global(.answer-row) { display: flex; gap: 0.5rem; align-items: center; }
+  :global(.unit) { white-space: nowrap; color: var(--ink-2); }
+  :global(.preview) { min-height: 2.2rem; padding: 0.3rem 0.5rem; border: 1px dashed var(--line); border-radius: 6px; margin-top: 0.3rem; overflow-x: auto; font-size: 0.95rem; }
+  :global(.vars) { font-size: 0.8rem; color: var(--ink-3); margin-top: 0.2rem; }
+  :global(.result) { border-radius: var(--radius); padding: 0.5rem 0.8rem; margin: 0.8rem 0; font-weight: 600; }
+  :global(.result.correct) { background: var(--v2-bg); color: var(--v2); }
+  :global(.result.incorrect) { background: var(--v0-bg); color: var(--v0); }
+  :global(.result.invalid) { background: var(--line-2); color: var(--ink-2); font-weight: 400; }
+  :global(.part-result) { font-size: 0.85rem; margin-top: 0.25rem; }
+  :global(.hint) { background: var(--accent-soft); border-radius: 6px; padding: 0.4rem 0.7rem; margin: 0.4rem 0; font-size: 0.93rem; }
+  :global(.rubric label) { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0.35rem 0; font-size: 0.93rem; }
+  :global(.actions) { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+  :global(.solution) { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 0.6rem; }
+</style>
+
+<script>
+  import '../scripts/practice.js';
+</script>

@@ -1,0 +1,33 @@
+id: p.mn.membrane.0007
+type: calculation
+difficulty: 3
+level: ub
+concepts: [mn.nernst]
+statement: |
+  細胞内の K⁺ 濃度が 140 mM の細胞で、K⁺ のネルンスト電位を −70 mV にするには、外液の K⁺ 濃度を何 mM にすればよいか。37 °C、$R = 8.314$ J/(mol·K)、$F = 96485$ C/mol とする。
+answer:
+  kind: numeric
+  value: 10.2
+  tolerance: 0.1
+  unit: mM
+  accept: ["10.2", "140*exp(-70/26.73)"]
+  reject: ["1922", "7.0"]
+hints:
+  - $E = \frac{RT}{F}\ln\frac{c_{\mathrm{out}}}{c_{\mathrm{in}}}$ を $c_{\mathrm{out}}$ について解く。
+solution: |
+  ネルンスト式を外液濃度について解く。
+
+  $$
+  [\mathrm{K}^+]_{\mathrm{out}} = [\mathrm{K}^+]_{\mathrm{in}}\exp\!\left(\frac{zFE}{RT}\right) = 140\,\exp\!\left(\frac{-70}{26.73}\right) \approx 10.2\ \mathrm{mM}
+  $$
+lectures: [mn.membrane.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy
