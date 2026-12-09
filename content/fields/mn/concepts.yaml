@@ -55,3 +55,11 @@
   title: f-I 曲線と発火率
   level: ua
   prerequisites: [mn.lif-model]
+- id: mn.adaptation
+  title: 不応期と発火頻度の適応
+  level: ua
+  prerequisites: [mn.lif-model]
+- id: mn.rate-model
+  title: 発火率モデル
+  level: ua
+  prerequisites: [mn.fi-curve]
