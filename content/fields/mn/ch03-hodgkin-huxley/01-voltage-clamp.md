@@ -27,11 +27,13 @@ papers:
     citation: "Hodgkin AL, Huxley AF (1952) Currents carried by sodium and potassium ions through the membrane of the giant axon of Loligo. J Physiol 116(4): 449–472"
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_hh.py::test_clamp_removes_capacitive_current
     - checks/mn/test_hh.py::test_conductance_from_current
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch03.md）。
 authoring:
   by: ai-assisted
 ---

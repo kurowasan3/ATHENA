@@ -26,7 +26,9 @@ papers:
     citation: "Hodgkin AL, Huxley AF (1952) A quantitative description of membrane current and its application to conduction and excitation in nerve. J Physiol 117(4): 500–544"
 simulations: [sim.hh]
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_hh.py::test_gating_solution
     - checks/mn/test_hh.py::test_steady_state_values_at_rest
@@ -36,7 +38,7 @@ verification:
     - checks/mn/test_hh.py::test_tau_m_range
     - checks/mn/test_hh.py::test_lecture_rates_match_simulation
     - checks/mn/test_hh.py::test_q10_factor
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch03.md）。
 authoring:
   by: ai-assisted
 ---

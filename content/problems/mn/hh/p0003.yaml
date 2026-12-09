@@ -30,6 +30,8 @@ origin:
 authoring:
   by: ai-assisted
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/test_problem_answers.py::test_answers_recomputed
