@@ -1,0 +1,35 @@
+id: p.mn.numerics.0005
+type: derivation
+difficulty: 2
+level: ua
+concepts: [mn.numerical-integration]
+statement: |
+  後退（陰的）Euler 法 $y_{n+1} = y_n + \Delta t\,f(y_{n+1})$ を線形の方程式 $dy/dt = \lambda y$ に使うと、$y_{n+1} = g(z)\,y_n$（$z = \lambda\Delta t$）となる。倍率 $g(z)$ を求めよ。
+  （入力では `z` を使う）
+answer:
+  kind: expression
+  expr: "1/(1 - z)"
+  variables: { z: [-50, -0.01] }
+  accept: ["-1/(z - 1)", "(1 - z)^(-1)"]
+  reject: ["1 + z", "1/(1 + z)", "1 - z", "exp(z)"]
+hints:
+  - $y_{n+1} = y_n + \lambda\Delta t\,y_{n+1}$ を $y_{n+1}$ について解く。
+solution: |
+  $y_{n+1} = y_n + z\,y_{n+1}$ より $(1 - z)\,y_{n+1} = y_n$、よって
+
+  $$
+  g(z) = \frac{1}{1 - z}
+  $$
+
+  $\lambda < 0$（減衰する方程式）なら $z < 0$ で分母は 1 より大きいので、どんな刻み幅でも $0 < g(z) < 1$ となり、数値解は符号を変えずに減衰する。陽的 Euler 法の倍率 $1 + z$ と取り違えないこと。安定性の上限はないが、精度は 1 次なので、刻み幅を大きくしても正確になるわけではない。
+lectures: [mn.numerics.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy
+    - checks/mn/test_numerics.py::test_backward_euler_unconditionally_stable

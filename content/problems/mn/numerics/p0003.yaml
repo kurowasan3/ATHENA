@@ -1,0 +1,36 @@
+id: p.mn.numerics.0003
+type: calculation
+difficulty: 3
+level: ua
+concepts: [mn.numerical-integration]
+statement: |
+  ある方程式を同じ方法で、刻み幅 2、1、0.5 ms で解き、ある時刻の値として次を得た。正確な値はわからない。
+  $y_{2} = 0.3678797744$、$y_{1} = 0.3678794611$、$y_{0.5} = 0.3678794424$
+  観測された収束の次数 $p$ を、小数第 2 位まで求めよ。
+answer:
+  kind: numeric
+  value: 4.07
+  tolerance: 0.03
+  accept: ["4.07", "log2((0.3678797744 - 0.3678794611)/(0.3678794611 - 0.3678794424))", "log((0.3678797744 - 0.3678794611)/(0.3678794611 - 0.3678794424))/log(2)"]
+  reject: ["16.75", "1", "2"]
+hints:
+  - 正確な値がわからないので、隣り合う刻み幅の解の差を使う。
+  - $p \approx \log_2\left(|y_2 - y_1| / |y_1 - y_{0.5}|\right)$。
+solution: |
+  差は $|y_2 - y_1| = 3.133\times10^{-7}$、$|y_1 - y_{0.5}| = 1.87\times10^{-8}$ で、比は約 16.75。
+
+  $$
+  p \approx \log_2 16.75 \approx 4.07
+  $$
+
+  4 次の方法（RK4）で解いたことがわかる。比 16.75 をそのまま次数と答える誤りに注意する。差の比は $2^p$ である。正確な値がなくても、3 つの刻み幅があれば次数を見積もれる。
+lectures: [mn.numerics.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed

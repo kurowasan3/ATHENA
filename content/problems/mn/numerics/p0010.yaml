@@ -1,0 +1,36 @@
+id: p.mn.numerics.0010
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mn.numerical-integration]
+statement: |
+  数値計算で、膜電位が $t = 5.20$ ms で −0.9 mV、$t = 5.25$ ms で +1.5 mV だった。0 mV を上向きに横切った時刻を線形補間で求め、ms 単位で小数第 5 位まで答えよ。
+answer:
+  kind: numeric
+  value: 5.21875
+  tolerance: 0.00002
+  unit: ms
+  accept: ["5.21875", "5.20 + 0.05*0.9/2.4"]
+  reject: ["5.25", "5.2", "5.23125"]
+hints:
+  - 2 点を結ぶ直線が 0 になる時刻を求める。$t^* = t_k + \Delta t\,(\theta - V_k)/(V_{k+1} - V_k)$。
+solution: |
+  $$
+  \begin{aligned}
+  t^* &= 5.20 + 0.05 \times \frac{0 - (-0.9)}{1.5 - (-0.9)} \\
+  &= 5.20 + 0.05 \times 0.375 = 5.21875\ \mathrm{ms}
+  \end{aligned}
+  $$
+
+  格子点の時刻（5.25 ms）をそのまま使うと、誤差は最大で刻み幅 0.05 ms になる。線形補間なら、解が滑らかなとき誤差は刻み幅の 2 乗に比例する程度まで小さくなる。比を $0.9/2.4$ ではなく $1.5/2.4$ と取り違えると、逆側から測った 5.23125 ms になる。
+lectures: [mn.numerics.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/mn/test_numerics.py::test_linear_interpolation_crossing

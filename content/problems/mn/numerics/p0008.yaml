@@ -1,0 +1,38 @@
+id: p.mn.numerics.0008
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mn.numerical-integration]
+statement: |
+  ある量を 1 次の方法（Euler 法）で、刻み幅 1 ms と 0.5 ms で計算し、それぞれ −62.0321 mV、−62.0664 mV を得た。リチャードソン外挿で、より正確な値を mV 単位で小数第 4 位まで求めよ。
+answer:
+  kind: numeric
+  value: -62.1007
+  tolerance: 0.0003
+  unit: mV
+  accept: ["-62.1007", "2*(-62.0664) - (-62.0321)"]
+  reject: ["-62.0664", "-62.0493", "-62.0779"]
+hints:
+  - $p$ 次の方法なら $y_{\mathrm{R}} = y_{\Delta t/2} + (y_{\Delta t/2} - y_{\Delta t})/(2^p - 1)$。$p = 1$ なら $2y_{\Delta t/2} - y_{\Delta t}$。
+solution: |
+  $$
+  \begin{aligned}
+  y_{\mathrm{R}} &= 2 \times (-62.0664) - (-62.0321) \\
+  &= -62.1007\ \mathrm{mV}
+  \end{aligned}
+  $$
+
+  これは 2 章の受動膜（$\tau_m = 20$ ms、$R_{\mathrm{in}}I = 16$ mV）の $t = 4$ ms の値で、正確な値は約 −62.0997 mV。刻み幅 0.5 ms の結果（誤差約 0.033 mV）より、外挿した値（誤差約 0.001 mV）のほうがずっと正確である。
+
+  2 つの平均（−62.0493）を答えるのは誤りで、誤差は刻み幅に比例して減るので、細かいほうの結果からさらに差の分だけ先へ進める。4 次の方法の式（$2^4 - 1 = 15$ で割る）を使うと −62.0687 になり、1 次の方法には合わない。
+lectures: [mn.numerics.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/mn/test_numerics.py::test_richardson_extrapolation_example

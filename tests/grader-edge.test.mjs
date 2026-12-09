@@ -123,3 +123,11 @@ describe('数値の採点：単位', () => {
     expect(gradeNumeric('log(-1)', n).status).toBe('invalid');
   });
 });
+
+describe('対数の関数', () => {
+  it('log2 を使える（次数の見積もりの問題で自然な書き方）', () => {
+    expect(gradeNumeric('log2(16)', { kind: 'numeric', value: 4, tolerance: 0.01 }).status).toBe('correct');
+    expect(gradeNumeric('log(16)/log(2)', { kind: 'numeric', value: 4, tolerance: 0.01 }).status).toBe('correct');
+    expect(gradeNumeric('ln(16)', { kind: 'numeric', value: 4, tolerance: 0.01 }).status).toBe('incorrect');
+  });
+});

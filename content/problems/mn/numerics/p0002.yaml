@@ -1,0 +1,35 @@
+id: p.mn.numerics.0002
+type: derivation
+difficulty: 3
+level: ua
+concepts: [mn.numerical-integration]
+statement: |
+  線形の方程式 $dy/dt = \lambda y$ に RK4 を 1 ステップ使うと、$y_{n+1} = g(z)\,y_n$（$z = \lambda\Delta t$）となる。倍率 $g(z)$ を求めよ。
+  （入力では `z` を使う）
+answer:
+  kind: expression
+  expr: "1 + z + z^2/2 + z^3/6 + z^4/24"
+  variables: { z: [-2.5, -0.01] }
+  accept: ["(24 + 24*z + 12*z^2 + 4*z^3 + z^4)/24", "1 + z*(1 + z/2*(1 + z/3*(1 + z/4)))"]
+  reject: ["exp(z)", "1 + z + z^2/2", "1 + z + z^2/2 + z^3/6 + z^4/12", "1 + z + z^2/2 + z^3/6"]
+hints:
+  - $k_1 = \lambda y_n$、$k_2 = \lambda\left(y_n + \frac{\Delta t}{2}k_1\right)$ と順に計算し、$\lambda\Delta t$ を $z$ にまとめる。
+solution: |
+  $k_1 = \lambda y_n$、$k_2 = \lambda y_n(1 + z/2)$、$k_3 = \lambda y_n(1 + z/2 + z^2/4)$、$k_4 = \lambda y_n(1 + z + z^2/2 + z^3/4)$。これを $y_{n+1} = y_n + \frac{\Delta t}{6}(k_1 + 2k_2 + 2k_3 + k_4)$ に入れると
+
+  $$
+  g(z) = 1 + z + \frac{z^2}{2} + \frac{z^3}{6} + \frac{z^4}{24}
+  $$
+
+  これは $e^z$ のテイラー展開を $z^4$ まで切ったものなので、1 ステップの誤差は $z^5$、つまり $\Delta t^5$ の次数で、RK4 は 4 次の方法になる。$e^z$ そのものを答えるのは誤りで、RK4 は正確な倍率を近似しているだけである。$k_3$ の計算で $k_2$ ではなく $k_1$ を使ってしまう誤りも多い。
+lectures: [mn.numerics.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy
+    - checks/mn/test_numerics.py::test_rk4_stage_formulas

@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import { loadContent } from '../../src/lib/content/load.mjs';
 
-const STRICT = ['mn.membrane.', 'mn.cable.', 'mn.hh.'];
+const STRICT = ['mn.membrane.', 'mn.cable.', 'mn.hh.', 'mn.numerics.'];
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const { lectures } = loadContent(root);
 const { url, close } = await startServer();

@@ -1,0 +1,36 @@
+id: p.mn.numerics.0007
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mn.numerical-integration, mn.hh-model]
+statement: |
+  公開中の HH シミュレーションは、刻み幅の上限を $\Delta t_{\max} = 2\big/\left[(\bar g_\mathrm{Na} + \bar g_\mathrm{K} + g_L)/C_m + 40\right]$ で決めている。最大 Na コンダクタンスを 300 mS/cm² にし、ほかは標準値（$\bar g_\mathrm{K} = 36$、$g_L = 0.3$ mS/cm²、$C_m = 1$ μF/cm²）のとき、上限は何 ms か。
+answer:
+  kind: numeric
+  value: 0.005315
+  rel_tolerance: 0.02
+  unit: ms
+  accept: ["0.0053", "2/(336.3 + 40)"]
+  reject: ["0.0102", "0.00595", "0.0074"]
+hints:
+  - mS/cm² ÷ μF/cm² = 1/ms。
+solution: |
+  $$
+  \begin{aligned}
+  \Delta t_{\max} &= \frac{2}{(300 + 36 + 0.3)/1 + 40} \\
+  &= \frac{2}{376.3} \approx 0.0053\ \mathrm{ms}
+  \end{aligned}
+  $$
+
+  最大 Na コンダクタンスを大きくすると、膜電位の式の係数が大きくなり（最大の固有値の目安が大きくなり）、上限は小さくなる。標準値では約 0.0102 ms である。この上限は、固有値の大きさを方程式の係数から上から見積もり、RK4 の限界 2.785 より小さい 2 を使った安全側の値で、実際に発散する刻み幅（標準値で約 0.09 ms）よりかなり小さい。また、安定性の上限であって、精度を保証するものではない。40 を足し忘れると約 0.00595 ms になる。
+lectures: [mn.numerics.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/mn/test_numerics.py::test_simulation_step_limit_formula

@@ -124,7 +124,8 @@ function rng(seedText) {
 }
 
 function scopeFns() {
-  return { ln: (x) => Math.log(x) };
+  // ln と log2 は mathjs の部分集合にないので、ここで足す（log は自然対数、log10 は常用対数）
+  return { ln: (x) => Math.log(x), log2: (x) => Math.log2(x) };
 }
 
 // 相対誤差がこれ以下なら一致、これ以上なら不一致。その間は判定しない（数値誤差か本当の違いか言い切れない）

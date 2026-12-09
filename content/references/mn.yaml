@@ -119,3 +119,25 @@
   access: PubMed Central で本文が無料公開（PMC1392331）
   notes: 活動電位のナトリウム仮説。静止時・興奮時の透過係数比を示した。
   bib_checked: true
+- id: ref.hairer-norsett-wanner-1993
+  kind: textbook
+  title: "Solving Ordinary Differential Equations I: Nonstiff Problems (2nd revised edition)"
+  authors: [Ernst Hairer, Syvert P. Nørsett, Gerhard Wanner]
+  publisher: Springer
+  year: 1993
+  fields: [mn]
+  levels: [ua, gr]
+  prerequisites: [math.linear-ode]
+  notes: Runge–Kutta 法の次数と誤差、刻み幅の制御。4 章 1・3 項の照合先。Springer Series in Computational Mathematics 8。
+  bib_checked: true
+- id: ref.hairer-wanner-1996
+  kind: textbook
+  title: "Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems (2nd revised edition)"
+  authors: [Ernst Hairer, Gerhard Wanner]
+  publisher: Springer
+  year: 1996
+  fields: [mn]
+  levels: [gr]
+  prerequisites: [math.linear-ode]
+  notes: 硬い方程式と安定性（安定領域、A 安定）。4 章 2 項の照合先。Springer Series in Computational Mathematics 14。
+  bib_checked: true

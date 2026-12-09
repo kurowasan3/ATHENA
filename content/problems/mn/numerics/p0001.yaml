@@ -1,0 +1,33 @@
+id: p.mn.numerics.0001
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mn.numerical-integration]
+statement: |
+  受動膜の方程式 $\tau_m\,dw/dt = -w$、$w(0) = 1$（$\tau_m = 10$ ms）を、刻み幅 $\Delta t = 2$ ms の Euler 法で $t = 10$ ms まで解く。このときの大域誤差 $|w_5 - e^{-1}|$ を求めよ。
+answer:
+  kind: numeric
+  value: 0.04020
+  rel_tolerance: 0.01
+  accept: ["0.0402", "abs(0.8^5 - exp(-1))"]
+  reject: ["0.3277", "0.02", "0.0802"]
+hints:
+  - Euler 法では 1 ステップごとに $w$ が $1 - \Delta t/\tau_m$ 倍される。
+solution: |
+  1 ステップの倍率は $1 - 2/10 = 0.8$ なので、5 ステップ後は $w_5 = 0.8^5 = 0.32768$。正確な値は $e^{-1} \approx 0.36788$ なので、大域誤差は
+
+  $$
+  |0.32768 - 0.36788| \approx 0.0402
+  $$
+
+  これは 5 ステップの局所誤差が積み重なったものである。1 ステップ目の局所誤差だけなら $|0.8 - e^{-0.2}| \approx 0.019$ で、大域誤差はそれより大きい。数値解 $w_5$ そのもの（0.3277）を答える誤りや、局所誤差の式 $\Delta t^2/(2\tau_m^2) = 0.02$ をそのまま使う誤りに注意する。
+lectures: [mn.numerics.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed

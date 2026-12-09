@@ -59,7 +59,25 @@ NUMERIC = {
     "p.mn.hh.0006": lambda: _alpha_n_at(-55.0),
     "p.mn.hh.0007": lambda: 36 * 0.318**4 * (-65 + 77),
     "p.mn.hh.0010": lambda: _hh_rate_scipy(20.0),
+    "p.mn.numerics.0001": lambda: abs((1 - 2 / 10) ** 5 - math.exp(-1)),
+    "p.mn.numerics.0003": lambda: math.log2((0.3678797744 - 0.3678794611) / (0.3678794611 - 0.3678794424)),
+    "p.mn.numerics.0004": lambda: 1 - 15 / 10,
+    "p.mn.numerics.0007": lambda: 2 / ((300 + 36 + 0.3) / 1 + 40),
+    "p.mn.numerics.0008": lambda: _richardson_problem(),
+    "p.mn.numerics.0010": lambda: 5.20 + 0.05 * (0 - (-0.9)) / (1.5 - (-0.9)),
 }
+
+
+def _richardson_problem():
+    # 問題文の 2 つの値が 2 章の受動膜の Euler 法の結果であることも確かめる
+    def eul(dt):
+        v = -65.0
+        for _ in range(int(round(4.0 / dt))):
+            v = v + dt / 20 * (-(v + 65) + 16)
+        return v
+    y1, y2 = eul(1.0), eul(0.5)
+    assert abs(y1 - (-62.0321)) < 5e-5 and abs(y2 - (-62.0664)) < 5e-5
+    return 2 * (-62.0664) - (-62.0321)
 
 
 def _n4_fraction():
@@ -163,6 +181,21 @@ def _hh_voltage_equation(expr, s):
     assert sp.simplify(k["I_ext"] - (k["C_m"] * expr + ion)) == 0
 
 
+def _rk4_factor(expr, s):
+    # RK4 を dy/dt = λy に 1 ステップ記号的に適用した結果と一致する
+    lam, h, y0 = sp.symbols("lambda h y0")
+    f = lambda y: lam * y
+    k1 = f(y0); k2 = f(y0 + h / 2 * k1); k3 = f(y0 + h / 2 * k2); k4 = f(y0 + h * k3)
+    y1 = y0 + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+    assert sp.simplify(sp.expand(y1 / y0).subs(h, s["z"] / lam) - expr) == 0
+
+
+def _backward_euler_factor(expr, s):
+    # y1 = y0 + z·y1 を満たす（y0 = 1）
+    z = s["z"]
+    assert sp.simplify(expr - (1 + z * expr)) == 0
+
+
 def _chord(expr, s):
     g1, g2, E1, E2 = s["g1"], s["g2"], s["E1"], s["E2"]
     assert sp.simplify(g1 * (expr - E1) + g2 * (expr - E2)) == 0
@@ -181,6 +214,8 @@ TRUTH = {
     ("p.mn.membrane.0021", 0): _ode_two_ions,
     ("p.mn.cable.0004", 0): _length_constant,
     ("p.mn.hh.0008", 0): _hh_voltage_equation,
+    ("p.mn.numerics.0002", 0): _rk4_factor,
+    ("p.mn.numerics.0005", 0): _backward_euler_factor,
 }
 
 

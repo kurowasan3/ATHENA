@@ -1,0 +1,32 @@
+id: p.mn.numerics.0004
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mn.numerical-integration]
+statement: |
+  膜時定数 $\tau_m = 10$ ms の受動膜の方程式 $\tau_m\,dw/dt = -w$ を、刻み幅 $\Delta t = 15$ ms の Euler 法で解く。1 ステップごとに $w$ は何倍になるか。
+answer:
+  kind: numeric
+  value: -0.5
+  tolerance: 0.005
+  accept: ["-0.5", "1 - 15/10"]
+  reject: ["0.5", "-1.5", "2.5"]
+hints:
+  - Euler 法の倍率は $1 + \lambda\Delta t$、ここで $\lambda = -1/\tau_m$。
+solution: |
+  $$
+  1 + \lambda\Delta t = 1 - \frac{15}{10} = -0.5
+  $$
+
+  絶対値は 1 より小さいので数値解は減衰する（安定条件 $\Delta t < 2\tau_m = 20$ ms を満たしている）。しかし倍率が負なので、1 ステップごとに符号が変わる。正確な解 $e^{-t/\tau_m}$ は符号を変えずに減衰するので、この振動は数値計算が作ったものである。$\Delta t > 20$ ms にすると、絶対値が 1 を超えて発散する。
+lectures: [mn.numerics.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/mn/test_numerics.py::test_euler_stability_condition

@@ -1,0 +1,37 @@
+id: p.mn.numerics.0006
+type: derivation
+difficulty: 3
+level: ua
+concepts: [mn.numerical-integration, mn.hh-model]
+statement: |
+  HH 方程式を静止状態（−65 mV）のまわりで線形化すると、固有値は約 −4.68、$-0.20 \pm 0.38i$、−0.12 /ms になる。活動電位の立ち上がりでは、最大の固有値は約 −36 /ms まで大きくなる。
+  (1) 「硬い方程式」とは何か。
+  (2) これらの値から、HH 方程式を陽的な方法（Euler 法・RK4）で解くとき、刻み幅を決めるのはどの成分か。理由とともに答えよ。
+  (3) 遅い成分の振る舞いだけを長い時間計算したいとき、どうすればよいか。
+answer:
+  kind: self-graded
+rubric:
+  - (1) で、速い成分と遅い成分（大きさの大きく違う固有値）が混在し、精度ではなく安定性のために小さな刻み幅が必要になる方程式であると述べている
+  - (2) で、最も大きな $|\lambda|$（立ち上がりでの約 36 /ms）が安定条件 $|\lambda|\Delta t \lesssim 2.8$（RK4）を決め、刻み幅が約 0.08 ms 以下に縛られることを述べている
+  - (2) で、静止時の最も遅い成分（約 0.12 /ms）との比が約 300 と大きいことに触れている
+  - (3) で、安定性の上限のない陰的な方法（後退 Euler 法・BDF）や、硬さに応じて方法と刻み幅を切り替える積分器（LSODA など）を使うことを挙げている
+hints:
+  - 陽的な方法の安定条件は $|\lambda|\Delta t$ がある値を超えないこと。どの $\lambda$ が最も厳しいか。
+solution: |
+  (1) 速く変化する成分と遅く変化する成分が混在する方程式を硬い方程式という。陽的な方法では、刻み幅が最も速い成分の安定条件に縛られ、知りたいのが遅い成分でも小さな刻み幅で長く計算しなければならない。
+
+  (2) 刻み幅を決めるのは、絶対値が最大の固有値である。立ち上がりでは $|\lambda| \approx 36$ /ms なので、RK4 の安定限界 $|\lambda|\Delta t < 2.785$ から $\Delta t \lesssim 0.077$ ms になる（実際には約 0.09 ms で発散し始める）。静止時の最も遅い成分 0.12 /ms との比は約 300 で、活動電位の間に方程式は強く硬くなる。静止時だけなら最大の固有値は 4.68 /ms で、刻み幅の制約はずっとゆるい。
+
+  (3) 後退 Euler 法や BDF のような陰的な方法は安定性の上限がないので、遅い成分に合わせた大きな刻み幅で進められる。実用的には、硬さを判定して方法と刻み幅を自動で切り替える積分器（SciPy の LSODA など）を使う。ただし刻み幅を大きくすれば精度は落ちるので、知りたい量の誤差は別に確かめる。
+lectures: [mn.numerics.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_self_graded_have_rubric
+    - checks/mn/test_numerics.py::test_hh_eigenvalues_at_rest
+    - checks/mn/test_numerics.py::test_hh_stiffness_during_upstroke_and_actual_limit
