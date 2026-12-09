@@ -304,3 +304,27 @@
   levels: [gr, rs]
   notes: 運動野の多数の細胞の発火から手の運動を Kalman フィルタで復号した。12 章の照合先。
   bib_checked: false
+- id: ref.churchland-2012
+  kind: paper
+  title: Neural population dynamics during reaching
+  authors: [Mark M. Churchland, John P. Cunningham, Matthew T. Kaufman, Justin D. Foster, Paul Nuyujukian, Stephen I. Ryu, Krishna V. Shenoy]
+  publisher: "Nature 487(7405): 51–56"
+  year: 2012
+  url: https://doi.org/10.1038/nature11129
+  fields: [mn]
+  levels: [rs]
+  access: PubMed Central で著者原稿が無料公開（PMC3393826）
+  notes: 到達運動中の運動野の集団活動に、短い回転の成分があることを jPCA で示した。13 章の照合先。
+  bib_checked: true
+- id: ref.gilja-2012
+  kind: paper
+  title: A high-performance neural prosthesis enabled by control algorithm design
+  authors: [Vikash Gilja, Paul Nuyujukian, ほか, Krishna V. Shenoy]
+  publisher: "Nature Neuroscience 15(12): 1752–1757"
+  year: 2012
+  url: https://doi.org/10.1038/nn.3265
+  fields: [mn, ne]
+  levels: [rs]
+  access: PubMed Central で著者原稿が無料公開（PMC3638087）
+  notes: ReFIT-KF。閉ループのデータで意図した速度を推定して復号器を再学習し、位置を速度と分けて扱った。13 章の精読の対象。
+  bib_checked: false

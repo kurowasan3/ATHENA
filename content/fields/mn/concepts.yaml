@@ -123,3 +123,11 @@
   title: Kalman フィルタによる連続量の復号
   level: gr
   prerequisites: [mn.bayesian-decoding]
+- id: mn.neural-manifold
+  title: 集団活動の低次元構造とダイナミクス
+  level: rs
+  prerequisites: [mn.population-model]
+- id: mn.bci-decoder
+  title: 閉ループの BCI 復号器
+  level: rs
+  prerequisites: [mn.kalman-decoding]
