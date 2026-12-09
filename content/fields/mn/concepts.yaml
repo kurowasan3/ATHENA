@@ -83,3 +83,11 @@
   title: 興奮・抑制回路
   level: gr
   prerequisites: [mn.rate-model, mn.synapse-model]
+- id: mn.bifurcation-theory
+  title: 興奮性の分岐（鞍点–結節・SNIC・Hopf）
+  level: gr
+  prerequisites: [mn.phase-plane]
+- id: mn.prc
+  title: 位相応答曲線と興奮性のクラス
+  level: gr
+  prerequisites: [mn.bifurcation-theory]
