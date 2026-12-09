@@ -141,3 +141,15 @@
   prerequisites: [math.linear-ode]
   notes: 硬い方程式と安定性（安定領域、A 安定）。4 章 2 項の照合先。Springer Series in Computational Mathematics 14。
   bib_checked: true
+- id: ref.rinzel-ermentrout-1998
+  kind: textbook
+  title: "Analysis of neural excitability and oscillations"
+  authors: [John Rinzel, G. Bard Ermentrout]
+  publisher: "MIT Press（Koch C, Segev I 編 Methods in Neuronal Modeling, 2nd ed.）"
+  year: 1998
+  url: https://sites.pitt.edu/~phase/bard/bardware/meth3/meth3.html
+  fields: [mn]
+  levels: [ua, gr]
+  prerequisites: [math.linear-ode]
+  notes: Morris–Lecar モデルの Hopf・SNIC の 2 つのパラメータの組、相平面と分岐による興奮性の分類。5・9 章の照合先。パラメータは著者が公開している XPP のファイルと照合した。
+  bib_checked: true

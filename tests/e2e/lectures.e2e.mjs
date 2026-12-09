@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import { loadContent } from '../../src/lib/content/load.mjs';
 
-const STRICT = ['mn.membrane.', 'mn.cable.', 'mn.hh.', 'mn.numerics.'];
+// すべての講義・問題を厳格に確かめる（新しく書く教材も、公開前に崩れがないこと）
+const STRICT = [''];
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const { lectures } = loadContent(root);
 const { url, close } = await startServer();
