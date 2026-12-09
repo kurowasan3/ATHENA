@@ -3,6 +3,7 @@
 
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
+import remarkGfm from 'remark-gfm';
 import remarkDirective from 'remark-directive';
 import remarkMath from 'remark-math';
 import remarkRehype from 'remark-rehype';
@@ -116,6 +117,7 @@ function rehypeDerivationSteps() {
 function processor() {
   return unified()
     .use(remarkParse)
+    .use(remarkGfm) // 表（| a | b |）。これがないと表が記号のまま表示される
     .use(remarkDirective)
     .use(remarkMath)
     .use(remarkAthenaBlocks)
