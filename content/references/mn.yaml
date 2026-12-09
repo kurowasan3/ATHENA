@@ -177,3 +177,51 @@
   access: PubMed Central で本文が無料公開（PMC6793166）
   notes: 興奮と抑制のつり合った入力を受ける積分発火モデルで、高いばらつきが生じることを示した。7 章の照合先。
   bib_checked: true
+- id: ref.jahr-stevens-1990
+  kind: paper
+  title: Voltage dependence of NMDA-activated macroscopic conductances predicted by single-channel kinetics
+  authors: [C. E. Jahr, C. F. Stevens]
+  publisher: "The Journal of Neuroscience 10(9): 3178–3182"
+  year: 1990
+  url: https://doi.org/10.1523/JNEUROSCI.10-09-03178.1990
+  fields: [mn]
+  levels: [ua, gr]
+  access: PubMed Central で本文が無料公開（PMC6570236）
+  notes: NMDA 受容体の Mg²⁺ ブロックの膜電位依存性。8 章の B(V) の式の出典として広く引用される。
+  bib_checked: true
+- id: ref.tsodyks-markram-1997
+  kind: paper
+  title: The neural code between neocortical pyramidal neurons depends on neurotransmitter release probability
+  authors: [Misha V. Tsodyks, Henry Markram]
+  publisher: "Proceedings of the National Academy of Sciences USA 94(2): 719–723"
+  year: 1997
+  url: https://doi.org/10.1073/pnas.94.2.719
+  fields: [mn]
+  levels: [ua, gr]
+  access: PubMed Central で本文が無料公開（PMC19580）。式 1・3 に訂正あり（PMC56129）
+  notes: 短期抑圧のモデル。抑圧が速いと発火頻度ではなく同期が伝わることを示した。8 章の照合先。
+  bib_checked: true
+- id: ref.tsodyks-1997-paradoxical
+  kind: paper
+  title: Paradoxical effects of external modulation of inhibitory interneurons
+  authors: [Misha V. Tsodyks, William E. Skaggs, Terrence J. Sejnowski, Bruce L. McNaughton]
+  publisher: "The Journal of Neuroscience 17(11): 4382–4388"
+  year: 1997
+  url: https://doi.org/10.1523/JNEUROSCI.17-11-04382.1997
+  fields: [mn]
+  levels: [gr]
+  access: PubMed Central で本文が無料公開（PMC6573545）
+  notes: 興奮性の結合が強く興奮性集団だけでは不安定な回路で、抑制性細胞への入力が逆説的な応答を生むことを示した（抑制で安定化された回路）。8 章の照合先。
+  bib_checked: true
+- id: ref.wilson-cowan-1972
+  kind: paper
+  title: Excitatory and inhibitory interactions in localized populations of model neurons
+  authors: [Hugh R. Wilson, Jack D. Cowan]
+  publisher: "Biophysical Journal 12(1): 1–24"
+  year: 1972
+  url: https://doi.org/10.1016/S0006-3495(72)86068-5
+  fields: [mn]
+  levels: [ua, gr]
+  access: PubMed Central で本文が無料公開（PMC1484078）
+  notes: 興奮性・抑制性の 2 集団の発火率モデル。8・10 章の出発点。
+  bib_checked: true

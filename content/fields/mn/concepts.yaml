@@ -71,3 +71,15 @@
   title: スパイク列のばらつき（ISI 分布・CV・Fano 因子）
   level: ua
   prerequisites: [mn.poisson-process]
+- id: mn.synapse-model
+  title: シナプス電流のモデル
+  level: gr
+  prerequisites: [mn.lif-model, mn.hh-model]
+- id: mn.short-term-plasticity
+  title: 短期シナプス可塑性
+  level: gr
+  prerequisites: [mn.synapse-model]
+- id: mn.ei-circuit
+  title: 興奮・抑制回路
+  level: gr
+  prerequisites: [mn.rate-model, mn.synapse-model]
