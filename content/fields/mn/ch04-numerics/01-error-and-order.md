@@ -22,7 +22,9 @@ problems: []
 papers: []
 simulations: [sim.hh, sim.lif]
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_numerics.py::test_euler_local_error_is_second_order
     - checks/mn/test_numerics.py::test_euler_global_error_first_order_example
@@ -32,7 +34,7 @@ verification:
     - checks/mn/test_numerics.py::test_observed_order_from_halving
     - checks/mn/test_numerics.py::test_discontinuous_input_lowers_observed_order
     - checks/test_code_blocks.py::test_lecture_code_blocks_run
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch04.md）。
 authoring:
   by: ai-assisted
 ---

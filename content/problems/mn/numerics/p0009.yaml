@@ -27,7 +27,9 @@ origin:
 authoring:
   by: ai-assisted
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/test_problem_answers.py::test_self_graded_have_rubric
     - checks/mn/test_numerics.py::test_gate_bounds_are_invariant
