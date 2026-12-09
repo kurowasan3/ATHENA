@@ -248,3 +248,25 @@
   levels: [gr]
   notes: SNIC で発火が始まる膜の位相応答曲線が非負になること（θ ニューロン）。9 章の照合先。
   bib_checked: false
+- id: ref.brunel-2000
+  kind: paper
+  title: Dynamics of sparsely connected networks of excitatory and inhibitory spiking neurons
+  authors: [Nicolas Brunel]
+  publisher: "Journal of Computational Neuroscience 8(3): 183–208"
+  year: 2000
+  url: https://doi.org/10.1023/A:1008925309027
+  fields: [mn]
+  levels: [gr, rs]
+  notes: 疎に結合した LIF の E-I ネットワークの平均場理論と、同期・非同期の状態の相図。10 章のネットワークのパラメータ（τ = 20 ms、θ = 20 mV、V_r = 10 mV、τ_rp = 2 ms、D = 1.5 ms）の出典。
+  bib_checked: true
+- id: ref.van-vreeswijk-sompolinsky-1996
+  kind: paper
+  title: Chaos in neuronal networks with balanced excitatory and inhibitory activity
+  authors: [C. van Vreeswijk, H. Sompolinsky]
+  publisher: "Science 274(5293): 1724–1726"
+  year: 1996
+  url: https://doi.org/10.1126/science.274.5293.1724
+  fields: [mn]
+  levels: [gr, rs]
+  notes: 強い結合（1/√K）をもつ大きな E-I ネットワークで、興奮と抑制の釣り合いが自然に生じ、不規則な発火と入力に線形な応答が得られることを示した。10 章の照合先。
+  bib_checked: true

@@ -91,3 +91,15 @@
   title: 位相応答曲線と興奮性のクラス
   level: gr
   prerequisites: [mn.bifurcation-theory]
+- id: mn.population-model
+  title: 集団の発火率モデル（Wilson–Cowan）
+  level: gr
+  prerequisites: [mn.ei-circuit]
+- id: mn.mean-field
+  title: スパイクネットワークの平均場近似
+  level: gr
+  prerequisites: [mn.spike-variability, mn.synapse-model]
+- id: mn.balanced-network
+  title: 興奮と抑制の釣り合ったネットワーク
+  level: gr
+  prerequisites: [mn.mean-field]
