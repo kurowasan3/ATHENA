@@ -115,3 +115,11 @@
   title: 相互情報量とその推定
   level: gr
   prerequisites: [mn.tuning-curve]
+- id: mn.bayesian-decoding
+  title: ベイズ推定による復号
+  level: gr
+  prerequisites: [mn.fisher-information]
+- id: mn.kalman-decoding
+  title: Kalman フィルタによる連続量の復号
+  level: gr
+  prerequisites: [mn.bayesian-decoding]

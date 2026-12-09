@@ -293,3 +293,14 @@
   levels: [gr, rs]
   notes: 限られた試行数から相互情報量を推定するときの偏りと、その補正法の比較。11 章の照合先。
   bib_checked: true
+- id: ref.wu-2006-kalman
+  kind: paper
+  title: Bayesian population decoding of motor cortical activity using a Kalman filter
+  authors: [Wei Wu, Yun Gao, Elie Bienenstock, John P. Donoghue, Michael J. Black]
+  publisher: "Neural Computation 18(1): 80–118"
+  year: 2006
+  url: https://doi.org/10.1162/089976606774841585
+  fields: [mn, ne]
+  levels: [gr, rs]
+  notes: 運動野の多数の細胞の発火から手の運動を Kalman フィルタで復号した。12 章の照合先。
+  bib_checked: false
