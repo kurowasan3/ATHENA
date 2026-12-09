@@ -103,3 +103,15 @@
   title: 興奮と抑制の釣り合ったネットワーク
   level: gr
   prerequisites: [mn.mean-field]
+- id: mn.tuning-curve
+  title: チューニング曲線と集団符号化
+  level: gr
+  prerequisites: [mn.poisson-process]
+- id: mn.fisher-information
+  title: Fisher 情報と推定の限界
+  level: gr
+  prerequisites: [mn.tuning-curve]
+- id: mn.mutual-information
+  title: 相互情報量とその推定
+  level: gr
+  prerequisites: [mn.tuning-curve]

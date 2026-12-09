@@ -270,3 +270,26 @@
   levels: [gr, rs]
   notes: 強い結合（1/√K）をもつ大きな E-I ネットワークで、興奮と抑制の釣り合いが自然に生じ、不規則な発火と入力に線形な応答が得られることを示した。10 章の照合先。
   bib_checked: true
+- id: ref.georgopoulos-1982
+  kind: paper
+  title: On the relations between the direction of two-dimensional arm movements and cell discharge in primate motor cortex
+  authors: [A. P. Georgopoulos, J. F. Kalaska, R. Caminiti, J. T. Massey]
+  publisher: "The Journal of Neuroscience 2(11): 1527–1537"
+  year: 1982
+  url: https://doi.org/10.1523/JNEUROSCI.02-11-01527.1982
+  fields: [mn, ne]
+  levels: [ua, gr]
+  access: PubMed Central で本文が無料公開（PMC6564361）
+  notes: サルの運動野の細胞が腕の運動方向に釣鐘形のチューニングを示すこと。11・12 章（チューニング曲線、集団ベクトル）の照合先。
+  bib_checked: true
+- id: ref.panzeri-2007
+  kind: paper
+  title: Correcting for the sampling bias problem in spike train information measures
+  authors: [Stefano Panzeri, Riccardo Senatore, Marcelo A. Montemurro, Rasmus S. Petersen]
+  publisher: "Journal of Neurophysiology 98(3): 1064–1072"
+  year: 2007
+  url: https://doi.org/10.1152/jn.00559.2007
+  fields: [mn]
+  levels: [gr, rs]
+  notes: 限られた試行数から相互情報量を推定するときの偏りと、その補正法の比較。11 章の照合先。
+  bib_checked: true
