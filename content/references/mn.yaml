@@ -153,3 +153,27 @@
   prerequisites: [math.linear-ode]
   notes: Morris–Lecar モデルの Hopf・SNIC の 2 つのパラメータの組、相平面と分岐による興奮性の分類。5・9 章の照合先。パラメータは著者が公開している XPP のファイルと照合した。
   bib_checked: true
+- id: ref.softky-koch-1993
+  kind: paper
+  title: The highly irregular firing of cortical cells is inconsistent with temporal integration of random EPSPs
+  authors: [W. R. Softky, C. Koch]
+  publisher: "The Journal of Neuroscience 13(1): 334–350"
+  year: 1993
+  url: https://doi.org/10.1523/JNEUROSCI.13-01-00334.1993
+  fields: [mn]
+  levels: [ua, gr]
+  access: PubMed Central で本文が無料公開（PMC6576320）
+  notes: サルの V1・MT の細胞の発火のばらつき（CV・Fano 因子）がポアソン過程に近いことを示し、単純な積分発火では説明しにくいと論じた。7 章の照合先。
+  bib_checked: true
+- id: ref.shadlen-newsome-1998
+  kind: paper
+  title: "The variable discharge of cortical neurons: implications for connectivity, computation, and information coding"
+  authors: [Michael N. Shadlen, William T. Newsome]
+  publisher: "The Journal of Neuroscience 18(10): 3870–3896"
+  year: 1998
+  url: https://doi.org/10.1523/JNEUROSCI.18-10-03870.1998
+  fields: [mn]
+  levels: [ua, gr]
+  access: PubMed Central で本文が無料公開（PMC6793166）
+  notes: 興奮と抑制のつり合った入力を受ける積分発火モデルで、高いばらつきが生じることを示した。7 章の照合先。
+  bib_checked: true

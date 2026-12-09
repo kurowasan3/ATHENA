@@ -63,3 +63,11 @@
   title: 発火率モデル
   level: ua
   prerequisites: [mn.fi-curve]
+- id: mn.poisson-process
+  title: ポアソン過程とスパイク列
+  level: ua
+  prerequisites: [mn.fi-curve]
+- id: mn.spike-variability
+  title: スパイク列のばらつき（ISI 分布・CV・Fano 因子）
+  level: ua
+  prerequisites: [mn.poisson-process]
