@@ -1,0 +1,37 @@
+id: p.mn.hh.0009
+type: derivation
+difficulty: 3
+level: ua
+concepts: [mn.action-potential, mn.hh-model]
+statement: |
+  HH モデルの活動電位の (1) 立ち上がり、(2) 再分極、(3) 後過分極、(4) 不応期 のそれぞれを、ゲート変数 $m, h, n$ の時間スケールの違いを使って説明せよ。静止電位（−65 mV）での時定数は $\tau_m \approx 0.24$、$\tau_h \approx 8.5$、$\tau_n \approx 5.5$ ms である。
+answer:
+  kind: self-graded
+rubric:
+  - (1) で、$m$ が速く増えて Na⁺ が流れ込み、それがさらに脱分極させる正帰還で $E_\mathrm{Na}$ に向かって急上昇することを述べている
+  - (2) で、遅れて $h$ が減る（Na⁺ チャネルの不活性化）ことと $n$ が増える（K⁺ の流出）ことの両方を挙げている
+  - (3) で、$n$ がゆっくり戻るため $g_\mathrm{K}$ が静止時より大きく、膜電位が静止電位より下がることを述べている
+  - (4) で、$h$ が回復し $n$ が戻るまでは次の活動電位が起こりにくいことを、時定数の大きさと結びつけて述べている
+hints:
+  - $m$ は $h$・$n$ より 1 桁以上速い。速いゲートが先に動き、遅いゲートが遅れてついてくる。
+solution: |
+  (1) **立ち上がり**：脱分極すると、時定数の短い $m$（約 0.24 ms）が先に増え、Na⁺ が流れ込む。流れ込んだ Na⁺ がさらに脱分極させて $m$ を増やす正帰還になり、膜電位は $E_\mathrm{Na}$ に向かって急上昇する。この間、遅い $h$ と $n$ はまだほとんど動いていない。
+
+  (2) **再分極**：時定数の長い $h$ が遅れて減り（Na⁺ チャネルの不活性化）、同じく遅い $n$ が増えて K⁺ が流れ出る。Na⁺ の流入が減り K⁺ の流出が増えるので、膜電位は下がる。
+
+  (3) **後過分極**：膜電位が戻っても $n$ はすぐには小さくならないので、しばらく $g_\mathrm{K}$ が静止時より大きく、膜電位は $E_\mathrm{K}$ の側へ、静止電位より下がる。
+
+  (4) **不応期**：直後は $h$ が小さく Na⁺ チャネルの多くが不活性化しているので、刺激しても正帰還が起こらない（絶対不応期）。$h$ が数 ms かけて回復し $n$ が戻る途中では、強い刺激なら活動電位が起こる（相対不応期）。不応期の長さは $\tau_h$・$\tau_n$ の大きさ（数 ms）で決まる。
+
+  公開中の HH モデルのシミュレーションで「各電流」の実験（実験 5）を行うと、$m, h, n$ の時間経過で確かめられる。
+lectures: [mn.hh.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_self_graded_have_rubric
+    - checks/mn/test_hh.py::test_steady_state_values_at_rest

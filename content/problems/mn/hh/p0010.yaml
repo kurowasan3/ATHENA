@@ -1,0 +1,32 @@
+id: p.mn.hh.0010
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mn.hh-model, mn.action-potential]
+statement: |
+  HH モデルのシミュレーション（このサイトの「シミュレーション」→「HH モデル」）で、標準値のまま、刺激電流 20 μA/cm²、刺激開始 10 ms、刺激時間 490 ms、計算時間 500 ms に設定して計算する。表示される発火頻度（刺激の後半での頻度）は何 Hz か。整数で答えよ。
+  講義の実装（RK4、刻み幅 0.01 ms）を自分で動かして求めてもよい。
+answer:
+  kind: numeric
+  value: 86.5
+  tolerance: 1.5
+  unit: Hz
+  accept: ["86", "87"]
+  reject: ["68", "109", "43"]
+hints:
+  - 10 μA/cm² では約 68 Hz になる。電流を強くすると発火頻度はどう変わるか。
+solution: |
+  約 86 Hz になる（刺激の後半での発火間隔の平均から計算）。10 μA/cm² では約 68 Hz、40 μA/cm² では約 109 Hz で、強い電流ほど頻度は上がるが、増え方はゆるやかになっていく。
+
+  発火間隔は、K⁺ 電流が弱まり Na⁺ チャネルの不活性化が回復するまでの時間（$\tau_n$・$\tau_h$ の数 ms）より短くはなれないので、頻度には上限がある。490 ms の間の発火回数（約 43 回）から頻度を求めると、最初の過渡的な部分を含むので少し小さくなる。
+lectures: [mn.hh.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/sim/test_sim_claims.py::test_hh_claims

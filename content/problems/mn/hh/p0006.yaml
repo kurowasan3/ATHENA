@@ -1,0 +1,40 @@
+id: p.mn.hh.0006
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mn.gating]
+statement: |
+  速度関数 $\alpha_n(V) = \dfrac{0.01\,(V+55)}{1 - e^{-(V+55)/10}}$（$V$ は mV、単位は 1/ms）の $V = -55$ mV での値を求めよ。
+answer:
+  kind: numeric
+  value: 0.1
+  tolerance: 0.001
+  unit: 1/ms
+  accept: ["0.1", "0.01*10", "1/10"]
+  reject: ["0", "0.01", "1"]
+hints:
+  - $V = -55$ では分子と分母がともに 0 になる。$x/(1 - e^{-x/y})$ の $x \to 0$ の極限を考える。
+solution: |
+  $x = V + 55$ とおくと $\alpha_n = 0.01 \cdot \dfrac{x}{1 - e^{-x/10}}$。$e^{-u} = 1 - u + u^2/2 - \cdots$（$u = x/10$）より
+
+  $$
+  \begin{aligned}
+  \frac{x}{1 - e^{-x/10}} &= \frac{10u}{u - u^2/2 + \cdots} \\
+  &\to 10 \quad (x \to 0)
+  \end{aligned}
+  $$
+
+  よって $\alpha_n(-55) = 0.01 \times 10 = 0.1$ /ms。
+
+  式のまま計算すると 0/0 になり、プログラムでは NaN（数ではない）になる。分子だけを見て 0 と答える誤りや、係数 0.01 をそのまま答える誤りに注意する。数値計算では、$|u|$ が小さいときに展開式 $10(1 + u/2)$ を使う。
+lectures: [mn.hh.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/mn/test_hh.py::test_removable_singularity_limits

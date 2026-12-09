@@ -11,6 +11,12 @@ const max = (a) => a.reduce((x, y) => (y > x ? y : x), -Infinity);
 const argmin = (a) => a.reduce((k, y, i) => (y < a[k] ? i : k), 0);
 const argmax = (a) => a.reduce((k, y, i) => (y > a[k] ? i : k), 0);
 const sample = req.sample_ms ?? 0.5;
+// HH の速度関数そのもの（講義の式との照合用）：{"model":"hh-rates","V":[...]}
+if (req.model === 'hh-rates') {
+  const { rates } = await import('../src/lib/sim/hh.mjs');
+  console.log(JSON.stringify(req.V.map((V) => rates(V))));
+  process.exit(0);
+}
 if (req.model === 'hh-threshold') {
   console.log(JSON.stringify(findThresholdHH(req.params, 0, 100, 0.01)));
   process.exit(0);

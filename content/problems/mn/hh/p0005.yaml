@@ -1,0 +1,40 @@
+id: p.mn.hh.0005
+type: calculation
+difficulty: 3
+level: ua
+concepts: [mn.gating]
+statement: |
+  電位固定で膜電位を −65 mV から 0 mV に切り替える。−65 mV での定常値は $n_0 = 0.318$、0 mV での定常値と時定数は $n_\infty = 0.909$、$\tau_n = 1.65$ ms とする。
+  切り替えから $t = \tau_n/2$ の時刻に、$g_\mathrm{K} \propto n^4$ は全体の増加量（$n_\infty^4 - n_0^4$）の何割まで増えているか。0 から 1 の数で答えよ。
+answer:
+  kind: numeric
+  value: 0.121
+  tolerance: 0.005
+  accept: ["0.12", "0.121"]
+  reject: ["0.393", "0.632", "0.0121"]
+hints:
+  - まず $n(\tau_n/2) = n_\infty + (n_0 - n_\infty)e^{-1/2}$ を求める。
+  - $n$ 自身は全体の $1 - e^{-1/2} \approx 0.39$ まで進んでいる。
+solution: |
+  $$
+  \begin{aligned}
+  n(\tau_n/2) &= 0.909 + (0.318 - 0.909)e^{-0.5} \\
+  &\approx 0.909 - 0.591 \times 0.607 \approx 0.550
+  \end{aligned}
+  $$
+
+  $$
+  \frac{n^4 - n_0^4}{n_\infty^4 - n_0^4} \approx \frac{0.0919 - 0.0102}{0.683 - 0.0102} \approx 0.12
+  $$
+
+  同じ時刻に $n$ 自身は全体の $1 - e^{-0.5} \approx 0.39$ まで進んでいるのに、$n^4$ は約 0.12 しか進んでいない。$n_0$ が小さいと $n^4$ の傾き $4n^3\,dn/dt$ が最初は小さいので、$g_\mathrm{K}$ の立ち上がりが遅れ、S 字状になる。$n$ の進み具合（0.39）をそのまま答える誤りが多い。
+lectures: [mn.hh.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed

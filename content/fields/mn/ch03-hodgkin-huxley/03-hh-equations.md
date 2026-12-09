@@ -33,6 +33,9 @@ verification:
     - checks/mn/test_hh.py::test_single_spike_and_repetitive_firing
     - checks/mn/test_hh.py::test_firing_rate_and_peak_at_10uA
     - checks/test_code_blocks.py::test_lecture_code_blocks_run
+    - checks/mn/test_hh.py::test_repetitive_firing_onset_independent
+    - checks/mn/test_hh.py::test_tau_m_range
+    - checks/mn/test_hh.py::test_lecture_rates_match_simulation
   notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
 authoring:
   by: ai-assisted
@@ -44,7 +47,11 @@ authoring:
 
 :::definition[Hodgkin–Huxley 方程式]
 $$
-C_m \frac{dV}{dt} = -\bar g_\mathrm{Na}\, m^3 h\,(V - E_\mathrm{Na}) - \bar g_\mathrm{K}\, n^4 (V - E_\mathrm{K}) - g_L (V - E_L) + I_{\mathrm{ext}}
+\begin{aligned}
+C_m \frac{dV}{dt} = &-\bar g_\mathrm{Na}\, m^3 h\,(V - E_\mathrm{Na}) \\
+&- \bar g_\mathrm{K}\, n^4 (V - E_\mathrm{K}) \\
+&- g_L (V - E_L) + I_{\mathrm{ext}}
+\end{aligned}
 $$
 
 $$
@@ -59,7 +66,7 @@ $$
 \frac{dn}{dt} = \alpha_n(V)(1 - n) - \beta_n(V)\, n
 $$
 
-状態変数は $(V, m, h, n)$ の 4 つ。速度関数は前の項のものを使う。
+状態変数は $(V, m, h, n)$ の 4 つ。速度関数は前の項のものを使う。この式は、電位固定の実験と同じく膜を空間的に一様とみなしたもの（空間固定、1 区画）で、軸索を伝わる活動電位を扱うには 2 章のケーブル方程式と組み合わせる。
 :::
 
 | 量 | 値 | 意味 |
@@ -78,7 +85,10 @@ $E_L$ の半端な値は、静止電位がちょうど −65 mV になるよう�
 $I_{\mathrm{ext}} = 0$ で、すべての変数が時間変化しない状態を考える。ゲート変数の式から $m = m_\infty(V)$、$h = h_\infty(V)$、$n = n_\infty(V)$ である。これを膜電位の式に代入すると、静止電位 $V_r$ は
 
 $$
-\bar g_\mathrm{Na}\, m_\infty^3 h_\infty (V_r - E_\mathrm{Na}) + \bar g_\mathrm{K}\, n_\infty^4 (V_r - E_\mathrm{K}) + g_L (V_r - E_L) = 0
+\begin{aligned}
+&\bar g_\mathrm{Na}\, m_\infty^3 h_\infty (V_r - E_\mathrm{Na}) \\
+&\quad + \bar g_\mathrm{K}\, n_\infty^4 (V_r - E_\mathrm{K}) + g_L (V_r - E_L) = 0
+\end{aligned}
 $$
 
 を満たす。$V_r = -65$ mV を代入すると左辺はほぼ 0（$10^{-2}$ μA/cm² 以下）になり、上の $E_L$ の値が静止電位 −65 mV を与えることが確かめられる。
@@ -105,7 +115,7 @@ HH モデルには厳密な意味での閾値電位はない。刺激の強さ�
 - 6.5 μA/cm²：活動電位を出し続ける（反復発火）。
 - 10 μA/cm²：反復発火。後半の発火頻度は約 68 Hz、頂点は約 +40 mV。
 
-反復発火は 0 Hz から連続的に始まらず、ある電流で有限の頻度（この条件で約 55 Hz）から突然始まる。これは HH モデルの興奮性の特徴で、9 章で「クラス II 興奮性」として扱う。
+反復発火は 0 Hz から連続的に始まらず、約 6.26 μA/cm² を境に、有限の頻度（約 49 Hz）から突然始まる（6.5 μA/cm² では約 55 Hz）。境目のすぐ上では、発火が続くまでに長い過渡状態がある。これは HH モデルの興奮性の特徴で、9 章で「クラス II 興奮性」として扱う。
 :::
 
 :::established
@@ -114,7 +124,7 @@ HH モデルの限界も知られている。Na⁺ チャネルの不活性化�
 
 ## 実装
 
-古典的 Runge–Kutta 法（RK4）で解く。刻み幅は 0.01 ms とする。$m$ の時定数（0.1〜0.3 ms 程度）より十分短くないと、計算が不安定になったり誤差が大きくなったりする。
+古典的 Runge–Kutta 法（RK4）で解く。刻み幅は 0.01 ms とする。$m$ の時定数（活動電位が通る −90〜+50 mV の範囲で約 0.06〜0.5 ms、−40 mV 付近で最大）より十分短くないと、計算が不安定になったり誤差が大きくなったりする。
 
 :::implementation[RK4 による HH 方程式の数値積分]
 ```python

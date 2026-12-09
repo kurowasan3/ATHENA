@@ -1,0 +1,38 @@
+id: p.mn.hh.0007
+type: calculation
+difficulty: 3
+level: ua
+concepts: [mn.hh-model]
+statement: |
+  HH モデルの標準値（$\bar g_\mathrm{K} = 36$ mS/cm²、$E_\mathrm{K} = -77$ mV）で、静止電位 $V = -65$ mV、$n = 0.318$ のときの K⁺ 電流 $I_\mathrm{K} = \bar g_\mathrm{K}n^4(V - E_\mathrm{K})$ を、外向きを正として μA/cm² 単位で求めよ。
+answer:
+  kind: numeric
+  value: 4.42
+  tolerance: 0.03
+  unit: μA/cm²
+  accept: ["4.42", "4.4", "36*0.318^4*12"]
+  reject: ["-4.42", "137.4", "0.368"]
+hints:
+  - $0.318^4 \approx 0.0102$。
+solution: |
+  $$
+  \begin{aligned}
+  I_\mathrm{K} &= 36 \times 0.318^4 \times (-65 + 77) \\
+  &\approx 36 \times 0.01023 \times 12 \approx 4.42\ \mu\mathrm{A/cm^2}
+  \end{aligned}
+  $$
+
+  正なので外向きで、静止状態でも K⁺ は流れ出ている。丸めない値 $n_\infty(-65) = 0.3177$ を使うと 4.40 μA/cm² になる。このとき同じ静止状態で Na⁺ 電流は約 −1.22、漏れ電流は約 −3.18 μA/cm² で、3 つの和は約 −0.004 μA/cm² とほぼ 0 になる。これが静止電位が −65 mV にとどまる理由である（$E_L = -54.387$ mV はこうなるように選ばれている）。
+
+  $n$ を 4 乗し忘れると約 137、駆動力 $(V - E_\mathrm{K})$ をかけ忘れるとコンダクタンス（約 0.368 mS/cm²）を答えてしまう。
+lectures: [mn.hh.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+    - checks/mn/test_hh.py::test_resting_state_is_stationary

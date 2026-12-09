@@ -33,6 +33,9 @@ verification:
     - checks/mn/test_hh.py::test_removable_singularity_limits
     - checks/mn/test_hh.py::test_power_law_delays_onset
     - checks/test_code_blocks.py::test_lecture_code_blocks_run
+    - checks/mn/test_hh.py::test_tau_m_range
+    - checks/mn/test_hh.py::test_lecture_rates_match_simulation
+    - checks/mn/test_hh.py::test_q10_factor
   notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
 authoring:
   by: ai-assisted
@@ -40,7 +43,7 @@ authoring:
 
 ## 2 状態のゲート
 
-Hodgkin と Huxley は、膜の中に「開」と「閉」の 2 状態をとる粒子（ゲート）があり、その状態がコンダクタンスを決めると考えた。現在ではこれがイオンチャネルの開閉に対応することがわかっているが、モデル自体はチャネルの分子構造を知らずに組み立てられた現象論である。
+Hodgkin と Huxley は、膜の中に「開」と「閉」の 2 状態をとる粒子（ゲート）があり、その状態がコンダクタンスを決めると考えた。現在ではこれがイオンチャネルの開閉に大まかに対応することがわかっているが、モデル自体はチャネルの分子構造を知らずに組み立てられた現象論である。ゲートの数（$n^4$ の 4 など）も、チャネルの部品の数をそのまま表すとは限らない。
 
 :::definition[ゲート変数]
 ある種類のゲートのうち、開いているものの割合を $x$（$0 \le x \le 1$）とする。閉から開への遷移の速度定数を $\alpha_x(V)$、開から閉への速度定数を $\beta_x(V)$ とする。どちらも膜電位に依存し、単位は 1/ms である。
@@ -105,15 +108,24 @@ Na⁺ については、速く開く活性化ゲート $m$ が 3 つと、ゆっ
 速度関数の形は、電位固定のデータに合うように選ばれた経験式である。以下は静止電位を −65 mV にとった、現在よく使われる表し方である（$V$ は mV、速度は 1/ms）。
 
 $$
-\alpha_n = \frac{0.01\,(V+55)}{1 - e^{-(V+55)/10}}, \qquad \beta_n = 0.125\,e^{-(V+65)/80}
+\begin{aligned}
+\alpha_n &= \frac{0.01\,(V+55)}{1 - e^{-(V+55)/10}}, \\
+\beta_n &= 0.125\,e^{-(V+65)/80}
+\end{aligned}
 $$
 
 $$
-\alpha_m = \frac{0.1\,(V+40)}{1 - e^{-(V+40)/10}}, \qquad \beta_m = 4\,e^{-(V+65)/18}
+\begin{aligned}
+\alpha_m &= \frac{0.1\,(V+40)}{1 - e^{-(V+40)/10}}, \\
+\beta_m &= 4\,e^{-(V+65)/18}
+\end{aligned}
 $$
 
 $$
-\alpha_h = 0.07\,e^{-(V+65)/20}, \qquad \beta_h = \frac{1}{1 + e^{-(V+35)/10}}
+\begin{aligned}
+\alpha_h &= 0.07\,e^{-(V+65)/20}, \\
+\beta_h &= \frac{1}{1 + e^{-(V+35)/10}}
+\end{aligned}
 $$
 
 :::example[静止電位での値]

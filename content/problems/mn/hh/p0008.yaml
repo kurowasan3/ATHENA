@@ -1,0 +1,38 @@
+id: p.mn.hh.0008
+type: derivation
+difficulty: 2
+level: ua
+concepts: [mn.hh-model]
+statement: |
+  HH モデルの膜電位の方程式から、$dV/dt$ を書け。イオン電流は外向きを正、注入電流 $I_{\mathrm{ext}}$ は細胞内へ入る向きを正とする。
+  （入力では `C_m`, `gNa`, `gK`, `gL`, `ENa`, `EK`, `EL`, `m`, `h`, `n`, `V`, `I_ext` を使う。`gNa`, `gK` は最大コンダクタンス）
+answer:
+  kind: expression
+  expr: "(-gNa*m^3*h*(V - ENa) - gK*n^4*(V - EK) - gL*(V - EL) + I_ext)/C_m"
+  variables: { C_m: [0.5, 2], gNa: [50, 150], gK: [10, 50], gL: [0.1, 1], ENa: [40, 60], EK: [-90, -70], EL: [-70, -50], m: [0, 1], h: [0, 1], n: [0, 1], V: [-90, 40], I_ext: [-20, 20] }
+  accept: ["(I_ext - gNa*m^3*h*(V - ENa) - gK*n^4*(V - EK) - gL*(V - EL))/C_m", "(gNa*m^3*h*(ENa - V) + gK*n^4*(EK - V) + gL*(EL - V) + I_ext)/C_m"]
+  reject: ["(-gNa*m^3*h*(V - ENa) - gK*n^4*(V - EK) - gL*(V - EL) - I_ext)/C_m", "(-gNa*m*h*(V - ENa) - gK*n*(V - EK) - gL*(V - EL) + I_ext)/C_m", "(-gNa*m^3*h*(V - ENa) - gK*n^4*(V - EK) - gL*(V - EL) + I_ext)*C_m", "(-gNa*m^4*(V - ENa) - gK*n^3*h*(V - EK) - gL*(V - EL) + I_ext)/C_m"]
+hints:
+  - Na⁺ のコンダクタンスは $\bar g_\mathrm{Na}m^3h$、K⁺ は $\bar g_\mathrm{K}n^4$。
+solution: |
+  $$
+  \begin{aligned}
+  C_m\frac{dV}{dt} = &-\bar g_\mathrm{Na}m^3h\,(V - E_\mathrm{Na}) \\
+  &- \bar g_\mathrm{K}n^4(V - E_\mathrm{K}) \\
+  &- g_L(V - E_L) + I_{\mathrm{ext}}
+  \end{aligned}
+  $$
+
+  を $C_m$ で割ればよい。各項は 1 章の等価回路の「電池と抵抗」の枝で、コンダクタンスだけが膜電位と時間に依存する。イオン電流は外向きが正なので膜電位を下げる向き（マイナス）、注入電流は上げる向き（プラス）に効く。
+
+  よくある誤りは、$m^3h$ と $n^4$ の取り違え、べき乗の書き忘れ、$I_{\mathrm{ext}}$ の符号の取り違えである。
+lectures: [mn.hh.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy

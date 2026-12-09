@@ -54,7 +54,37 @@ NUMERIC = {
     "p.mn.cable.0002": lambda: 2e4 / (4 * math.pi * (20e-4) ** 2) * 20e-12 * 1000,
     "p.mn.cable.0003": lambda: _euler_two_steps(),
     "p.mn.cable.0006": lambda: 10 * math.exp(-0.1 / math.sqrt(2e-4 * 2e4 / (2 * 100))),
+    "p.mn.hh.0003": lambda: 1740 / (10 - (-77)),
+    "p.mn.hh.0005": lambda: _n4_fraction(),
+    "p.mn.hh.0006": lambda: _alpha_n_at(-55.0),
+    "p.mn.hh.0007": lambda: 36 * 0.318**4 * (-65 + 77),
+    "p.mn.hh.0010": lambda: _hh_rate_scipy(20.0),
 }
+
+
+def _n4_fraction():
+    # 問題文の値（n0 = 0.318、n∞ = 0.909）で t = τ/2 のときの n^4 の進み具合
+    n0, ninf = 0.318, 0.909
+    n = ninf + (n0 - ninf) * math.exp(-0.5)
+    return (n**4 - n0**4) / (ninf**4 - n0**4)
+
+
+def _alpha_n_at(v):
+    # 0/0 の点は極限を記号計算で求める（数値実装を使わない）
+    x = sp.symbols("x")
+    return float(sp.limit(0.01 * x / (1 - sp.exp(-x / 10)), x, v + 55))
+
+
+def _hh_rate_scipy(amp):
+    # 画面（JS）とは独立に、SciPy の参照実装で 490 ms の刺激の後半の発火頻度を求める
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).parent))
+    import hh_reference as hh
+    t, v = hh.simulate(amp, t_max=500.0, t_on=10.0)
+    ts = hh.spike_times(t, v)
+    late = ts[ts >= 10 + 490 / 2]
+    return (len(late) - 1) / (late[-1] - late[0]) * 1000
 
 
 def _euler_two_steps():
@@ -126,6 +156,13 @@ def _length_constant(expr, s):
     assert expr.subs({a: 1, Rm: 1, Ri: 1}) > 0
 
 
+def _hh_voltage_equation(expr, s):
+    # 電流の保存：I_ext = C_m dV/dt + Na・K・漏れの電流（外向き正）。べきは m^3 h と n^4
+    k = {n: s[n] for n in ("C_m", "gNa", "gK", "gL", "ENa", "EK", "EL", "m", "h", "n", "V", "I_ext")}
+    ion = k["gNa"] * k["m"]**3 * k["h"] * (k["V"] - k["ENa"]) + k["gK"] * k["n"]**4 * (k["V"] - k["EK"]) + k["gL"] * (k["V"] - k["EL"])
+    assert sp.simplify(k["I_ext"] - (k["C_m"] * expr + ion)) == 0
+
+
 def _chord(expr, s):
     g1, g2, E1, E2 = s["g1"], s["g2"], s["E1"], s["E2"]
     assert sp.simplify(g1 * (expr - E1) + g2 * (expr - E2)) == 0
@@ -143,6 +180,7 @@ TRUTH = {
     ("p.mn.membrane.0019", 0): _ghk_current,
     ("p.mn.membrane.0021", 0): _ode_two_ions,
     ("p.mn.cable.0004", 0): _length_constant,
+    ("p.mn.hh.0008", 0): _hh_voltage_equation,
 }
 
 

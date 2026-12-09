@@ -87,7 +87,7 @@ def test_single_spike_and_repetitive_firing():
     ts = hh.spike_times(t, v)
     late = ts[ts > 200]
     rate = (len(late) - 1) / (late[-1] - late[0]) * 1000
-    assert 50 < rate < 60  # 講義では「約 55 Hz」
+    assert 50 < rate < 60  # 講義では「6.5 μA/cm² では約 55 Hz」（反復発火の始まりの頻度ではない）
 
 
 def test_firing_rate_and_peak_at_10uA():
@@ -97,3 +97,68 @@ def test_firing_rate_and_peak_at_10uA():
     rate = (len(late) - 1) / (late[-1] - late[0]) * 1000
     assert round(rate) in (67, 68, 69)  # 講義では「約 68 Hz」
     assert 39.0 < v.max() < 41.5        # 講義では「約 +40 mV」
+
+
+# ---- 第 3 章の監査（2026-12-09）で追加した検算 ----
+
+def _late_rate(amp, t_max=500.0):
+    t, v = hh.simulate(amp, t_max=t_max)
+    ts = hh.spike_times(t, v)
+    late = ts[ts > t_max / 2]
+    return None if len(late) < 2 else (len(late) - 1) / (late[-1] - late[0]) * 1000
+
+
+def test_repetitive_firing_onset_independent():
+    """反復発火は約 6.26 μA/cm² を境に約 49 Hz から始まる。SciPy の参照実装で、JS の実装とは独立に確かめる。"""
+    lo, hi = 6.0, 6.5
+    while hi - lo > 0.005:
+        mid = (lo + hi) / 2
+        if _late_rate(mid) is not None:
+            hi = mid
+        else:
+            lo = mid
+    assert abs(hi - 6.26) < 0.01
+    assert abs(_late_rate(hi) - 49) < 2
+
+
+def test_tau_m_range():
+    """m の時定数は膜電位によって約 0.06〜0.5 ms で、−40 mV 付近で最大（講義 03 の実装の節）。"""
+    import numpy as np
+    vs = np.arange(-90.0, 50.0001, 0.05)  # 活動電位が通る範囲
+    taus = [1 / (hh.rates(float(v))["a_m"] + hh.rates(float(v))["b_m"]) for v in vs]
+    i = int(np.argmax(taus))
+    assert abs(max(taus) - 0.5) < 0.01 and abs(vs[i] - (-39)) < 2
+    assert 0.055 < min(taus) < 0.065
+    # 静止電位では m は h・n より 1 桁以上速い
+    r = hh.rates(-65.0)
+    tm, th, tn = (1 / (r[a] + r[b]) for a, b in (("a_m", "b_m"), ("a_h", "b_h"), ("a_n", "b_n")))
+    assert th / tm > 10 and tn / tm > 10
+
+
+def test_lecture_rates_match_simulation():
+    """講義の速度関数（hh_reference）と、公開中の HH シミュレーションの JS 実装が、特異点を含む電位で一致する。"""
+    import json, shutil, subprocess
+    from pathlib import Path
+    node = shutil.which("node")
+    if node is None:
+        import os
+        if os.environ.get("ATHENA_REQUIRE_NODE"):
+            raise AssertionError("Node.js が必要")
+        import pytest
+        pytest.skip("Node.js が必要")
+    root = Path(__file__).resolve().parents[2]
+    vs = [-100.0, -80.0, -65.0, -55.0, -55.0 + 1e-9, -50.0, -40.0, -40.0 - 1e-9, -20.0, 0.0, 30.0, 50.0]
+    out = subprocess.run([node, str(root / "scripts/sim-dump.mjs"), json.dumps({"model": "hh-rates", "V": vs})],
+                         capture_output=True, text=True, check=True, cwd=root).stdout
+    js = json.loads(out)
+    names = {"am": "a_m", "bm": "b_m", "ah": "a_h", "bh": "b_h", "an": "a_n", "bn": "b_n"}
+    for v, r_js in zip(vs, js):
+        r_py = hh.rates(v)
+        for k_js, k_py in names.items():
+            assert abs(r_js[k_js] - r_py[k_py]) <= 1e-9 * max(1.0, abs(r_py[k_py])), (v, k_js)
+
+
+def test_q10_factor():
+    """温度係数 Q10 = 3：φ = 3^((T − 6.3)/10)。6.3 °C で 1、16.3 °C で 3。"""
+    phi = lambda T: 3 ** ((T - 6.3) / 10)
+    assert phi(6.3) == 1 and abs(phi(16.3) - 3) < 1e-12

@@ -1,0 +1,46 @@
+id: p.mn.hh.0004
+type: derivation
+difficulty: 2
+level: ua
+concepts: [mn.gating]
+statement: |
+  あるゲートは「開」と「閉」の 2 状態をとり、閉から開への速度定数を $\alpha$、開から閉への速度定数を $\beta$（どちらも 1/ms）とする。開いているゲートの割合を $x$ とする。
+  (1) 時間 $dt$ の間の $x$ の変化を考え、$dx/dt$ の式を導け。
+  (2) それを $\tau\,dx/dt = x_\infty - x$ の形に書き、$x_\infty$ と $\tau$ を $\alpha, \beta$ で表せ。
+  (3) $x_\infty$ と $\tau$ はそれぞれ何を表すか。
+answer:
+  kind: self-graded
+rubric:
+  - (1) で、閉じているゲート（割合 $1 - x$）のうち $\alpha\,dt$ が開き、開いているゲート（割合 $x$）のうち $\beta\,dt$ が閉じることから $dx/dt = \alpha(1 - x) - \beta x$ を得ている
+  - (2) で $x_\infty = \alpha/(\alpha + \beta)$、$\tau = 1/(\alpha + \beta)$ を得ている
+  - (3) で、$x_\infty$ は十分時間がたったときの開いている割合（定常値）、$\tau$ はそこへ近づく速さを表す時定数であると述べている
+hints:
+  - 右辺を $x$ について整理すると $\alpha - (\alpha + \beta)x$ になる。
+solution: |
+  (1) 時間 $dt$ の間に、閉じているゲート（割合 $1 - x$）のうち $\alpha\,dt$ の割合が開き、開いているゲート（割合 $x$）のうち $\beta\,dt$ の割合が閉じる。よって $dx = \alpha(1 - x)\,dt - \beta x\,dt$、すなわち
+
+  $$
+  \frac{dx}{dt} = \alpha(1 - x) - \beta x
+  $$
+
+  (2) 右辺を整理すると $\alpha - (\alpha + \beta)x$。両辺に $1/(\alpha + \beta)$ をかけて
+
+  $$
+  \begin{aligned}
+  &\tau\frac{dx}{dt} = x_\infty - x, \\
+  &x_\infty = \frac{\alpha}{\alpha + \beta}, \quad \tau = \frac{1}{\alpha + \beta}
+  \end{aligned}
+  $$
+
+  (3) $dx/dt = 0$ となる $x_\infty$ は、電位を一定に保って十分時間がたったときの開いている割合である。$\tau$ は $x$ が $x_\infty$ に近づく時定数で、差が $1/e$ になるまでの時間を表す。$\tau$ は $\alpha$ と $\beta$ の**和**の逆数なので、開く速さと閉じる速さのどちらが大きくても速く落ち着く。$\tau = 1/\alpha$ とする誤りが多い。
+lectures: [mn.hh.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_self_graded_have_rubric
+    - checks/mn/test_hh.py::test_gating_solution

@@ -1,0 +1,35 @@
+id: p.mn.hh.0003
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mn.voltage-clamp]
+statement: |
+  電位固定で膜電位を +10 mV に保ったところ、ある時刻の K⁺ 電流（外向きを正）は 1740 μA/cm² だった。K⁺ の反転電位を $E_\mathrm{K} = -77$ mV として、この時刻の K⁺ のコンダクタンス $g_\mathrm{K}$ を mS/cm² 単位で求めよ。
+answer:
+  kind: numeric
+  value: 20.0
+  tolerance: 0.1
+  unit: mS/cm²
+  accept: ["20", "1740/87", "1740/(10 + 77)"]
+  reject: ["174", "-26", "-20"]
+hints:
+  - $g = I/(V - E)$。μA/cm² ÷ mV = mS/cm²。
+solution: |
+  $$
+  \begin{aligned}
+  g_\mathrm{K} &= \frac{I_\mathrm{K}}{V - E_\mathrm{K}} = \frac{1740}{10 - (-77)} \\
+  &= \frac{1740}{87} = 20.0\ \mathrm{mS/cm^2}
+  \end{aligned}
+  $$
+
+  駆動力を $V$ だけ（10 mV）で割ると 174、$V + E_\mathrm{K}$（−67 mV）で割ると約 −26 になる。コンダクタンスは正の量なので、電流と駆動力の符号がそろっているか（外向きの電流と正の駆動力）で確かめられる。
+lectures: [mn.hh.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
