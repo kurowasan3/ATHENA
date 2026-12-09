@@ -21,12 +21,14 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_decoding.py::test_population_vector_less_accurate
     - checks/mn/test_decoding.py::test_population_vector_bias_with_gap
     - checks/mn/test_coding.py::test_cosine_tuning_population_vector_unbiased
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch12.md）。
 authoring:
   by: ai-assisted
 ---

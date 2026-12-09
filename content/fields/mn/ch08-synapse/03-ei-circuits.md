@@ -23,12 +23,14 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_synapse.py::test_ei_linear_stability_and_oscillation
     - checks/mn/test_synapse.py::test_inhibition_stabilized_paradox
     - checks/mn/test_synapse.py::test_ei_instability_boundaries
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch08.md）。
 authoring:
   by: ai-assisted
 ---

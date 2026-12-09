@@ -24,14 +24,16 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_synapse.py::test_difference_of_exponentials_peak
     - checks/mn/test_synapse.py::test_alpha_function_peak
     - checks/mn/test_synapse.py::test_nmda_magnesium_block
     - checks/mn/test_synapse.py::test_epsp_sizes_conductance_vs_current
     - checks/mn/test_synapse.py::test_inhibition_hyperpolarizing_and_shunting
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch08.md）。
 authoring:
   by: ai-assisted
 ---

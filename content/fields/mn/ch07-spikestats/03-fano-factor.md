@@ -23,13 +23,15 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_spikestats.py::test_poisson_fano_is_one_any_window
     - checks/mn/test_spikestats.py::test_gamma_fano_window_dependence
     - checks/mn/test_spikestats.py::test_gamma_fano_simulation_crosscheck
     - checks/mn/test_spikestats.py::test_rate_modulation_inflates_fano
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch07.md）。
 authoring:
   by: ai-assisted
 ---

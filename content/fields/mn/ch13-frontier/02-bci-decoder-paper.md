@@ -26,10 +26,12 @@ papers:
     citation: "Gilja V, Nuyujukian P, et al. A high-performance neural prosthesis enabled by control algorithm design. Nature Neuroscience 15: 1752–1757 (2012)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_decoding.py::test_kalman_steady_state_closed_form
-  notes: AI の補助で執筆。論文の内容は PubMed Central の本文で確認したが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch13.md）。
 authoring:
   by: ai-assisted
 ---

@@ -23,13 +23,15 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_bifurcation.py::test_saddle_node_bottleneck_time
     - checks/mn/test_bifurcation.py::test_theta_neuron_period
     - checks/mn/test_bifurcation.py::test_theta_neuron_is_saddle_node_normal_form
     - checks/mn/test_reduced.py::test_ml_snic_onset_zero_frequency
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch09.md）。
 authoring:
   by: ai-assisted
 ---

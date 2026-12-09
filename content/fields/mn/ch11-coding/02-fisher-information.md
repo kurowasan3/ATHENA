@@ -22,13 +22,15 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_coding.py::test_poisson_fisher_formula
     - checks/mn/test_coding.py::test_single_neuron_fisher_peaks_on_flank
     - checks/mn/test_coding.py::test_population_fisher_and_cramer_rao
     - checks/mn/test_coding.py::test_ml_decoder_approaches_bound
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch11.md）。
 authoring:
   by: ai-assisted
 ---

@@ -23,12 +23,14 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_coding.py::test_mi_binary_stimulus
     - checks/mn/test_coding.py::test_gaussian_channel
     - checks/mn/test_coding.py::test_plugin_estimator_bias
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch11.md）。
 authoring:
   by: ai-assisted
 ---

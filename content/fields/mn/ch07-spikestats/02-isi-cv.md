@@ -24,14 +24,16 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_spikestats.py::test_exponential_isi_cv_is_one
     - checks/mn/test_spikestats.py::test_dead_time_cv
     - checks/mn/test_spikestats.py::test_gamma_cv
     - checks/mn/test_spikestats.py::test_noisy_lif_regimes
     - checks/mn/test_spikestats.py::test_noisy_lif_simulation_crosscheck
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch07.md）。
 authoring:
   by: ai-assisted
 ---

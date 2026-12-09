@@ -24,12 +24,14 @@ papers:
     citation: "Churchland MM, Cunningham JP, Kaufman MT, et al. Neural population dynamics during reaching. Nature 487: 51–56 (2012)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_frontier.py::test_rotating_latent_is_two_dimensional
     - checks/mn/test_frontier.py::test_rotation_frequency_recovered
     - checks/mn/test_frontier.py::test_sequence_also_looks_rotational
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch13.md）。
 authoring:
   by: ai-assisted
 ---

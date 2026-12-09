@@ -25,13 +25,15 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_bifurcation.py::test_prc_type_snic_vs_hopf
     - checks/mn/test_bifurcation.py::test_theta_neuron_prc_nonnegative
     - checks/mn/test_reduced.py::test_ml_hopf_onset_finite_frequency
     - checks/mn/test_reduced.py::test_ml_snic_onset_zero_frequency
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch09.md）。
 authoring:
   by: ai-assisted
 ---

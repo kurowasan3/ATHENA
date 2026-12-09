@@ -23,14 +23,16 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_bifurcation.py::test_hopf_normal_form_amplitudes
     - checks/mn/test_bifurcation.py::test_lyapunov_normal_form_sign
     - checks/mn/test_bifurcation.py::test_fhn_hopf_is_subcritical
     - checks/mn/test_bifurcation.py::test_bvdp_hopf_is_supercritical_and_sqrt_amplitude
     - checks/mn/test_bifurcation.py::test_ml_hopf_lyapunov_and_linear_frequency
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch09.md）。
 authoring:
   by: ai-assisted
 ---

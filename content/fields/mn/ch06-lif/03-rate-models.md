@@ -22,13 +22,15 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_lif.py::test_linear_rate_model_step_response
     - checks/mn/test_lif.py::test_rate_model_bistability
     - checks/mn/test_lif.py::test_rate_model_saddle_node_range
     - checks/mn/test_lif.py::test_rate_model_pulse_switch
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch06.md）。
 authoring:
   by: ai-assisted
 ---

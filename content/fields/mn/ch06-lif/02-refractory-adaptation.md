@@ -22,13 +22,15 @@ problems: []
 papers: []
 simulations: [sim.lif]
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-09
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_lif.py::test_high_current_asymptotes
     - checks/mn/test_lif.py::test_adaptation_first_and_steady_rates
     - checks/mn/test_lif.py::test_adaptation_mean_field_estimate
     - checks/mn/test_lif.py::test_adaptation_euler_crosscheck
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-09 に通読担当が通読した（docs/reviews/mn-ch06.md）。
 authoring:
   by: ai-assisted
 ---
