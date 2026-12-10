@@ -11,3 +11,15 @@
   title: インパルス応答と周波数応答
   level: ub
   prerequisites: [sp.convolution]
+- id: sp.fourier-series
+  title: フーリエ級数
+  level: ub
+  prerequisites: [sp.impulse-response]
+- id: sp.fourier-transform
+  title: フーリエ変換と畳み込み定理
+  level: ub
+  prerequisites: [sp.fourier-series]
+- id: sp.sampling
+  title: 標本化定理とエイリアシング
+  level: ub
+  prerequisites: [sp.fourier-transform]
