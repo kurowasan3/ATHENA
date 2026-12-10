@@ -1,0 +1,13 @@
+# 神経工学・生体電子工学の概念と前提関係。
+- id: ne.volume-conduction
+  title: 体積導体と細胞外電位
+  level: ua
+  prerequisites: [phys.electrostatics, mn.action-potential]
+- id: ne.recording-modalities
+  title: 記録手法の比較（EEG・ECoG・微小電極）
+  level: ua
+  prerequisites: [ne.volume-conduction]
+- id: ne.recording-tradeoffs
+  title: 空間分解能・帯域・侵襲性・データ量の兼ね合い
+  level: ua
+  prerequisites: [ne.recording-modalities, sp.sampling]

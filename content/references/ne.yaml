@@ -1,0 +1,12 @@
+# 神経工学・生体電子工学（ne）の文献。
+- id: ref.buzsaki-2012
+  kind: paper
+  title: The origin of extracellular fields and currents — EEG, ECoG, LFP and spikes
+  authors: [György Buzsáki, Costas A. Anastassiou, Christof Koch]
+  publisher: "Nature Reviews Neuroscience 13: 407–420"
+  year: 2012
+  url: https://doi.org/10.1038/nrn3241
+  fields: [ne, mn]
+  levels: [gr]
+  notes: 細胞外電位（スパイク・LFP・ECoG・EEG）の発生源と、記録手法ごとに何が見えるかの総説。ne 1 章の照合先。
+  bib_checked: false
