@@ -119,3 +119,25 @@
   levels: [gr]
   notes: 拡散方程式の解（膜からの放出の級数解など）。mat 6 章の照合先。
   bib_checked: false
+- id: ref.barrese-2013
+  kind: paper
+  title: Failure mode analysis of silicon-based intracortical microelectrode arrays in non-human primates
+  authors: [James C. Barrese ほか]
+  publisher: "Journal of Neural Engineering 10(6): 066014"
+  year: 2013
+  url: https://doi.org/10.1088/1741-2560/10/6/066014
+  fields: [mat, ne]
+  levels: [rs]
+  notes: サルに埋植したユタアレイの故障の原因（生物学的・材料・機械的）の分析。mat 7 章の照合先。
+  bib_checked: false
+- id: ref.chestek-2011
+  kind: paper
+  title: Long-term stability of neural prosthetic control signals from silicon cortical arrays in rhesus macaque motor cortex
+  authors: [Cynthia A. Chestek ほか]
+  publisher: "Journal of Neural Engineering 8(4): 045005"
+  year: 2011
+  url: https://doi.org/10.1088/1741-2560/8/4/045005
+  fields: [mat, ne]
+  levels: [rs]
+  notes: 皮質内アレイの信号の数年にわたる変化と、デコーダの性能。mat 7 章の照合先。
+  bib_checked: false

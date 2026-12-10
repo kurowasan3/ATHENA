@@ -63,3 +63,11 @@
   title: 生体活性コーティングと薬物の放出
   level: gr
   prerequisites: [mat.inflammation, math.diffusion-pde]
+- id: mat.chronic-signal-decline
+  title: 信号品質の経時劣化と故障の原因の切り分け
+  level: rs
+  prerequisites: [mat.glial-scar, mat.insulation-degradation]
+- id: mat.chronic-stability-research
+  title: 長期安定性の研究動向
+  level: rs
+  prerequisites: [mat.chronic-signal-decline, ml.closed-loop-adaptation]
