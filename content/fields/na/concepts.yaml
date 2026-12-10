@@ -1,0 +1,13 @@
+# 神経解剖学・神経生理学の概念と前提関係。
+- id: na.neuron-morphology
+  title: ニューロンの形態と膜の電気的性質
+  level: ub
+  prerequisites: [phys.circuits]
+- id: na.glia
+  title: グリア細胞の種類と働き
+  level: ub
+  prerequisites: [na.neuron-morphology]
+- id: na.axonal-transport
+  title: 軸索輸送
+  level: ub
+  prerequisites: [na.neuron-morphology, chem.diffusion]

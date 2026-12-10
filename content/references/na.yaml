@@ -1,0 +1,23 @@
+# 神経解剖学・神経生理学（na）の文献。
+- id: ref.azevedo-2009
+  kind: paper
+  title: Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain
+  authors: [Frederico A. C. Azevedo ほか]
+  publisher: "Journal of Comparative Neurology 513(5): 532–541"
+  year: 2009
+  url: https://doi.org/10.1002/cne.21974
+  fields: [na]
+  levels: [gr]
+  notes: ヒトの脳の神経細胞と非神経細胞の数を数えた研究（グリアが神経細胞の 10 倍という通説の見直し）。na 1 章の照合先。
+  bib_checked: false
+- id: ref.hirokawa-2009
+  kind: paper
+  title: Kinesin superfamily motor proteins and intracellular transport
+  authors: [Nobutaka Hirokawa, Yasuko Noda, Yosuke Tanaka, Shinsuke Niwa]
+  publisher: "Nature Reviews Molecular Cell Biology 10: 682–696"
+  year: 2009
+  url: https://doi.org/10.1038/nrm2774
+  fields: [na]
+  levels: [gr]
+  notes: キネシンによる細胞内輸送の総説。na 1 章の照合先。
+  bib_checked: false
