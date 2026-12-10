@@ -67,3 +67,15 @@
   title: 脳腫瘍の治療の概要（手術・放射線・薬物）
   level: ua
   prerequisites: [cn.tumor-classification]
+- id: cn.craniotomy
+  title: 開頭手術と減圧
+  level: gr
+  prerequisites: [cn.hemorrhage, cn.tumor-treatment]
+- id: cn.stereotaxy
+  title: 定位脳手術（座標系と誤差の予算）
+  level: gr
+  prerequisites: [cn.localization, math.linear-algebra]
+- id: cn.dbs
+  title: 脳深部刺激療法
+  level: gr
+  prerequisites: [cn.stereotaxy, cn.bg-pathophysiology, ne.stimulation-principle]
