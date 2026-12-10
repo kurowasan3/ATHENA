@@ -47,3 +47,14 @@
   access: 著者のサイトで PDF が公開されている
   notes: 脳波の瞬目・眼球運動・筋電・電源ノイズなどを ICA で分離して除去する方法を提案した。sp 5 章の照合先。
   bib_checked: true
+- id: ref.wolpaw-2002
+  kind: paper
+  title: Brain–computer interfaces for communication and control
+  authors: [Jonathan R. Wolpaw, Niels Birbaumer, Dennis J. McFarland, Gert Pfurtscheller, Theresa M. Vaughan]
+  publisher: "Clinical Neurophysiology 113(6): 767–791"
+  year: 2002
+  url: https://doi.org/10.1016/S1388-2457(02)00057-3
+  fields: [sp, ne]
+  levels: [ua, gr]
+  notes: BCI の総説。情報伝達率（bits/試行、bits/分）の式と、当時の BCI の最大の情報伝達率（10〜25 bits/分）。sp 7 章の照合先。
+  bib_checked: true

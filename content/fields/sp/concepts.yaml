@@ -71,3 +71,15 @@
   title: 時間周波数の不確定性
   level: ua
   prerequisites: [sp.stft, sp.fourier-transform]
+- id: sp.entropy
+  title: エントロピー
+  level: ua
+  prerequisites: [math.probability]
+- id: sp.mutual-information
+  title: 相互情報量
+  level: ua
+  prerequisites: [sp.entropy]
+- id: sp.channel-capacity
+  title: 通信路容量
+  level: ua
+  prerequisites: [sp.mutual-information]
