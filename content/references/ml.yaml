@@ -277,3 +277,36 @@
   levels: [gr]
   notes: Q 学習の収束を示した論文。ml 10 章の照合先。
   bib_checked: false
+- id: ref.willett-2023
+  kind: paper
+  title: A high-performance speech neuroprosthesis
+  authors: [Francis R. Willett, Erin M. Kunz, Chaofei Fan, Donald T. Avansino, Guy H. Wilson, Eun Young Choi, Foram Kamdar, Matthew F. Glasser, Leigh R. Hochberg, Shaul Druckmann, Krishna V. Shenoy, Jaimie M. Henderson]
+  publisher: "Nature 620: 1031–1036"
+  year: 2023
+  url: https://doi.org/10.1038/s41586-023-06377-x
+  fields: [ml, ne]
+  levels: [rs]
+  notes: 皮質内の微小電極アレイの信号から、RNN と言語モデルで発話しようとした文を復号した。ml 11 章の照合先。
+  bib_checked: false
+- id: ref.metzger-2023
+  kind: paper
+  title: A high-performance neuroprosthesis for speech decoding and avatar control
+  authors: [Sean L. Metzger, Kaylo T. Littlejohn, Alexander B. Silva, David A. Moses, Margaret P. Seaton, Ran Wang, Maximilian E. Dougherty, Jessie R. Liu, Peter Wu, Michael A. Berger, Inga Zhuravleva, Adelyn Tu-Chan, Karunesh Ganguly, Gopala K. Anumanchipalli, Edward F. Chang]
+  publisher: "Nature 620: 1037–1046"
+  year: 2023
+  url: https://doi.org/10.1038/s41586-023-06443-4
+  fields: [ml, ne]
+  levels: [rs]
+  notes: 皮質表面電極（ECoG）の信号から、文字・音声・顔のアバターの動きを復号した。ml 11 章の照合先。
+  bib_checked: false
+- id: ref.orsborn-2014
+  kind: paper
+  title: Closed-loop decoder adaptation shapes neural plasticity for skillful neuroprosthetic control
+  authors: [Amy L. Orsborn, Helene G. Moorman, Simon A. Overduin, Maryam M. Shanechi, Dragan F. Dimitrov, Jose M. Carmena]
+  publisher: "Neuron 82(6): 1380–1393"
+  year: 2014
+  url: https://doi.org/10.1016/j.neuron.2014.04.048
+  fields: [ml, mn]
+  levels: [rs]
+  notes: デコーダの閉ループでの適応と、使用者の脳の学習（共適応）を調べた研究。ml 11 章の照合先。
+  bib_checked: false

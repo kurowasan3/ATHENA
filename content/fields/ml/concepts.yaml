@@ -115,3 +115,15 @@
   title: 方策勾配法（REINFORCE）
   level: gr
   prerequisites: [ml.mdp, ml.optimizers]
+- id: ml.motor-decoder
+  title: 運動デコーダの比較（集団ベクトル・線形・ウィーナー・カルマン）
+  level: rs
+  prerequisites: [ml.state-space-model, mn.kalman-decoding]
+- id: ml.speech-decoder
+  title: 発話デコーダと言語モデル
+  level: rs
+  prerequisites: [ml.gated-rnn, ml.transformer-sequence]
+- id: ml.closed-loop-adaptation
+  title: 閉ループでのデコーダの適応
+  level: rs
+  prerequisites: [ml.motor-decoder, ml.forecast-evaluation]
