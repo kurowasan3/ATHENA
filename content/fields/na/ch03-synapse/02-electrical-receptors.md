@@ -23,8 +23,8 @@ simulations: []
 verification:
   level: L0
   checks:
-    - checks/na/test_synapse.py::test_electrical_coupling
-    - checks/na/test_synapse.py::test_shunting_inhibition
+    - checks/na/test_chemical_synapse.py::test_electrical_coupling
+    - checks/na/test_chemical_synapse.py::test_shunting_inhibition
   notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
 authoring:
   by: ai-assisted

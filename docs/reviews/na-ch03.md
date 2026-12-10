@@ -10,7 +10,7 @@
 | na.synapse.02 | 電気シナプスと受容体 | ギャップ結合の結合係数の見積もり、シャント抑制の EPSP |
 | na.synapse.03 | 神経伝達物質 | 間隙を横切る拡散の時間、小胞 1 個の濃度 |
 
-検算は checks/na/test_synapse.py（6 件）。topics は 4 つで、電気シナプスと受容体を 1 項にまとめた。
+検算は checks/na/test_chemical_synapse.py（6 件）。topics は 4 つで、電気シナプスと受容体を 1 項にまとめた。
 
 ## 通読で見てほしい点
 
@@ -24,4 +24,4 @@
 
 ## 執筆中の修正
 
-- なし（計算した値をそのまま使った）。
+- 検算のファイル名 checks/na/test_synapse.py が mn の同名ファイルと衝突し、全体の検算（check:math）で収集エラーになっていたため、test_chemical_synapse.py に改名した（9 章の後に発見）。

@@ -25,9 +25,9 @@ simulations: []
 verification:
   level: L0
   checks:
-    - checks/na/test_synapse.py::test_quantal_binomial
-    - checks/na/test_synapse.py::test_quantal_parameters_from_moments
-    - checks/na/test_synapse.py::test_calcium_cooperativity
+    - checks/na/test_chemical_synapse.py::test_quantal_binomial
+    - checks/na/test_chemical_synapse.py::test_quantal_parameters_from_moments
+    - checks/na/test_chemical_synapse.py::test_calcium_cooperativity
   notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
 authoring:
   by: ai-assisted

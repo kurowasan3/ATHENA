@@ -23,7 +23,7 @@ simulations: []
 verification:
   level: L0
   checks:
-    - checks/na/test_synapse.py::test_cleft_diffusion_and_concentration
+    - checks/na/test_chemical_synapse.py::test_cleft_diffusion_and_concentration
   notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
 authoring:
   by: ai-assisted
