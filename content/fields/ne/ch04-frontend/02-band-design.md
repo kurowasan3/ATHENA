@@ -21,12 +21,14 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ne/test_frontend.py::test_ac_coupling_time_constant
     - checks/ne/test_frontend.py::test_antialias_attenuation
     - checks/ne/test_frontend.py::test_quantization_noise
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ne-ch04.md）。
 authoring:
   by: ai-assisted
 ---

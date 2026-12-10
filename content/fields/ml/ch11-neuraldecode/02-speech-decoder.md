@@ -26,11 +26,13 @@ papers:
     citation: "Metzger SL, Littlejohn KT, Silva AB, et al. A high-performance neuroprosthesis for speech decoding and avatar control. Nature 620: 1037–1046 (2023)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ml/test_neuraldecode.py::test_language_model_reduces_errors
     - checks/ml/test_neuraldecode.py::test_edit_distance
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ml-ch11.md）。
 authoring:
   by: ai-assisted
 ---

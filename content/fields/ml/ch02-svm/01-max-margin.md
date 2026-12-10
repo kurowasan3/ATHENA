@@ -25,11 +25,13 @@ papers:
     citation: "Cortes C, Vapnik V. Support-vector networks. Machine Learning 20: 273–297 (1995)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ml/test_svm.py::test_hard_margin_three_points
     - checks/ml/test_svm.py::test_soft_margin_C
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ml-ch02.md）。
 authoring:
   by: ai-assisted
 ---

@@ -21,11 +21,13 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ml/test_forecast.py::test_one_step_forecast_and_skill
     - checks/ml/test_forecast.py::test_shuffled_cv_leaks
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ml-ch09.md）。
 authoring:
   by: ai-assisted
 ---

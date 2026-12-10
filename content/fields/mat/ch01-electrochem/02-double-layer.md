@@ -20,12 +20,14 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/mat/test_electrochem.py::test_debye_length
     - checks/mat/test_electrochem.py::test_stern_capacitance
     - checks/mat/test_electrochem.py::test_linearized_poisson_boltzmann
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/mat-ch01.md）。
 authoring:
   by: ai-assisted
 ---

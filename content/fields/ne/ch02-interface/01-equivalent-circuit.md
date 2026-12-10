@@ -25,12 +25,14 @@ papers:
     citation: "Cogan SF. Neural stimulation and recording electrodes. Annual Review of Biomedical Engineering 10: 275–309 (2008)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ne/test_interface.py::test_spreading_resistance_and_capacitance
     - checks/ne/test_interface.py::test_randles_impedance_values
     - checks/ne/test_interface.py::test_impedance_scales_with_area
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ne-ch02.md）。
 authoring:
   by: ai-assisted
 ---

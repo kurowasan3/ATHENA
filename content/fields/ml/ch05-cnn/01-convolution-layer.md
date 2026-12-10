@@ -25,13 +25,15 @@ papers:
     citation: "LeCun Y, Bottou L, Bengio Y, Haffner P. Gradient-based learning applied to document recognition. Proceedings of the IEEE 86: 2278–2324 (1998)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ml/test_cnn.py::test_output_length_formula
     - checks/ml/test_cnn.py::test_parameter_count
     - checks/ml/test_cnn.py::test_shift_equivariance_and_pooling_invariance
     - checks/ml/test_cnn.py::test_receptive_field
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ml-ch05.md）。
 authoring:
   by: ai-assisted
 ---

@@ -23,12 +23,14 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/na/test_cortical_circuits.py::test_ei_linear_stability_and_oscillation
     - checks/na/test_cortical_circuits.py::test_ei_simulation_frequency
     - checks/na/test_cortical_circuits.py::test_ei_steady_state_paradox
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/na-ch09.md）。
 authoring:
   by: ai-assisted
 ---

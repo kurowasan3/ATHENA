@@ -23,12 +23,14 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/sp/test_signals.py::test_lti_classification
     - checks/sp/test_signals.py::test_offset_fails_zero_test
     - checks/test_code_blocks.py::test_lecture_code_blocks_run
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/sp-ch01.md）。
 authoring:
   by: ai-assisted
 ---

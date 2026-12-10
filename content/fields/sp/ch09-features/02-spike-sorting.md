@@ -22,12 +22,14 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/sp/test_features.py::test_noise_estimate_robust_to_spikes
     - checks/sp/test_features.py::test_threshold_false_positive_rate
     - checks/sp/test_features.py::test_spike_sorting_pca_kmeans
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/sp-ch09.md）。
 authoring:
   by: ai-assisted
 ---

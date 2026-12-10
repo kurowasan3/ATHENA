@@ -23,12 +23,14 @@ papers:
     citation: "Enz CC, Krummenacher F, Vittoz EA. An analytical MOS transistor model valid in all regions of operation and dedicated to low-voltage and low-current applications. Analog Integrated Circuits and Signal Processing 8: 83–114 (1995)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ec/test_lowpower.py::test_inversion_coefficient
     - checks/ec/test_lowpower.py::test_interpolation_limits
     - checks/ec/test_lowpower.py::test_speed_needs_little_current
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ec-ch06.md）。
 authoring:
   by: ai-assisted
 ---

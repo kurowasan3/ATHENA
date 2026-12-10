@@ -25,11 +25,13 @@ papers:
     citation: "Hochreiter S, Schmidhuber J. Long short-term memory. Neural Computation 9: 1735–1780 (1997)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ml/test_rnn.py::test_lstm_cell_path_derivative
     - checks/ml/test_rnn.py::test_hand_built_gru_holds_value
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ml-ch06.md）。
 authoring:
   by: ai-assisted
 ---

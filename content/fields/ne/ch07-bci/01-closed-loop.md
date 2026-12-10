@@ -25,11 +25,13 @@ papers:
     citation: "Hochberg LR, et al. Neuronal ensemble control of prosthetic devices by a human with tetraplegia. Nature 442: 164–171 (2006)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ne/test_bci_system.py::test_delay_in_loop
     - checks/ne/test_bci_system.py::test_delay_stability_limit
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ne-ch07.md）。
 authoring:
   by: ai-assisted
 ---

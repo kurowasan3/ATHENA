@@ -25,13 +25,15 @@ papers:
     citation: "Breiman L. Random forests. Machine Learning 45: 5–32 (2001)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ml/test_trees.py::test_bagging_and_forest
     - checks/ml/test_trees.py::test_averaging_variance_formula
     - checks/ml/test_trees.py::test_feature_importance
     - checks/ml/test_trees.py::test_friedman1_formula_and_oob_fraction
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ml-ch03.md）。
 authoring:
   by: ai-assisted
 ---

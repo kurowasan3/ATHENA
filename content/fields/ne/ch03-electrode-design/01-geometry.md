@@ -21,13 +21,15 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ne/test_electrode_design.py::test_disk_average_formula
     - checks/ne/test_electrode_design.py::test_site_size_averaging
     - checks/ne/test_electrode_design.py::test_thermal_snr_vs_site_size
     - checks/ne/test_electrode_design.py::test_selectivity_near_vs_far
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ne-ch03.md）。
 authoring:
   by: ai-assisted
 ---

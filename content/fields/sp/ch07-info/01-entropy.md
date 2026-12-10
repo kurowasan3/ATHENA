@@ -22,13 +22,15 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/sp/test_info.py::test_binary_entropy_values
     - checks/sp/test_info.py::test_uniform_maximizes_entropy
     - checks/sp/test_info.py::test_spike_train_entropy_rate
     - checks/sp/test_info.py::test_gaussian_differential_entropy
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/sp-ch07.md）。
 authoring:
   by: ai-assisted
 ---

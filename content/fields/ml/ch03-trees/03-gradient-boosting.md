@@ -23,12 +23,14 @@ papers:
     citation: "Friedman JH. Greedy function approximation: A gradient boosting machine. Annals of Statistics 29: 1189–1232 (2001)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ml/test_trees.py::test_squared_loss_gradient_is_residual
     - checks/ml/test_trees.py::test_boosting_learning_rate
     - checks/ml/test_trees.py::test_early_stopping_validation
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ml-ch03.md）。
 authoring:
   by: ai-assisted
 ---

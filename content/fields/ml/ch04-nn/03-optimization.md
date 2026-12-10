@@ -25,12 +25,14 @@ papers:
     citation: "Kingma DP, Ba J. Adam: A method for stochastic optimization. ICLR (2015). arXiv:1412.6980."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ml/test_nn.py::test_optimizers_on_ill_conditioned_quadratic
     - checks/ml/test_nn.py::test_optimizers_on_mlp
     - checks/ml/test_nn.py::test_initialization_scale_through_depth
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ml-ch04.md）。
 authoring:
   by: ai-assisted
 ---

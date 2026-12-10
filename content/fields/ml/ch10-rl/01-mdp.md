@@ -20,11 +20,13 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ml/test_rl.py::test_policy_evaluation_linear_system
     - checks/ml/test_rl.py::test_discounted_return
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ml-ch10.md）。
 authoring:
   by: ai-assisted
 ---

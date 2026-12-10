@@ -23,12 +23,14 @@ papers:
     citation: "Watkins CJCH, Dayan P. Q-learning. Machine Learning 8: 279–292 (1992)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ml/test_rl.py::test_value_iteration
     - checks/ml/test_rl.py::test_bellman_optimality_fixed_point
     - checks/ml/test_rl.py::test_q_learning_converges
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ml-ch10.md）。
 authoring:
   by: ai-assisted
 ---

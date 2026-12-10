@@ -25,12 +25,14 @@ papers:
     citation: "Vaswani A, Shazeer N, Parmar N, et al. Attention is all you need. NeurIPS (2017). arXiv:1706.03762."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ml/test_transformer.py::test_scaling_keeps_softmax_soft
     - checks/ml/test_transformer.py::test_self_attention_permutation_equivariant
     - checks/ml/test_transformer.py::test_transformer_block_parameters
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ml-ch07.md）。
 authoring:
   by: ai-assisted
 ---

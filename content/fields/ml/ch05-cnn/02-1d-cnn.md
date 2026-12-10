@@ -24,11 +24,13 @@ papers:
     citation: "Lawhern VJ, Solon AJ, Waytowich NR, et al. EEGNet: a compact convolutional neural network for EEG-based brain–computer interfaces. Journal of Neural Engineering 15: 056013 (2018)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ml/test_cnn.py::test_burst_detection_comparison
     - checks/ml/test_cnn.py::test_cnn_gradient
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ml-ch05.md）。
 authoring:
   by: ai-assisted
 ---

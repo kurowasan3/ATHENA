@@ -23,12 +23,14 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/na/test_excitability.py::test_nernst_potentials
     - checks/na/test_excitability.py::test_ghk_resting_potential
     - checks/na/test_excitability.py::test_single_channel_current
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/na-ch02.md）。
 authoring:
   by: ai-assisted
 ---

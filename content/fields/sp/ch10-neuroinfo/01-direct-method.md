@@ -22,11 +22,13 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/sp/test_neuroinfo.py::test_direct_method_exact_single_bin
     - checks/sp/test_neuroinfo.py::test_direct_method_bias_grows_with_word_length
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/sp-ch10.md）。
 authoring:
   by: ai-assisted
 ---

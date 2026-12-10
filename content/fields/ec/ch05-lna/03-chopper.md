@@ -25,10 +25,12 @@ papers:
     citation: "Denison T, et al. A 2 µW 100 nV/rtHz chopper-stabilized instrumentation amplifier for chronic measurement of neural field potentials. IEEE Journal of Solid-State Circuits 42: 2934–2945 (2007)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ec/test_lna.py::test_chopper_removes_offset_and_flicker
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ec-ch05.md）。
 authoring:
   by: ai-assisted
 ---

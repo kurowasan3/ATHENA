@@ -24,10 +24,12 @@ papers:
     citation: "Anderson JM, Rodriguez A, Chang DT. Foreign body reaction to biomaterials. Seminars in Immunology 20: 86–100 (2008)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/mat/test_tissue.py::test_neurons_in_recording_volume
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/mat-ch05.md）。
 authoring:
   by: ai-assisted
 ---

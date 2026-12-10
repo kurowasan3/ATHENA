@@ -23,12 +23,14 @@ papers:
     citation: "Muller R, Gambini S, Rabaey JM. A 0.013 mm², 5 µW, DC-coupled neural signal acquisition IC with 0.5 V supply. IEEE Journal of Solid-State Circuits 47: 232–243 (2012)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ec/test_lowpower.py::test_current_for_noise_target
     - checks/ec/test_lowpower.py::test_diminishing_returns_with_electrode_noise
     - checks/ec/test_lowpower.py::test_pef
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ec-ch06.md）。
 authoring:
   by: ai-assisted
 ---

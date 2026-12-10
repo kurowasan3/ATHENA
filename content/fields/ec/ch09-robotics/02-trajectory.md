@@ -23,11 +23,13 @@ papers:
     citation: "Flash T, Hogan N. The coordination of arm movements: an experimentally confirmed mathematical model. Journal of Neuroscience 5: 1688–1703 (1985)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ec/test_robotics.py::test_minimum_jerk_profile
     - checks/ec/test_robotics.py::test_straight_line_in_joint_space_is_curved
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ec-ch09.md）。
 authoring:
   by: ai-assisted
 ---

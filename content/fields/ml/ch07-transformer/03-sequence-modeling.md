@@ -22,12 +22,14 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ml/test_transformer.py::test_causal_mask_blocks_future
     - checks/ml/test_transformer.py::test_retrieval_does_not_fade_with_distance
     - checks/ml/test_transformer.py::test_complexity_counts
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ml-ch07.md）。
 authoring:
   by: ai-assisted
 ---

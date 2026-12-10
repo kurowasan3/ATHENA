@@ -24,11 +24,13 @@ papers:
     citation: "Azevedo FAC, et al. Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain. Journal of Comparative Neurology 513: 532–541 (2009)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/na/test_cells.py::test_potassium_accumulation
     - checks/na/test_cells.py::test_myelin_reduces_capacitance
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/na-ch01.md）。
 authoring:
   by: ai-assisted
 ---

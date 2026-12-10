@@ -25,13 +25,15 @@ papers:
     citation: "Harrison RR, Charles C. A low-power low-noise CMOS amplifier for neural recording applications. IEEE Journal of Solid-State Circuits 38: 958–965 (2003)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ne/test_frontend.py::test_offset_saturates_high_gain
     - checks/ne/test_frontend.py::test_common_mode_rejection
     - checks/ne/test_frontend.py::test_amplifier_noise_integration
     - checks/ne/test_frontend.py::test_noise_current_tradeoff
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ne-ch04.md）。
 authoring:
   by: ai-assisted
 ---

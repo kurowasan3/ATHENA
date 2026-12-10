@@ -23,11 +23,13 @@ papers:
     citation: "Subbaroyan J, Martin DC, Kipke DR. A finite-element model of the mechanical effects of implantable microelectrodes in the cerebral cortex. Journal of Neural Engineering 2: 103–113 (2005)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/mat/test_biocompat.py::test_force_to_bend_with_tissue
     - checks/mat/test_biocompat.py::test_modulus_mismatch_orders
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/mat-ch03.md）。
 authoring:
   by: ai-assisted
 ---

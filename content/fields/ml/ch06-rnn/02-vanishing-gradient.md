@@ -25,12 +25,14 @@ papers:
     citation: "Bengio Y, Simard P, Frasconi P. Learning long-term dependencies with gradient descent is difficult. IEEE Transactions on Neural Networks 5: 157–166 (1994)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ml/test_rnn.py::test_bptt_jacobian_product
     - checks/ml/test_rnn.py::test_linear_rnn_spectral_radius
     - checks/ml/test_rnn.py::test_gradient_clipping_preserves_direction
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ml-ch06.md）。
 authoring:
   by: ai-assisted
 ---

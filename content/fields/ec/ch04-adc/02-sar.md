@@ -23,13 +23,15 @@ papers:
     citation: "Walden RH. Analog-to-digital converter survey and analysis. IEEE Journal on Selected Areas in Communications 17: 539–550 (1999)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ec/test_adc.py::test_sar_binary_search_ideal
     - checks/ec/test_adc.py::test_capacitor_mismatch_dnl
     - checks/ec/test_adc.py::test_dnl_peaks_at_major_transitions
     - checks/ec/test_adc.py::test_walden_fom
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ec-ch04.md）。
 authoring:
   by: ai-assisted
 ---

@@ -22,12 +22,14 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ml/test_linear.py::test_ridge_path
     - checks/ml/test_linear.py::test_ridge_loocv_picks_lambda
     - checks/ml/test_linear.py::test_lasso_sparsity
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ml-ch01.md）。
 authoring:
   by: ai-assisted
 ---

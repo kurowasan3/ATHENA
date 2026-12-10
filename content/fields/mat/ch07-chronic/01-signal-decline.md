@@ -24,11 +24,13 @@ papers:
     citation: "Barrese JC, et al. Failure mode analysis of silicon-based intracortical microelectrode arrays in non-human primates. Journal of Neural Engineering 10: 066014 (2013)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/mat/test_chronic.py::test_yield_decay_fit
     - checks/mat/test_chronic.py::test_snr_with_scar
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/mat-ch07.md）。
 authoring:
   by: ai-assisted
 ---

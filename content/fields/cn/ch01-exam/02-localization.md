@@ -21,13 +21,15 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/cn/test_exam.py::test_crossed_hemiplegia_brainstem
     - checks/cn/test_exam.py::test_pure_motor_vs_cortex
     - checks/cn/test_exam.py::test_dissociated_sensory_loss
     - checks/cn/test_exam.py::test_no_single_site
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/cn-ch01.md）。
 authoring:
   by: ai-assisted
 ---

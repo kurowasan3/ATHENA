@@ -23,12 +23,14 @@ papers:
     citation: "Collinger JL, et al. High-performance neuroprosthetic control by an individual with tetraplegia. The Lancet 381: 557–564 (2013)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ec/test_robotics.py::test_inverse_kinematics_two_solutions
     - checks/ec/test_robotics.py::test_jacobian_determinant
     - checks/ec/test_robotics.py::test_singularity_blows_up_joint_speed
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ec-ch09.md）。
 authoring:
   by: ai-assisted
 ---

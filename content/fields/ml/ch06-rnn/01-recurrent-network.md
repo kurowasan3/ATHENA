@@ -23,12 +23,14 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ml/test_rnn.py::test_linear_rnn_is_iir_filter
     - checks/ml/test_rnn.py::test_reservoir_memory_fades
     - checks/ml/test_rnn.py::test_parameter_counts
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ml-ch06.md）。
 authoring:
   by: ai-assisted
 ---

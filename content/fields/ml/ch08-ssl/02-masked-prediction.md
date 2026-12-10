@@ -23,11 +23,13 @@ papers:
     citation: "Devlin J, Chang M-W, Lee K, Toutanova K. BERT: Pre-training of deep bidirectional transformers for language understanding. NAACL (2019). arXiv:1810.04805."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ml/test_ssl.py::test_masked_prediction_recovers_subspace
     - checks/ml/test_ssl.py::test_masked_subspace_matches_pca_and_signal_fraction
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ml-ch08.md）。
 authoring:
   by: ai-assisted
 ---

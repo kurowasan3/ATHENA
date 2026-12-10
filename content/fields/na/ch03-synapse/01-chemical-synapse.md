@@ -23,12 +23,14 @@ papers:
     citation: "del Castillo J, Katz B. Quantal components of the end-plate potential. Journal of Physiology 124: 560–573 (1954)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/na/test_chemical_synapse.py::test_quantal_binomial
     - checks/na/test_chemical_synapse.py::test_quantal_parameters_from_moments
     - checks/na/test_chemical_synapse.py::test_calcium_cooperativity
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/na-ch03.md）。
 authoring:
   by: ai-assisted
 ---

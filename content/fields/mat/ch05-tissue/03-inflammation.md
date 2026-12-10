@@ -23,10 +23,12 @@ papers:
     citation: "Saxena T, et al. The impact of chronic blood–brain barrier breach on intracortical electrode function. Biomaterials 34: 4703–4713 (2013)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/mat/test_tissue.py::test_acute_plus_chronic_model
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/mat-ch05.md）。
 authoring:
   by: ai-assisted
 ---

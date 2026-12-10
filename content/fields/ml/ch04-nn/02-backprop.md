@@ -24,12 +24,14 @@ papers:
     citation: "Rumelhart DE, Hinton GE, Williams RJ. Learning representations by back-propagating errors. Nature 323: 533–536 (1986)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ml/test_nn.py::test_backprop_matches_numerical_gradient
     - checks/ml/test_nn.py::test_chain_rule_tanh_derivative
     - checks/test_code_blocks.py::test_lecture_code_blocks_run
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ml-ch04.md）。
 authoring:
   by: ai-assisted
 ---

@@ -24,11 +24,13 @@ papers:
     citation: "Hogan N. Impedance control: an approach to manipulation. Journal of Dynamic Systems, Measurement, and Control 107: 1–24 (1985)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ec/test_robotics.py::test_impedance_contact
     - checks/ec/test_robotics.py::test_contact_numbers
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ec-ch09.md）。
 authoring:
   by: ai-assisted
 ---

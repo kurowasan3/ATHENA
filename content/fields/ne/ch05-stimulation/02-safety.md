@@ -26,11 +26,13 @@ papers:
     citation: "Merrill DR, Bikson M, Jefferys JGR. Electrical stimulation of excitable tissue: design of efficacious and safe protocols. Journal of Neuroscience Methods 141: 171–198 (2005)."
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/ne/test_stimulation.py::test_capacitive_injection_limit
     - checks/ne/test_stimulation.py::test_shannon_limit
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/ne-ch05.md）。
 authoring:
   by: ai-assisted
 ---
