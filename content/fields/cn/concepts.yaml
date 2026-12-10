@@ -31,3 +31,11 @@
   title: 基底核の病態（発火率モデルと β 振動）
   level: ua
   prerequisites: [cn.parkinson, na.reflex-arc]
+- id: cn.als-disease
+  title: 筋萎縮性側索硬化症（ALS）
+  level: ua
+  prerequisites: [cn.localization, na.corticospinal]
+- id: cn.neuromuscular
+  title: 神経筋疾患（部位による分類と神経筋接合部の安全係数）
+  level: ua
+  prerequisites: [cn.localization, na.peripheral-nerve, na.chemical-synapse]
