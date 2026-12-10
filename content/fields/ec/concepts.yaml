@@ -47,3 +47,15 @@
   title: デルタシグマ型 ADC と雑音整形
   level: ua
   prerequisites: [ec.quantization, sp.fir]
+- id: ec.amplifier-thermal-noise
+  title: 増幅器の熱雑音と雑音効率係数
+  level: gr
+  prerequisites: [ec.noise-physics, ec.amplifier-basics]
+- id: ec.flicker-noise-design
+  title: 1/f 雑音と素子の面積
+  level: gr
+  prerequisites: [ec.amplifier-thermal-noise]
+- id: ec.chopper
+  title: チョッパ安定化
+  level: gr
+  prerequisites: [ec.flicker-noise-design, sp.fourier-transform]

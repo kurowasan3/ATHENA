@@ -47,3 +47,36 @@
   levels: [gr]
   notes: デルタシグマ変調と雑音整形の教科書。ec 4 章の照合先。
   bib_checked: false
+- id: ref.enz-temes-1996
+  kind: paper
+  title: "Circuit techniques for reducing the effects of op-amp imperfections: autozeroing, correlated double sampling, and chopper stabilization"
+  authors: [Christian C. Enz, Gabor C. Temes]
+  publisher: "Proceedings of the IEEE 84(11): 1584–1614"
+  year: 1996
+  url: https://doi.org/10.1109/5.542410
+  fields: [ec]
+  levels: [gr]
+  notes: オフセットと 1/f 雑音を減らす回路技術（チョッパ安定化など）の総説。ec 5 章の照合先。
+  bib_checked: false
+- id: ref.steyaert-sansen-1987
+  kind: paper
+  title: A micropower low-noise monolithic instrumentation amplifier for medical purposes
+  authors: [Michiel S. J. Steyaert, Willy M. C. Sansen]
+  publisher: "IEEE Journal of Solid-State Circuits 22(6): 1163–1168"
+  year: 1987
+  url: https://doi.org/10.1109/JSSC.1987.1052869
+  fields: [ec, ne]
+  levels: [gr]
+  notes: 医療用の低消費電力・低雑音の計装増幅器。雑音効率係数（NEF）を導入した。ec 5 章の照合先。
+  bib_checked: false
+- id: ref.denison-2007
+  kind: paper
+  title: A 2 µW 100 nV/rtHz chopper-stabilized instrumentation amplifier for chronic measurement of neural field potentials
+  authors: [Timothy Denison ほか]
+  publisher: "IEEE Journal of Solid-State Circuits 42(12): 2934–2945"
+  year: 2007
+  url: https://doi.org/10.1109/JSSC.2007.908664
+  fields: [ec, ne]
+  levels: [gr]
+  notes: 神経の電場電位を長期に測るためのチョッパ安定化増幅器。ec 5 章の照合先。
+  bib_checked: false
