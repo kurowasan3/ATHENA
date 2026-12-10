@@ -59,3 +59,15 @@
   title: 参照電極と再参照
   level: ua
   prerequisites: [sp.lti]
+- id: sp.stft
+  title: 短時間フーリエ変換
+  level: ua
+  prerequisites: [sp.psd]
+- id: sp.wavelet-transform
+  title: 連続ウェーブレット変換
+  level: ua
+  prerequisites: [sp.stft]
+- id: sp.uncertainty
+  title: 時間周波数の不確定性
+  level: ua
+  prerequisites: [sp.stft, sp.fourier-transform]
