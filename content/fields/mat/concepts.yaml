@@ -23,3 +23,11 @@
   title: 炭素材料の電極と神経伝達物質の測定
   level: ua
   prerequisites: [mat.faradaic]
+- id: mat.biocompat-evaluation
+  title: 生体適合性の評価
+  level: ua
+  prerequisites: [math.probability]
+- id: mat.mechanical-mismatch
+  title: 機械的不整合
+  level: ua
+  prerequisites: [ne.flexible-electrode]

@@ -21,3 +21,26 @@
   levels: [gr]
   notes: 炭素繊維電極と高速掃引サイクリックボルタンメトリーによるドーパミンの測定。mat 2 章の照合先。
   bib_checked: false
+- id: ref.iso-10993-1
+  kind: documentation
+  title: "ISO 10993-1: Biological evaluation of medical devices — Part 1: Evaluation and testing within a risk management process"
+  authors: [International Organization for Standardization]
+  publisher: ISO
+  year: 2018
+  url: https://www.iso.org/standard/68936.html
+  fields: [mat]
+  levels: [ua]
+  access: 規格本文は有料。概要はサイトで読める
+  notes: 医療機器の生物学的安全性の評価の枠組み。mat 3 章の照合先。
+  bib_checked: false
+- id: ref.subbaroyan-2005
+  kind: paper
+  title: A finite-element model of the mechanical effects of implantable microelectrodes in the cerebral cortex
+  authors: [Jeyakumar Subbaroyan, David C. Martin, Daryl R. Kipke]
+  publisher: "Journal of Neural Engineering 2(4): 103–113"
+  year: 2005
+  url: https://doi.org/10.1088/1741-2560/2/4/006
+  fields: [mat, ne]
+  levels: [gr]
+  notes: 皮質に埋植した電極と組織の間の機械的なひずみを有限要素法で解析した研究。mat 3 章の照合先。
+  bib_checked: false
