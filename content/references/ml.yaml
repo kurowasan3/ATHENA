@@ -255,3 +255,25 @@
   levels: [rs]
   notes: 線形の状態空間モデルを深層学習の層として使う S4。ml 9 章の照合先。
   bib_checked: false
+- id: ref.williams-1992
+  kind: paper
+  title: Simple statistical gradient-following algorithms for connectionist reinforcement learning
+  authors: [Ronald J. Williams]
+  publisher: "Machine Learning 8: 229–256"
+  year: 1992
+  url: https://doi.org/10.1007/BF00992696
+  fields: [ml]
+  levels: [gr]
+  notes: 方策勾配法 REINFORCE を導入した論文。ml 10 章の照合先。
+  bib_checked: false
+- id: ref.watkins-dayan-1992
+  kind: paper
+  title: Q-learning
+  authors: [Christopher J. C. H. Watkins, Peter Dayan]
+  publisher: "Machine Learning 8: 279–292"
+  year: 1992
+  url: https://doi.org/10.1007/BF00992698
+  fields: [ml]
+  levels: [gr]
+  notes: Q 学習の収束を示した論文。ml 10 章の照合先。
+  bib_checked: false

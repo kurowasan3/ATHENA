@@ -103,3 +103,15 @@
   title: 時系列予測の評価（基準・時系列の交差検証）
   level: gr
   prerequisites: [ml.regularization]
+- id: ml.mdp
+  title: マルコフ決定過程とベルマン方程式
+  level: gr
+  prerequisites: [math.probability, math.linear-algebra]
+- id: ml.value-learning
+  title: 価値反復と Q 学習
+  level: gr
+  prerequisites: [ml.mdp]
+- id: ml.policy-gradient
+  title: 方策勾配法（REINFORCE）
+  level: gr
+  prerequisites: [ml.mdp, ml.optimizers]
