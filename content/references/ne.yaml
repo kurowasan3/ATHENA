@@ -32,3 +32,36 @@
   levels: [gr]
   notes: 電気刺激の原理、電荷注入の機構、安全な刺激の設計の総説。ne 2・5 章の照合先。
   bib_checked: false
+- id: ref.jun-2017
+  kind: paper
+  title: Fully integrated silicon probes for high-density recording of neural activity
+  authors: [James J. Jun ほか]
+  publisher: "Nature 551: 232–236"
+  year: 2017
+  url: https://doi.org/10.1038/nature24636
+  fields: [ne]
+  levels: [gr]
+  notes: 回路を一体化した高密度のシリコンプローブ（Neuropixels）。ne 3 章の照合先。
+  bib_checked: false
+- id: ref.maynard-1997
+  kind: paper
+  title: The Utah intracortical electrode array — a recording structure for potential brain-computer interfaces
+  authors: [Edwin M. Maynard, Craig T. Nordhausen, Richard A. Normann]
+  publisher: "Electroencephalography and Clinical Neurophysiology 102(3): 228–239"
+  year: 1997
+  url: https://doi.org/10.1016/S0013-4694(96)95176-0
+  fields: [ne]
+  levels: [gr]
+  notes: ユタアレイの記録特性。ne 3 章の照合先。
+  bib_checked: false
+- id: ref.polikov-2005
+  kind: paper
+  title: Response of brain tissue to chronically implanted neural electrodes
+  authors: [Vadim S. Polikov, Patrick A. Tresco, William M. Reichert]
+  publisher: "Journal of Neuroscience Methods 148: 1–18"
+  year: 2005
+  url: https://doi.org/10.1016/j.jneumeth.2005.08.015
+  fields: [ne, mat]
+  levels: [gr]
+  notes: 埋植電極に対する脳組織の反応（グリア性瘢痕など）の総説。ne 3 章の照合先。
+  bib_checked: false

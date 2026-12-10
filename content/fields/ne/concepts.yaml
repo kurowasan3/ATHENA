@@ -23,3 +23,15 @@
   title: 電極の熱雑音と入力インピーダンスによる分圧
   level: ua
   prerequisites: [ne.electrode-equivalent-circuit, phys.boltzmann]
+- id: ne.electrode-geometry
+  title: 電極の幾何形状と記録の選択性
+  level: gr
+  prerequisites: [ne.electrode-noise]
+- id: ne.multichannel-electrode
+  title: 多チャネル電極の配置と配線
+  level: gr
+  prerequisites: [ne.electrode-geometry]
+- id: ne.flexible-electrode
+  title: 柔軟電極と機械的な整合
+  level: gr
+  prerequisites: [ne.electrode-geometry]
