@@ -43,3 +43,15 @@
   title: 加速劣化試験と寿命の推定
   level: ua
   prerequisites: [mat.corrosion-mechanism, math.probability]
+- id: mat.foreign-body-reaction
+  title: 異物反応
+  level: gr
+  prerequisites: [mat.biocompat-evaluation]
+- id: mat.glial-scar
+  title: グリア瘢痕と記録への影響
+  level: gr
+  prerequisites: [mat.foreign-body-reaction, ne.electrode-equivalent-circuit]
+- id: mat.inflammation
+  title: 炎症の経過（急性と慢性）
+  level: gr
+  prerequisites: [mat.foreign-body-reaction, mat.mechanical-mismatch]

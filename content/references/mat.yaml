@@ -66,3 +66,36 @@
   access: 規格本文は有料
   notes: 温度を上げた加速劣化試験の指針（10 ℃ で 2 倍の規則など）。mat 4 章の照合先。
   bib_checked: false
+- id: ref.anderson-2008
+  kind: paper
+  title: Foreign body reaction to biomaterials
+  authors: [James M. Anderson, Analiz Rodriguez, David T. Chang]
+  publisher: "Seminars in Immunology 20(2): 86–100"
+  year: 2008
+  url: https://doi.org/10.1016/j.smim.2007.11.004
+  fields: [mat]
+  levels: [gr]
+  notes: 生体材料に対する異物反応（マクロファージ、異物巨細胞、線維性被膜）の総説。mat 5 章の照合先。
+  bib_checked: false
+- id: ref.biran-2005
+  kind: paper
+  title: Neuronal cell loss accompanies the brain tissue response to chronically implanted silicon microelectrode arrays
+  authors: [Roy Biran, David C. Martin, Patrick A. Tresco]
+  publisher: "Experimental Neurology 195(1): 115–126"
+  year: 2005
+  url: https://doi.org/10.1016/j.expneurol.2005.04.020
+  fields: [mat, ne]
+  levels: [gr]
+  notes: シリコンの微小電極のまわりの神経細胞の減少とグリアの反応。mat 5 章の照合先。
+  bib_checked: false
+- id: ref.saxena-2013
+  kind: paper
+  title: The impact of chronic blood–brain barrier breach on intracortical electrode function
+  authors: [Tarun Saxena ほか]
+  publisher: "Biomaterials 34(20): 4703–4713"
+  year: 2013
+  url: https://doi.org/10.1016/j.biomaterials.2013.03.007
+  fields: [mat, ne]
+  levels: [gr]
+  notes: 血液脳関門の破綻が続くことと、皮質内電極の性能の関係。mat 5 章の照合先。
+  bib_checked: false
