@@ -32,3 +32,14 @@
   levels: [gr]
   notes: 有髄線維の伝導速度が直径に比例することの理論。na 2 章の照合先。
   bib_checked: false
+- id: ref.del-castillo-katz-1954
+  kind: paper
+  title: Quantal components of the end-plate potential
+  authors: [José del Castillo, Bernard Katz]
+  publisher: "Journal of Physiology 124(3): 560–573"
+  year: 1954
+  url: https://doi.org/10.1113/jphysiol.1954.sp005129
+  fields: [na, mn]
+  levels: [gr]
+  notes: 神経筋接合部での伝達物質の量子的な放出。na 3 章の照合先。
+  bib_checked: false

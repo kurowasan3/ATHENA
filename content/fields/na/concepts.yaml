@@ -23,3 +23,15 @@
   title: 髄鞘と跳躍伝導
   level: ub
   prerequisites: [na.conduction, na.glia]
+- id: na.chemical-synapse
+  title: 化学シナプスと量子的放出
+  level: ub
+  prerequisites: [na.resting-potential-channels, math.probability]
+- id: na.electrical-synapse-receptors
+  title: 電気シナプスと受容体（イオンチャネル型・代謝型）
+  level: ub
+  prerequisites: [na.chemical-synapse]
+- id: na.neurotransmitters
+  title: 神経伝達物質
+  level: ub
+  prerequisites: [na.chemical-synapse]
