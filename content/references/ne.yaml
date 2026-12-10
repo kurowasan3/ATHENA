@@ -131,3 +131,25 @@
   levels: [gr]
   notes: 経皮の誘導給電のためのコイルの設計と効率。ne 6 章の照合先。
   bib_checked: false
+- id: ref.fitts-1954
+  kind: paper
+  title: The information capacity of the human motor system in controlling the amplitude of movement
+  authors: [Paul M. Fitts]
+  publisher: "Journal of Experimental Psychology 47(6): 381–391"
+  year: 1954
+  url: https://doi.org/10.1037/h0055392
+  fields: [ne]
+  levels: [gr]
+  notes: 到達運動の時間と、目標までの距離・目標の幅の関係（フィッツの法則）。ne 7 章の照合先。
+  bib_checked: false
+- id: ref.hochberg-2006
+  kind: paper
+  title: Neuronal ensemble control of prosthetic devices by a human with tetraplegia
+  authors: [Leigh R. Hochberg ほか]
+  publisher: "Nature 442: 164–171"
+  year: 2006
+  url: https://doi.org/10.1038/nature04970
+  fields: [ne, mn]
+  levels: [rs]
+  notes: 四肢麻痺のある人が皮質内の微小電極アレイでカーソルなどを操作した臨床研究。ne 7 章の照合先。
+  bib_checked: false

@@ -71,3 +71,15 @@
   title: 埋植デバイスの発熱と組織の温度上昇
   level: gr
   prerequisites: [math.diffusion-pde, ne.wireless-power-data]
+- id: ne.closed-loop-bci
+  title: 閉ループ BCI と遅れ
+  level: rs
+  prerequisites: [ne.implant-heating, ml.motor-decoder]
+- id: ne.bci-system-design
+  title: BCI のシステム設計（電力・データ・遅れの予算）
+  level: rs
+  prerequisites: [ne.closed-loop-bci, ne.wireless-power-data]
+- id: ne.bci-metrics
+  title: BCI の評価指標
+  level: rs
+  prerequisites: [ne.closed-loop-bci, sp.channel-capacity]
