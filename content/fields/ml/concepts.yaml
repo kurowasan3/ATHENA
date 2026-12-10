@@ -79,3 +79,15 @@
   title: Transformer による系列モデリング（因果マスク・計算量）
   level: gr
   prerequisites: [ml.attention, ml.positional-encoding, ml.gated-rnn]
+- id: ml.contrastive-learning
+  title: 対照学習と InfoNCE
+  level: gr
+  prerequisites: [ml.logistic-regression, sp.mutual-information]
+- id: ml.masked-prediction
+  title: マスク予測による自己教師あり学習
+  level: gr
+  prerequisites: [ml.transformer-sequence, ml.least-squares]
+- id: ml.pretraining-transfer
+  title: 事前学習と転移学習
+  level: gr
+  prerequisites: [ml.contrastive-learning, ml.masked-prediction]

@@ -177,3 +177,47 @@
   levels: [gr]
   notes: RNN の翻訳モデルに注意機構を導入した論文。ml 7 章の照合先。
   bib_checked: false
+- id: ref.oord-2018
+  kind: paper
+  title: Representation learning with contrastive predictive coding
+  authors: [Aaron van den Oord, Yazhe Li, Oriol Vinyals]
+  publisher: arXiv preprint
+  year: 2018
+  url: https://arxiv.org/abs/1807.03748
+  fields: [ml]
+  levels: [gr]
+  notes: InfoNCE 損失を導入し、相互情報量の下界との関係を示した論文。ml 8 章の照合先。
+  bib_checked: false
+- id: ref.chen-2020-simclr
+  kind: paper
+  title: A simple framework for contrastive learning of visual representations
+  authors: [Ting Chen, Simon Kornblith, Mohammad Norouzi, Geoffrey Hinton]
+  publisher: Proceedings of ICML 2020
+  year: 2020
+  url: https://arxiv.org/abs/2002.05709
+  fields: [ml]
+  levels: [gr]
+  notes: データ拡張でつくった正例の組による対照学習（SimCLR）。ml 8 章の照合先。
+  bib_checked: false
+- id: ref.devlin-2019
+  kind: paper
+  title: "BERT: Pre-training of deep bidirectional transformers for language understanding"
+  authors: [Jacob Devlin, Ming-Wei Chang, Kenton Lee, Kristina Toutanova]
+  publisher: Proceedings of NAACL 2019
+  year: 2019
+  url: https://arxiv.org/abs/1810.04805
+  fields: [ml]
+  levels: [gr]
+  notes: 隠した単語を予測するマスク言語モデルによる事前学習。ml 8 章の照合先。
+  bib_checked: false
+- id: ref.he-2022-mae
+  kind: paper
+  title: Masked autoencoders are scalable vision learners
+  authors: [Kaiming He, Xinlei Chen, Saining Xie, Yanghao Li, Piotr Dollár, Ross Girshick]
+  publisher: Proceedings of CVPR 2022
+  year: 2022
+  url: https://arxiv.org/abs/2111.06377
+  fields: [ml]
+  levels: [gr]
+  notes: 画像の大部分を隠して復元するマスク自己符号化器。ml 8 章の照合先。
+  bib_checked: false
