@@ -51,3 +51,11 @@
   title: てんかんの外科治療と神経刺激
   level: ua
   prerequisites: [cn.epilepsy-eeg]
+- id: cn.sci-level
+  title: 脊髄損傷の損傷レベルと機能障害（ISNCSCI）
+  level: ua
+  prerequisites: [cn.localization, na.spinal-cord]
+- id: cn.sci-recovery
+  title: 脊髄損傷後の機能回復と神経工学
+  level: ua
+  prerequisites: [cn.sci-level, na.reflex-arc]
