@@ -10,3 +10,38 @@
   levels: [ua, gr]
   notes: 脳梗塞後の上肢の運動機能が、失われた分のおよそ 7 割まで回復するという比例回復の報告。cn 2 章の照合先。
   bib_checked: false
+- id: ref.helsinki
+  kind: documentation
+  title: "WMA Declaration of Helsinki: Ethical Principles for Medical Research Involving Human Participants"
+  authors: [World Medical Association]
+  publisher: World Medical Association
+  url: https://www.wma.net/policies-post/wma-declaration-of-helsinki/
+  fields: [cn]
+  levels: [gr]
+  access: 本文は無料で公開
+  notes: ヒトを対象とする医学研究の倫理原則。改訂が重ねられているので、参照するときは版を確かめる。cn 9 章の照合先。
+  bib_checked: false
+- id: ref.belmont-report
+  kind: documentation
+  title: "The Belmont Report: Ethical Principles and Guidelines for the Protection of Human Subjects of Research"
+  authors: [National Commission for the Protection of Human Subjects of Biomedical and Behavioral Research]
+  publisher: U.S. Department of Health and Human Services
+  year: 1979
+  url: https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/index.html
+  fields: [cn]
+  levels: [gr]
+  access: 本文は無料で公開
+  notes: 人格の尊重・善行・正義の 3 原則。cn 9 章の照合先。
+  bib_checked: false
+- id: ref.iso-14971
+  kind: documentation
+  title: "ISO 14971: Medical devices — Application of risk management to medical devices"
+  authors: [International Organization for Standardization]
+  publisher: ISO
+  year: 2019
+  url: https://www.iso.org/standard/72704.html
+  fields: [cn, ne]
+  levels: [gr]
+  access: 規格本文は有料。概要はサイトで読める
+  notes: 医療機器のリスクマネジメントの規格。cn 9 章の照合先。
+  bib_checked: false
