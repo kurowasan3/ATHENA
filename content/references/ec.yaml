@@ -27,3 +27,23 @@
   levels: [ub, ua]
   notes: トランジスタ増幅回路、演算増幅器、周波数特性の標準的な教科書。ec 3 章の照合先。
   bib_checked: false
+- id: ref.walden-1999
+  kind: paper
+  title: Analog-to-digital converter survey and analysis
+  authors: [Robert H. Walden]
+  publisher: "IEEE Journal on Selected Areas in Communications 17(4): 539–550"
+  year: 1999
+  url: https://doi.org/10.1109/49.761034
+  fields: [ec]
+  levels: [gr]
+  notes: ADC の性能の調査と、性能指数（ワルデンの FOM）。ec 4 章の照合先。
+  bib_checked: false
+- id: ref.schreier-temes
+  kind: textbook
+  title: Understanding Delta-Sigma Data Converters
+  authors: [Richard Schreier, Gabor C. Temes]
+  publisher: Wiley-IEEE Press
+  fields: [ec]
+  levels: [gr]
+  notes: デルタシグマ変調と雑音整形の教科書。ec 4 章の照合先。
+  bib_checked: false

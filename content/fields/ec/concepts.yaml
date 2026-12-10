@@ -35,3 +35,15 @@
   title: 周波数特性と位相余裕
   level: ua
   prerequisites: [ec.opamp, math.linear-ode]
+- id: ec.quantization
+  title: 量子化と信号対量子化雑音比
+  level: ua
+  prerequisites: [sp.sampling, ec.noise-physics]
+- id: ec.sar-adc
+  title: 逐次比較型 ADC と容量 DAC
+  level: ua
+  prerequisites: [ec.quantization, ec.sequential-circuits]
+- id: ec.delta-sigma
+  title: デルタシグマ型 ADC と雑音整形
+  level: ua
+  prerequisites: [ec.quantization, sp.fir]
