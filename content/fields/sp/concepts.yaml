@@ -35,3 +35,15 @@
   title: パワースペクトル密度の推定
   level: ua
   prerequisites: [sp.window, math.probability]
+- id: sp.fir
+  title: FIR フィルタ
+  level: ua
+  prerequisites: [sp.window]
+- id: sp.iir
+  title: IIR フィルタ
+  level: ua
+  prerequisites: [sp.fir]
+- id: sp.filter-phase
+  title: フィルタの位相特性と双一次変換
+  level: ua
+  prerequisites: [sp.iir]
