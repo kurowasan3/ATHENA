@@ -71,3 +71,15 @@
   title: 聴覚系（蝸牛の周波数地図と音源定位）
   level: ua
   prerequisites: [na.somatosensory]
+- id: na.motor-cortex
+  title: 一次運動野と集団ベクトル
+  level: ua
+  prerequisites: [na.cerebral-cortex, math.linear-algebra]
+- id: na.corticospinal
+  title: 皮質脊髄路と運動単位
+  level: ua
+  prerequisites: [na.motor-cortex, na.reflex-arc]
+- id: na.motor-learning-loops
+  title: 運動学習における小脳と基底核の役割
+  level: ua
+  prerequisites: [na.basal-ganglia-thalamus, na.cerebellum-brainstem]

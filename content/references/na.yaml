@@ -87,3 +87,25 @@
   levels: [ua]
   notes: 蝸牛の位置と特徴周波数の関係（グリーンウッド関数）。na 6 章の照合先。
   bib_checked: false
+- id: ref.henneman-1957
+  kind: paper
+  title: Relation between size of neurons and their susceptibility to discharge
+  authors: [Elwood Henneman]
+  publisher: "Science 126(3287): 1345–1347"
+  year: 1957
+  url: https://doi.org/10.1126/science.126.3287.1345
+  fields: [na]
+  levels: [ua]
+  notes: 運動ニューロンが小さいものから順に動員される（サイズの原理）。na 7 章の照合先。
+  bib_checked: false
+- id: ref.smith-shadmehr-2006
+  kind: paper
+  title: Interacting adaptive processes with different timescales underlie short-term motor learning
+  authors: [Maurice A. Smith, Ali Ghazizadeh, Reza Shadmehr]
+  publisher: "PLoS Biology 4(6): e179"
+  year: 2006
+  url: https://doi.org/10.1371/journal.pbio.0040179
+  fields: [na, mn]
+  levels: [ua, gr]
+  notes: 速い過程と遅い過程の 2 状態モデル（自発的回復、セービング）。na 7 章の照合先。
+  bib_checked: false
