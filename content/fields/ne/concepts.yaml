@@ -35,3 +35,15 @@
   title: 柔軟電極と機械的な整合
   level: gr
   prerequisites: [ne.electrode-geometry]
+- id: ne.preamplifier
+  title: 神経信号の前置増幅（直流のずれ・同相除去・雑音と消費電流）
+  level: gr
+  prerequisites: [ne.electrode-noise]
+- id: ne.band-design
+  title: 帯域設計（交流結合・アンチエイリアス・量子化）
+  level: gr
+  prerequisites: [ne.preamplifier, sp.sampling, sp.iir]
+- id: ne.multichannel-readout
+  title: 多チャネルの読み出しと時分割多重
+  level: gr
+  prerequisites: [ne.band-design, ne.multichannel-electrode]

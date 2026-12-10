@@ -65,3 +65,14 @@
   levels: [gr]
   notes: 埋植電極に対する脳組織の反応（グリア性瘢痕など）の総説。ne 3 章の照合先。
   bib_checked: false
+- id: ref.harrison-2003
+  kind: paper
+  title: A low-power low-noise CMOS amplifier for neural recording applications
+  authors: [Reid R. Harrison, Cameron Charles]
+  publisher: "IEEE Journal of Solid-State Circuits 38(6): 958–965"
+  year: 2003
+  url: https://doi.org/10.1109/JSSC.2003.811979
+  fields: [ne, ec]
+  levels: [gr]
+  notes: 容量結合と疑似抵抗による神経記録用の低雑音・低消費電力の増幅器。ne 4 章の照合先。
+  bib_checked: false
