@@ -79,3 +79,15 @@
   title: 通信帯域と回線設計
   level: ua
   prerequisites: [ec.modulation, sp.channel-capacity]
+- id: ec.transfer-function
+  title: 伝達関数と安定性
+  level: ua
+  prerequisites: [math.linear-ode, sp.iir]
+- id: ec.pid
+  title: PID 制御
+  level: ua
+  prerequisites: [ec.transfer-function]
+- id: ec.state-space-control
+  title: 状態空間法（可制御性・極配置・LQR）
+  level: ua
+  prerequisites: [ec.transfer-function, math.linear-algebra]
