@@ -44,3 +44,25 @@
   levels: [gr]
   notes: 皮質に埋植した電極と組織の間の機械的なひずみを有限要素法で解析した研究。mat 3 章の照合先。
   bib_checked: false
+- id: ref.hassler-2011
+  kind: paper
+  title: Polymers for neural implants
+  authors: [Christina Hassler, Tim Boretius, Thomas Stieglitz]
+  publisher: "Journal of Polymer Science Part B: Polymer Physics 49(1): 18–33"
+  year: 2011
+  url: https://doi.org/10.1002/polb.22169
+  fields: [mat, ne]
+  levels: [gr]
+  notes: 神経インターフェースに使う高分子（ポリイミド、パリレン、シリコーンなど）と、その劣化の総説。mat 4 章の照合先。
+  bib_checked: false
+- id: ref.astm-f1980
+  kind: documentation
+  title: "ASTM F1980: Standard Guide for Accelerated Aging of Sterile Barrier Systems and Medical Devices"
+  authors: [ASTM International]
+  publisher: ASTM International
+  url: https://www.astm.org/f1980-21.html
+  fields: [mat]
+  levels: [ua]
+  access: 規格本文は有料
+  notes: 温度を上げた加速劣化試験の指針（10 ℃ で 2 倍の規則など）。mat 4 章の照合先。
+  bib_checked: false

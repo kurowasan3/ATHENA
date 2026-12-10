@@ -31,3 +31,15 @@
   title: 機械的不整合
   level: ua
   prerequisites: [ne.flexible-electrode]
+- id: mat.corrosion-mechanism
+  title: 腐食の機構（混成電位・腐食電流）
+  level: ua
+  prerequisites: [mat.faradaic]
+- id: mat.insulation-degradation
+  title: 絶縁膜の劣化
+  level: ua
+  prerequisites: [chem.diffusion, ne.encapsulation]
+- id: mat.accelerated-aging
+  title: 加速劣化試験と寿命の推定
+  level: ua
+  prerequisites: [mat.corrosion-mechanism, math.probability]
