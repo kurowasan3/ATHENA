@@ -1,0 +1,23 @@
+# 材料科学・生体材料（mat）の文献。
+- id: ref.green-abidian-2015
+  kind: paper
+  title: Conducting polymers for neural prosthetic and neural interface applications
+  authors: [Rylie Green, Mohammad Reza Abidian]
+  publisher: "Advanced Materials 27(46): 7620–7637"
+  year: 2015
+  url: https://doi.org/10.1002/adma.201501810
+  fields: [mat, ne]
+  levels: [gr]
+  notes: 神経インターフェースのための導電性高分子（PEDOT など）の総説。mat 2・6 章の照合先。
+  bib_checked: false
+- id: ref.robinson-2003
+  kind: paper
+  title: Detecting subsecond dopamine release with fast-scan cyclic voltammetry in vivo
+  authors: [Donita L. Robinson, B. Jill Venton, Michael L. A. V. Heien, R. Mark Wightman]
+  publisher: "Clinical Chemistry 49(10): 1763–1773"
+  year: 2003
+  url: https://doi.org/10.1373/49.10.1763
+  fields: [mat]
+  levels: [gr]
+  notes: 炭素繊維電極と高速掃引サイクリックボルタンメトリーによるドーパミンの測定。mat 2 章の照合先。
+  bib_checked: false

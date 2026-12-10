@@ -11,3 +11,15 @@
   title: ファラデー過程と非ファラデー過程（バトラー—ボルマーの式）
   level: ub
   prerequisites: [mat.electrode-reaction]
+- id: mat.metal-oxide-electrodes
+  title: 白金・イリジウム酸化物の電極と電荷蓄積容量
+  level: ua
+  prerequisites: [mat.faradaic, mat.double-layer]
+- id: mat.conducting-polymers
+  title: 導電性高分子の電極
+  level: ua
+  prerequisites: [mat.double-layer, ne.electrode-noise]
+- id: mat.carbon-electrodes
+  title: 炭素材料の電極と神経伝達物質の測定
+  level: ua
+  prerequisites: [mat.faradaic]
