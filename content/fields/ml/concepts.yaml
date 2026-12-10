@@ -47,3 +47,11 @@
   title: 確率的勾配降下法とその改良（モーメンタム・Adam）、初期化
   level: ua
   prerequisites: [ml.backprop]
+- id: ml.convolution-layer
+  title: 畳み込み層（重み共有・受容野・プーリング）
+  level: ua
+  prerequisites: [ml.backprop, sp.convolution]
+- id: ml.cnn-1d
+  title: 時系列のための 1 次元 CNN
+  level: ua
+  prerequisites: [ml.convolution-layer, ml.optimizers]

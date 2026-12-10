@@ -89,3 +89,25 @@
   levels: [gr]
   notes: Adam を提案した論文。ml 4 章の照合先。
   bib_checked: false
+- id: ref.lecun-1998
+  kind: paper
+  title: Gradient-based learning applied to document recognition
+  authors: [Yann LeCun, Léon Bottou, Yoshua Bengio, Patrick Haffner]
+  publisher: "Proceedings of the IEEE 86(11): 2278–2324"
+  year: 1998
+  url: https://doi.org/10.1109/5.726791
+  fields: [ml]
+  levels: [gr]
+  notes: 畳み込みネットワーク（LeNet-5）を手書き文字認識に用いた論文。ml 5 章の照合先。
+  bib_checked: false
+- id: ref.lawhern-2018
+  kind: paper
+  title: "EEGNet: a compact convolutional neural network for EEG-based brain–computer interfaces"
+  authors: [Vernon J. Lawhern, Amelia J. Solon, Nicholas R. Waytowich, Stephen M. Gordon, Chou P. Hung, Brent J. Lance]
+  publisher: "Journal of Neural Engineering 15(5): 056013"
+  year: 2018
+  url: https://doi.org/10.1088/1741-2552/aace8c
+  fields: [ml, ne]
+  levels: [gr]
+  notes: 脳波の BCI のための小さな CNN（時間方向の畳み込み＋電極方向の畳み込み）。ml 5 章の照合先。
+  bib_checked: false
