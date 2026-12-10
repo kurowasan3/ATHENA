@@ -98,3 +98,36 @@
   levels: [gr]
   notes: 細胞外刺激での活性化関数（電位の 2 階微分）の解析。ne 5 章の照合先。
   bib_checked: false
+- id: ref.pennes-1948
+  kind: paper
+  title: Analysis of tissue and arterial blood temperatures in the resting human forearm
+  authors: [Harry H. Pennes]
+  publisher: "Journal of Applied Physiology 1(2): 93–122"
+  year: 1948
+  url: https://doi.org/10.1152/jappl.1948.1.2.93
+  fields: [ne]
+  levels: [gr]
+  notes: 血流による熱の除去を含む生体伝熱方程式（ペンズの式）。ne 6 章の照合先。
+  bib_checked: false
+- id: ref.kim-2007-thermal
+  kind: paper
+  title: Thermal impact of an active 3-D microelectrode array implanted in the brain
+  authors: [Sohee Kim, Prashant Tathireddy, Richard A. Normann, Florian Solzbacher]
+  publisher: "IEEE Transactions on Neural Systems and Rehabilitation Engineering 15(4): 493–501"
+  year: 2007
+  url: https://doi.org/10.1109/TNSRE.2007.908429
+  fields: [ne]
+  levels: [gr]
+  notes: 脳に埋植した能動的な電極アレイの発熱の測定と解析。ne 6 章の照合先。
+  bib_checked: false
+- id: ref.jow-ghovanloo-2007
+  kind: paper
+  title: Design and optimization of printed spiral coils for efficient transcutaneous inductive power transmission
+  authors: [Uei-Ming Jow, Maysam Ghovanloo]
+  publisher: "IEEE Transactions on Biomedical Circuits and Systems 1(3): 193–203"
+  year: 2007
+  url: https://doi.org/10.1109/TBCAS.2007.913130
+  fields: [ne, ec]
+  levels: [gr]
+  notes: 経皮の誘導給電のためのコイルの設計と効率。ne 6 章の照合先。
+  bib_checked: false

@@ -59,3 +59,15 @@
   title: 刺激波形（二相性・電荷の均衡）
   level: gr
   prerequisites: [ne.charge-injection]
+- id: ne.encapsulation
+  title: 埋植デバイスの封止
+  level: gr
+  prerequisites: [chem.diffusion]
+- id: ne.wireless-power-data
+  title: 無線給電と通信
+  level: gr
+  prerequisites: [phys.circuits, ne.multichannel-readout]
+- id: ne.implant-heating
+  title: 埋植デバイスの発熱と組織の温度上昇
+  level: gr
+  prerequisites: [math.diffusion-pde, ne.wireless-power-data]
