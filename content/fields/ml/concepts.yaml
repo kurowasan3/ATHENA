@@ -35,3 +35,15 @@
   title: 勾配ブースティング
   level: ua
   prerequisites: [ml.decision-tree]
+- id: ml.mlp
+  title: 多層パーセプトロン
+  level: ua
+  prerequisites: [ml.logistic-regression]
+- id: ml.backprop
+  title: 誤差逆伝播
+  level: ua
+  prerequisites: [ml.mlp]
+- id: ml.optimizers
+  title: 確率的勾配降下法とその改良（モーメンタム・Adam）、初期化
+  level: ua
+  prerequisites: [ml.backprop]

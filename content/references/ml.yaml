@@ -56,3 +56,36 @@
   levels: [gr]
   notes: 勾配ブースティングを損失の関数空間での勾配降下として定式化した論文。ml 3 章の照合先。
   bib_checked: false
+- id: ref.rumelhart-1986
+  kind: paper
+  title: Learning representations by back-propagating errors
+  authors: [David E. Rumelhart, Geoffrey E. Hinton, Ronald J. Williams]
+  publisher: "Nature 323: 533–536"
+  year: 1986
+  url: https://doi.org/10.1038/323533a0
+  fields: [ml]
+  levels: [gr]
+  notes: 多層ネットワークの学習に誤差逆伝播を用いて広めた論文。ml 4 章の照合先。
+  bib_checked: false
+- id: ref.he-2015-init
+  kind: paper
+  title: "Delving deep into rectifiers: Surpassing human-level performance on ImageNet classification"
+  authors: [Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun]
+  publisher: "Proceedings of ICCV 2015"
+  year: 2015
+  url: https://arxiv.org/abs/1502.01852
+  fields: [ml]
+  levels: [gr]
+  notes: ReLU 用の重みの初期化（He 初期化）を導いた論文。ml 4 章の照合先。
+  bib_checked: false
+- id: ref.kingma-ba-2015
+  kind: paper
+  title: "Adam: A method for stochastic optimization"
+  authors: [Diederik P. Kingma, Jimmy Ba]
+  publisher: ICLR 2015
+  year: 2015
+  url: https://arxiv.org/abs/1412.6980
+  fields: [ml]
+  levels: [gr]
+  notes: Adam を提案した論文。ml 4 章の照合先。
+  bib_checked: false
