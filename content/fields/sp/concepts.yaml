@@ -83,3 +83,15 @@
   title: 通信路容量
   level: ua
   prerequisites: [sp.mutual-information]
+- id: sp.ar-model
+  title: 自己回帰（AR）モデル
+  level: gr
+  prerequisites: [sp.psd]
+- id: sp.coherence
+  title: コヒーレンスと位相の関係
+  level: gr
+  prerequisites: [sp.psd]
+- id: sp.granger
+  title: Granger 因果
+  level: gr
+  prerequisites: [sp.ar-model]

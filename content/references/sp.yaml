@@ -58,3 +58,25 @@
   levels: [ua, gr]
   notes: BCI の総説。情報伝達率（bits/試行、bits/分）の式と、当時の BCI の最大の情報伝達率（10〜25 bits/分）。sp 7 章の照合先。
   bib_checked: true
+- id: ref.granger-1969
+  kind: paper
+  title: Investigating causal relations by econometric models and cross-spectral methods
+  authors: [C. W. J. Granger]
+  publisher: "Econometrica 37(3): 424–438"
+  year: 1969
+  url: https://www.jstor.org/stable/1912791
+  fields: [sp]
+  levels: [gr]
+  notes: 予測の改善としての因果（Granger 因果）の定義。見かけの瞬時の因果が、記録の遅さや変数の不足で生じうることも論じている。sp 8 章の照合先。
+  bib_checked: true
+- id: ref.nolte-2004
+  kind: paper
+  title: Identifying true brain interaction from EEG data using the imaginary part of coherency
+  authors: [Guido Nolte, Ou Bai, Lewis Wheaton, Zoltan Mari, Sherry Vorbach, Mark Hallett]
+  publisher: "Clinical Neurophysiology 115(10): 2292–2307"
+  year: 2004
+  url: https://doi.org/10.1016/j.clinph.2004.04.029
+  fields: [sp, ne]
+  levels: [gr]
+  notes: 相互作用のない源の体積伝導によるコヒーレンシーは実数になるので、虚部が真の相互作用の指標になることを示した。sp 8 章の照合先。
+  bib_checked: true
