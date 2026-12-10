@@ -1,0 +1,9 @@
+# 神経内科学・脳神経外科学の概念と前提関係。教育目的の内容で、診断や治療の助言ではない。
+- id: cn.neuro-exam
+  title: 神経学的診察と所見の重み（尤度比）
+  level: ua
+  prerequisites: [na.reflex-arc, na.corticospinal, math.probability]
+- id: cn.localization
+  title: 局在診断の考え方
+  level: ua
+  prerequisites: [cn.neuro-exam, na.somatosensory, na.spinal-cord]
