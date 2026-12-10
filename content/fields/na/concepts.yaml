@@ -35,3 +35,15 @@
   title: 神経伝達物質
   level: ub
   prerequisites: [na.chemical-synapse]
+- id: na.cerebral-cortex
+  title: 大脳皮質の区分と機能の局在
+  level: ub
+  prerequisites: [na.neuron-morphology]
+- id: na.basal-ganglia-thalamus
+  title: 基底核と視床（ループ回路と脱抑制）
+  level: ub
+  prerequisites: [na.cerebral-cortex, na.electrical-synapse-receptors]
+- id: na.cerebellum-brainstem
+  title: 小脳と脳幹
+  level: ub
+  prerequisites: [na.cerebral-cortex, ml.max-margin]

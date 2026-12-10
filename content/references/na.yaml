@@ -43,3 +43,36 @@
   levels: [gr]
   notes: 神経筋接合部での伝達物質の量子的な放出。na 3 章の照合先。
   bib_checked: false
+- id: ref.albin-1989
+  kind: paper
+  title: The functional anatomy of basal ganglia disorders
+  authors: [Roger L. Albin, Anne B. Young, John B. Penney]
+  publisher: "Trends in Neurosciences 12(10): 366–375"
+  year: 1989
+  url: https://doi.org/10.1016/0166-2236(89)90074-X
+  fields: [na, cn]
+  levels: [gr]
+  notes: 基底核の直接路・間接路のモデルと、運動障害の説明。na 4・7 章の照合先。
+  bib_checked: false
+- id: ref.marr-1969
+  kind: paper
+  title: A theory of cerebellar cortex
+  authors: [David Marr]
+  publisher: "Journal of Physiology 202(2): 437–470"
+  year: 1969
+  url: https://doi.org/10.1113/jphysiol.1969.sp008820
+  fields: [na, mn]
+  levels: [gr]
+  notes: 小脳皮質を、登上線維が教える学習機械（パーセプトロン）とみなす理論。na 4 章の照合先。
+  bib_checked: false
+- id: ref.cover-1965
+  kind: paper
+  title: Geometrical and statistical properties of systems of linear inequalities with applications in pattern recognition
+  authors: [Thomas M. Cover]
+  publisher: "IEEE Transactions on Electronic Computers EC-14(3): 326–334"
+  year: 1965
+  url: https://doi.org/10.1109/PGEC.1965.264137
+  fields: [na, ml]
+  levels: [gr]
+  notes: 線形の分類器で分けられる 2 分類の数（コーバーの定理、容量 2N）。na 4 章の照合先。
+  bib_checked: false
