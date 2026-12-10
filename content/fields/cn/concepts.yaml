@@ -59,3 +59,11 @@
   title: 脊髄損傷後の機能回復と神経工学
   level: ua
   prerequisites: [cn.sci-level, na.reflex-arc]
+- id: cn.tumor-classification
+  title: 脳腫瘍の分類と増殖
+  level: ua
+  prerequisites: [cn.localization]
+- id: cn.tumor-treatment
+  title: 脳腫瘍の治療の概要（手術・放射線・薬物）
+  level: ua
+  prerequisites: [cn.tumor-classification]
