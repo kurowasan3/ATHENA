@@ -114,3 +114,26 @@
   levels: [gr]
   notes: 左右の手の運動想像の脳波を共通空間パターン（CSP）で分類した。sp 9 章の照合先。
   bib_checked: true
+- id: ref.strong-1998
+  kind: paper
+  title: Entropy and information in neural spike trains
+  authors: [S. P. Strong, Roland Koberle, Rob R. de Ruyter van Steveninck, William Bialek]
+  publisher: "Physical Review Letters 80(1): 197–200"
+  year: 1998
+  url: https://doi.org/10.1103/PhysRevLett.80.197
+  fields: [sp, mn]
+  levels: [gr, rs]
+  access: arXiv（cond-mat/9603127）で原稿が公開されている
+  notes: スパイク列を区間に分けた「語」の全エントロピーと雑音のエントロピーの差から、仮定なしに情報量の速さを推定する直接法。ハエの視覚の細胞で最大 90 bits/s。sp 10 章の照合先。
+  bib_checked: true
+- id: ref.quianquiroga-panzeri-2009
+  kind: paper
+  title: "Extracting information from neuronal populations: information theory and decoding approaches"
+  authors: [Rodrigo Quian Quiroga, Stefano Panzeri]
+  publisher: "Nature Reviews Neuroscience 10(3): 173–185"
+  year: 2009
+  url: https://doi.org/10.1038/nrn2578
+  fields: [sp, mn]
+  levels: [gr]
+  notes: 集団の活動から情報を取り出す 2 つの相補的な方法（復号と情報理論）の総説。sp 10 章の照合先。
+  bib_checked: true

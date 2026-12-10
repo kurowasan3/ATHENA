@@ -107,3 +107,15 @@
   title: 共通空間パターン
   level: gr
   prerequisites: [sp.band-power, math.linear-algebra]
+- id: sp.direct-method
+  title: スパイク列の情報量の直接法
+  level: gr
+  prerequisites: [sp.mutual-information, sp.spike-sorting]
+- id: sp.bias-correction
+  title: 情報量の推定の偏りと補正
+  level: gr
+  prerequisites: [sp.direct-method]
+- id: sp.decoding-information
+  title: 復号と情報量の関係
+  level: gr
+  prerequisites: [sp.mutual-information]
