@@ -1,0 +1,25 @@
+# 機械学習・AI（ml）の文献。
+- id: ref.islp-2023
+  kind: textbook
+  title: "An Introduction to Statistical Learning: with Applications in Python"
+  authors: [Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani, Jonathan Taylor]
+  publisher: Springer
+  year: 2023
+  url: https://www.statlearning.com/
+  fields: [ml]
+  levels: [ub, ua]
+  access: 著者のサイトで PDF が無料公開されている
+  notes: 線形回帰・正則化・分類・木・SVM・深層学習の入門。ml 1〜3 章の照合先。
+  bib_checked: true
+- id: ref.esl-2009
+  kind: textbook
+  title: "The Elements of Statistical Learning: Data Mining, Inference, and Prediction (2nd ed.)"
+  authors: [Trevor Hastie, Robert Tibshirani, Jerome Friedman]
+  publisher: Springer
+  year: 2009
+  url: https://hastie.su.domains/ElemStatLearn/
+  fields: [ml]
+  levels: [ua, gr]
+  access: 著者のサイトで PDF が無料公開されている
+  notes: ISLP の上級版。リッジ・Lasso・ロジスティック回帰・SVM・ブースティングの理論。ml 1〜3 章の照合先。
+  bib_checked: true

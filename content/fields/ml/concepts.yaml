@@ -1,0 +1,13 @@
+# 機械学習・AI の概念と前提関係。
+- id: ml.least-squares
+  title: 最小二乗法
+  level: ub
+  prerequisites: [math.linear-algebra, math.probability]
+- id: ml.regularization
+  title: 正則化（リッジ・Lasso）と汎化
+  level: ub
+  prerequisites: [ml.least-squares]
+- id: ml.logistic-regression
+  title: ロジスティック回帰と最尤推定
+  level: ub
+  prerequisites: [ml.least-squares]
