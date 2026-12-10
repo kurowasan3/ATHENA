@@ -91,3 +91,15 @@
   title: 状態空間法（可制御性・極配置・LQR）
   level: ua
   prerequisites: [ec.transfer-function, math.linear-algebra]
+- id: ec.kinematics
+  title: ロボットアームの順運動学・逆運動学とヤコビ行列
+  level: gr
+  prerequisites: [math.linear-algebra, ec.state-space-control]
+- id: ec.trajectory
+  title: 軌道生成（最小躍度・関節空間と作業空間）
+  level: gr
+  prerequisites: [ec.kinematics]
+- id: ec.force-control
+  title: 力制御とインピーダンス制御
+  level: gr
+  prerequisites: [ec.pid, ec.kinematics]

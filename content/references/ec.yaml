@@ -111,3 +111,45 @@
   levels: [ua, gr]
   notes: 変調方式と誤り率、通信路容量の標準的な教科書。ec 7 章の照合先。
   bib_checked: false
+- id: ref.siciliano-robotics
+  kind: textbook
+  title: "Robotics: Modelling, Planning and Control"
+  authors: [Bruno Siciliano, Lorenzo Sciavicco, Luigi Villani, Giuseppe Oriolo]
+  publisher: Springer
+  fields: [ec]
+  levels: [ua, gr]
+  notes: ロボットの運動学・軌道生成・力制御の教科書。ec 9 章の照合先。
+  bib_checked: false
+- id: ref.flash-hogan-1985
+  kind: paper
+  title: "The coordination of arm movements: an experimentally confirmed mathematical model"
+  authors: [Tamar Flash, Neville Hogan]
+  publisher: "Journal of Neuroscience 5(7): 1688–1703"
+  year: 1985
+  url: https://doi.org/10.1523/JNEUROSCI.05-07-01688.1985
+  fields: [ec, mn]
+  levels: [gr]
+  notes: ヒトの到達運動を最小躍度の軌道で説明したモデル。ec 9 章の照合先。
+  bib_checked: false
+- id: ref.hogan-1985
+  kind: paper
+  title: "Impedance control: an approach to manipulation (Parts I–III)"
+  authors: [Neville Hogan]
+  publisher: "Journal of Dynamic Systems, Measurement, and Control 107(1): 1–24"
+  year: 1985
+  url: https://doi.org/10.1115/1.3140702
+  fields: [ec]
+  levels: [gr]
+  notes: インピーダンス制御を提案した論文。ec 9 章の照合先。
+  bib_checked: false
+- id: ref.collinger-2013
+  kind: paper
+  title: High-performance neuroprosthetic control by an individual with tetraplegia
+  authors: [Jennifer L. Collinger ほか]
+  publisher: "The Lancet 381(9866): 557–564"
+  year: 2013
+  url: https://doi.org/10.1016/S0140-6736(12)61816-9
+  fields: [ec, ne]
+  levels: [rs]
+  notes: 皮質内 BCI で 7 自由度のロボットアームを操作した臨床研究。ec 9 章の照合先。
+  bib_checked: false
