@@ -18,3 +18,12 @@
   levels: [ub, ua]
   notes: 論理回路・順序回路・マイコンの構成の入門。ec 2 章の照合先。
   bib_checked: false
+- id: ref.sedra-smith
+  kind: textbook
+  title: Microelectronic Circuits
+  authors: [Adel S. Sedra, Kenneth C. Smith]
+  publisher: Oxford University Press
+  fields: [ec]
+  levels: [ub, ua]
+  notes: トランジスタ増幅回路、演算増幅器、周波数特性の標準的な教科書。ec 3 章の照合先。
+  bib_checked: false

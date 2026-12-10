@@ -23,3 +23,15 @@
   title: マイコンと固定小数点の信号処理
   level: ub
   prerequisites: [ec.sequential-circuits, sp.iir]
+- id: ec.amplifier-basics
+  title: トランジスタ増幅回路（小信号モデル・固有利得）
+  level: ua
+  prerequisites: [ec.mosfet, phys.circuits]
+- id: ec.opamp
+  title: 演算増幅器と負帰還、計装増幅器
+  level: ua
+  prerequisites: [ec.amplifier-basics]
+- id: ec.frequency-response
+  title: 周波数特性と位相余裕
+  level: ua
+  prerequisites: [ec.opamp, math.linear-ode]
