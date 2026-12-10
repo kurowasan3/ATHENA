@@ -11,3 +11,15 @@
   title: 雑音の物理（熱雑音・ショット雑音・1/f 雑音・kT/C）
   level: ub
   prerequisites: [phys.boltzmann, sp.psd]
+- id: ec.logic-circuits
+  title: 論理回路と CMOS の動的電力
+  level: ub
+  prerequisites: [ec.mosfet]
+- id: ec.sequential-circuits
+  title: 順序回路と状態機械
+  level: ub
+  prerequisites: [ec.logic-circuits]
+- id: ec.microcontroller
+  title: マイコンと固定小数点の信号処理
+  level: ub
+  prerequisites: [ec.sequential-circuits, sp.iir]
