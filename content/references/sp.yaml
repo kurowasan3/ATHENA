@@ -1,0 +1,25 @@
+# 信号処理・情報理論（sp）の文献。
+- id: ref.mit-6003-2011
+  kind: open-course
+  title: "6.003 Signals and Systems (Fall 2011)"
+  authors: [Dennis Freeman]
+  publisher: MIT OpenCourseWare
+  year: 2011
+  url: https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/
+  fields: [sp]
+  levels: [ub, ua]
+  access: 講義ノート・講義動画・問題と解答が無料公開。教科書は Oppenheim & Willsky『Signals and Systems』第 2 版
+  notes: 離散・連続の LTI システム、畳み込み、フーリエ表現。sp 1〜2 章の照合先。
+  bib_checked: true
+- id: ref.smith-dspguide
+  kind: textbook
+  title: The Scientist and Engineer's Guide to Digital Signal Processing
+  authors: [Steven W. Smith]
+  publisher: California Technical Publishing（第 2 版、1999）
+  year: 1999
+  url: https://www.analog.com/en/resources/technical-books/scientist_engineers_guide.html
+  fields: [sp]
+  levels: [ub, ua]
+  access: 全章の PDF が無料でダウンロードできる
+  notes: 線形システム・畳み込み・フィルタを、式を抑えめに実例で説明する入門書。sp 1〜4 章の照合先。
+  bib_checked: true

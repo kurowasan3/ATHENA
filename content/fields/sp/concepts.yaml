@@ -1,0 +1,13 @@
+# 信号処理・情報理論の概念と前提関係。講義の teaches / prerequisites はこの id を参照する。
+- id: sp.lti
+  title: 線形時不変システム
+  level: ub
+  prerequisites: [math.linear-algebra, math.linear-ode]
+- id: sp.convolution
+  title: 畳み込み
+  level: ub
+  prerequisites: [sp.lti]
+- id: sp.impulse-response
+  title: インパルス応答と周波数応答
+  level: ub
+  prerequisites: [sp.convolution]
