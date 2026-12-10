@@ -7,3 +7,15 @@
   title: 局在診断の考え方
   level: ua
   prerequisites: [cn.neuro-exam, na.somatosensory, na.spinal-cord]
+- id: cn.ischemic-stroke
+  title: 脳梗塞（虚血とペナンブラ）
+  level: ua
+  prerequisites: [cn.localization]
+- id: cn.hemorrhage
+  title: 脳出血と頭蓋内圧
+  level: ua
+  prerequisites: [cn.localization]
+- id: cn.stroke-rehab
+  title: 脳卒中後の回復とリハビリテーション
+  level: ua
+  prerequisites: [cn.ischemic-stroke, na.cortical-reorganization]

@@ -1,0 +1,12 @@
+# 神経内科学・脳神経外科学（cn）の文献。教育目的で、診断や治療の助言の根拠として用いるものではない。
+- id: ref.prabhakaran-2008
+  kind: paper
+  title: Inter-individual variability in the capacity for motor recovery after ischemic stroke
+  authors: [S. Prabhakaran, E. Zarahn, C. Riley, A. Speizer, J. Y. Chong, R. M. Lazar, R. S. Marshall, J. W. Krakauer]
+  publisher: "Neurorehabilitation and Neural Repair 22(1): 64–71"
+  year: 2008
+  url: https://doi.org/10.1177/1545968307305302
+  fields: [cn]
+  levels: [ua, gr]
+  notes: 脳梗塞後の上肢の運動機能が、失われた分のおよそ 7 割まで回復するという比例回復の報告。cn 2 章の照合先。
+  bib_checked: false
