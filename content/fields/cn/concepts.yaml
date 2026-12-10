@@ -39,3 +39,15 @@
   title: 神経筋疾患（部位による分類と神経筋接合部の安全係数）
   level: ua
   prerequisites: [cn.localization, na.peripheral-nerve, na.chemical-synapse]
+- id: cn.seizure-types
+  title: てんかん発作の分類と発作頻度のゆらぎ
+  level: ua
+  prerequisites: [cn.localization, na.ei-balance, math.probability]
+- id: cn.epilepsy-eeg
+  title: てんかんの脳波と発作の自動検出
+  level: ua
+  prerequisites: [cn.seizure-types, na.eeg-origin]
+- id: cn.epilepsy-surgery
+  title: てんかんの外科治療と神経刺激
+  level: ua
+  prerequisites: [cn.epilepsy-eeg]
