@@ -80,3 +80,37 @@
   levels: [gr]
   notes: 相互作用のない源の体積伝導によるコヒーレンシーは実数になるので、虚部が真の相互作用の指標になることを示した。sp 8 章の照合先。
   bib_checked: true
+- id: ref.pfurtscheller-lopesdasilva-1999
+  kind: paper
+  title: "Event-related EEG/MEG synchronization and desynchronization: basic principles"
+  authors: [G. Pfurtscheller, F. H. Lopes da Silva]
+  publisher: "Clinical Neurophysiology 110(11): 1842–1857"
+  year: 1999
+  url: https://doi.org/10.1016/S1388-2457(99)00141-8
+  fields: [sp, ne]
+  levels: [ua, gr]
+  notes: 事象関連脱同期（ERD）・同期（ERS）を、周波数帯域ごとの帯域パワーの変化として定量化する基本原理。sp 9 章の照合先。
+  bib_checked: true
+- id: ref.quiroga-2004
+  kind: paper
+  title: Unsupervised spike detection and sorting with wavelets and superparamagnetic clustering
+  authors: [R. Quian Quiroga, Z. Nadasdy, Y. Ben-Shaul]
+  publisher: "Neural Computation 16(8): 1661–1687"
+  year: 2004
+  url: https://doi.org/10.1162/089976604774201631
+  fields: [sp]
+  levels: [gr]
+  access: Caltech のリポジトリで本文が公開されている
+  notes: スパイク検出の閾値の改良（雑音の中央値に基づく推定）と、ウェーブレット特徴＋クラスタリングによる自動分類。sp 9 章の照合先。
+  bib_checked: true
+- id: ref.ramoser-2000
+  kind: paper
+  title: Optimal spatial filtering of single trial EEG during imagined hand movement
+  authors: [Herbert Ramoser, Johannes Müller-Gerking, Gert Pfurtscheller]
+  publisher: "IEEE Transactions on Rehabilitation Engineering 8(4): 441–446"
+  year: 2000
+  url: https://doi.org/10.1109/86.895946
+  fields: [sp, ne]
+  levels: [gr]
+  notes: 左右の手の運動想像の脳波を共通空間パターン（CSP）で分類した。sp 9 章の照合先。
+  bib_checked: true

@@ -95,3 +95,15 @@
   title: Granger 因果
   level: gr
   prerequisites: [sp.ar-model]
+- id: sp.band-power
+  title: 帯域パワーと ERD/ERS
+  level: gr
+  prerequisites: [sp.psd, sp.wavelet-transform]
+- id: sp.spike-sorting
+  title: スパイク検出と分類
+  level: gr
+  prerequisites: [sp.fir]
+- id: sp.csp
+  title: 共通空間パターン
+  level: gr
+  prerequisites: [sp.band-power, math.linear-algebra]
