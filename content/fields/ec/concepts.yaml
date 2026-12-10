@@ -67,3 +67,15 @@
   title: 電力と雑音のトレードオフ
   level: gr
   prerequisites: [ec.weak-inversion-design, ec.chopper]
+- id: ec.modulation
+  title: デジタル変調と誤り率
+  level: ua
+  prerequisites: [math.probability, sp.fourier-transform]
+- id: ec.wireless-power
+  title: 共振結合による無線電力伝送
+  level: ua
+  prerequisites: [phys.circuits, ec.frequency-response]
+- id: ec.link-budget
+  title: 通信帯域と回線設計
+  level: ua
+  prerequisites: [ec.modulation, sp.channel-capacity]

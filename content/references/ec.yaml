@@ -102,3 +102,12 @@
   levels: [gr]
   notes: 低い電源電圧の神経信号取得回路。電源電圧を含めた効率の指標（PEF）が使われている。ec 6 章の照合先。
   bib_checked: false
+- id: ref.proakis
+  kind: textbook
+  title: Digital Communications
+  authors: [John G. Proakis, Masoud Salehi]
+  publisher: McGraw-Hill
+  fields: [ec]
+  levels: [ua, gr]
+  notes: 変調方式と誤り率、通信路容量の標準的な教科書。ec 7 章の照合先。
+  bib_checked: false
