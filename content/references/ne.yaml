@@ -10,3 +10,25 @@
   levels: [gr]
   notes: 細胞外電位（スパイク・LFP・ECoG・EEG）の発生源と、記録手法ごとに何が見えるかの総説。ne 1 章の照合先。
   bib_checked: false
+- id: ref.cogan-2008
+  kind: paper
+  title: Neural stimulation and recording electrodes
+  authors: [Stuart F. Cogan]
+  publisher: "Annual Review of Biomedical Engineering 10: 275–309"
+  year: 2008
+  url: https://doi.org/10.1146/annurev.bioeng.10.061807.160518
+  fields: [ne, mat]
+  levels: [gr]
+  notes: 電極材料、界面の電気化学、記録と刺激の電極の特性の総説。ne 2・5 章の照合先。
+  bib_checked: false
+- id: ref.merrill-2005
+  kind: paper
+  title: "Electrical stimulation of excitable tissue: design of efficacious and safe protocols"
+  authors: [Daniel R. Merrill, Marom Bikson, John G. R. Jefferys]
+  publisher: "Journal of Neuroscience Methods 141: 171–198"
+  year: 2005
+  url: https://doi.org/10.1016/j.jneumeth.2004.10.020
+  fields: [ne]
+  levels: [gr]
+  notes: 電気刺激の原理、電荷注入の機構、安全な刺激の設計の総説。ne 2・5 章の照合先。
+  bib_checked: false

@@ -11,3 +11,15 @@
   title: 空間分解能・帯域・侵襲性・データ量の兼ね合い
   level: ua
   prerequisites: [ne.recording-modalities, sp.sampling]
+- id: ne.electrode-equivalent-circuit
+  title: 電極—組織界面の等価回路
+  level: ua
+  prerequisites: [ne.volume-conduction, phys.circuits]
+- id: ne.impedance-spectroscopy
+  title: インピーダンス分光と定位相要素
+  level: ua
+  prerequisites: [ne.electrode-equivalent-circuit, sp.fourier-transform]
+- id: ne.electrode-noise
+  title: 電極の熱雑音と入力インピーダンスによる分圧
+  level: ua
+  prerequisites: [ne.electrode-equivalent-circuit, phys.boltzmann]
