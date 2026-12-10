@@ -23,3 +23,15 @@
   title: 標本化定理とエイリアシング
   level: ub
   prerequisites: [sp.fourier-transform]
+- id: sp.dft-fft
+  title: DFT と FFT
+  level: ua
+  prerequisites: [sp.sampling]
+- id: sp.window
+  title: 窓関数とスペクトルの漏れ
+  level: ua
+  prerequisites: [sp.dft-fft]
+- id: sp.psd
+  title: パワースペクトル密度の推定
+  level: ua
+  prerequisites: [sp.window, math.probability]
