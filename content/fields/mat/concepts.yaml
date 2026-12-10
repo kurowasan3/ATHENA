@@ -55,3 +55,11 @@
   title: 炎症の経過（急性と慢性）
   level: gr
   prerequisites: [mat.foreign-body-reaction, mat.mechanical-mismatch]
+- id: mat.surface-modification
+  title: 表面改質（粗面化・多孔質化と細孔の電気化学）
+  level: gr
+  prerequisites: [mat.conducting-polymers, mat.glial-scar]
+- id: mat.bioactive-coating
+  title: 生体活性コーティングと薬物の放出
+  level: gr
+  prerequisites: [mat.inflammation, math.diffusion-pde]

@@ -99,3 +99,23 @@
   levels: [gr]
   notes: 血液脳関門の破綻が続くことと、皮質内電極の性能の関係。mat 5 章の照合先。
   bib_checked: false
+- id: ref.de-levie-1963
+  kind: paper
+  title: On porous electrodes in electrolyte solutions — I. Capacitance effects
+  authors: [Robert de Levie]
+  publisher: "Electrochimica Acta 8(10): 751–780"
+  year: 1963
+  url: https://doi.org/10.1016/0013-4686(63)80042-0
+  fields: [mat]
+  levels: [gr]
+  notes: 多孔質の電極の細孔を伝送線として扱うモデル。mat 6 章の照合先。
+  bib_checked: false
+- id: ref.crank-diffusion
+  kind: textbook
+  title: The Mathematics of Diffusion
+  authors: [John Crank]
+  publisher: Oxford University Press
+  fields: [mat]
+  levels: [gr]
+  notes: 拡散方程式の解（膜からの放出の級数解など）。mat 6 章の照合先。
+  bib_checked: false
