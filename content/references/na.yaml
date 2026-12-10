@@ -21,3 +21,14 @@
   levels: [gr]
   notes: キネシンによる細胞内輸送の総説。na 1 章の照合先。
   bib_checked: false
+- id: ref.rushton-1951
+  kind: paper
+  title: A theory of the effects of fibre size in medullated nerve
+  authors: [W. A. H. Rushton]
+  publisher: "Journal of Physiology 115(1): 101–122"
+  year: 1951
+  url: https://doi.org/10.1113/jphysiol.1951.sp004655
+  fields: [na, mn]
+  levels: [gr]
+  notes: 有髄線維の伝導速度が直径に比例することの理論。na 2 章の照合先。
+  bib_checked: false

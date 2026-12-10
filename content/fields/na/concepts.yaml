@@ -11,3 +11,15 @@
   title: 軸索輸送
   level: ub
   prerequisites: [na.neuron-morphology, chem.diffusion]
+- id: na.resting-potential-channels
+  title: 静止膜電位とイオンチャネルの生理
+  level: ub
+  prerequisites: [na.neuron-morphology, mn.ghk]
+- id: na.conduction
+  title: 活動電位の伝導と軸索の太さ
+  level: ub
+  prerequisites: [na.resting-potential-channels, mn.cable-equation]
+- id: na.myelin-saltatory
+  title: 髄鞘と跳躍伝導
+  level: ub
+  prerequisites: [na.conduction, na.glia]
