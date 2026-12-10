@@ -1,0 +1,13 @@
+# 材料科学・生体材料の概念と前提関係。
+- id: mat.electrode-reaction
+  title: 電極反応（ネルンストの式・ファラデーの法則）
+  level: ub
+  prerequisites: [phys.boltzmann, chem.diffusion]
+- id: mat.double-layer
+  title: 電気二重層（ヘルムホルツ層・拡散層）
+  level: ub
+  prerequisites: [mat.electrode-reaction, phys.electrostatics]
+- id: mat.faradaic
+  title: ファラデー過程と非ファラデー過程（バトラー—ボルマーの式）
+  level: ub
+  prerequisites: [mat.electrode-reaction]
