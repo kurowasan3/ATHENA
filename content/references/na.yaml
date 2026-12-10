@@ -109,3 +109,47 @@
   levels: [ua, gr]
   notes: 速い過程と遅い過程の 2 状態モデル（自発的回復、セービング）。na 7 章の照合先。
   bib_checked: false
+- id: ref.bliss-lomo-1973
+  kind: paper
+  title: Long-lasting potentiation of synaptic transmission in the dentate area of the anaesthetized rabbit following stimulation of the perforant path
+  authors: [T. V. P. Bliss, T. Lømo]
+  publisher: "The Journal of Physiology 232(2): 331–356"
+  year: 1973
+  url: https://doi.org/10.1113/jphysiol.1973.sp010273
+  fields: [na]
+  levels: [gr]
+  notes: 海馬の長期増強（LTP）の最初の報告。na 8 章の照合先。
+  bib_checked: false
+- id: ref.bi-poo-1998
+  kind: paper
+  title: "Synaptic modifications in cultured hippocampal neurons: dependence on spike timing, synaptic strength, and postsynaptic cell type"
+  authors: [Guo-qiang Bi, Mu-ming Poo]
+  publisher: "The Journal of Neuroscience 18(24): 10464–10472"
+  year: 1998
+  url: https://doi.org/10.1523/JNEUROSCI.18-24-10464.1998
+  fields: [na, mn]
+  levels: [gr]
+  notes: スパイクのタイミングに依存する可塑性（STDP）の窓。na 8 章の照合先。
+  bib_checked: false
+- id: ref.bcm-1982
+  kind: paper
+  title: "Theory for the development of neuron selectivity: orientation specificity and binocular interaction in visual cortex"
+  authors: [Elie L. Bienenstock, Leon N. Cooper, Paul W. Munro]
+  publisher: "The Journal of Neuroscience 2(1): 32–48"
+  year: 1982
+  url: https://doi.org/10.1523/JNEUROSCI.02-01-00032.1982
+  fields: [na, mn]
+  levels: [gr]
+  notes: 滑る閾値をもつ可塑性の規則（BCM 則）。na 8 章の照合先。
+  bib_checked: false
+- id: ref.miller-mackay-1994
+  kind: paper
+  title: The role of constraints in Hebbian learning
+  authors: [Kenneth D. Miller, David J. C. MacKay]
+  publisher: "Neural Computation 6(1): 100–126"
+  year: 1994
+  url: https://doi.org/10.1162/neco.1994.6.1.100
+  fields: [na, mn]
+  levels: [gr]
+  notes: ヘブ則の正規化（減算型と乗算型）と、それが生む競合。na 8 章の照合先。
+  bib_checked: false

@@ -83,3 +83,15 @@
   title: 運動学習における小脳と基底核の役割
   level: ua
   prerequisites: [na.basal-ganglia-thalamus, na.cerebellum-brainstem]
+- id: na.ltp
+  title: 長期増強（NMDA 受容体と STDP）
+  level: gr
+  prerequisites: [na.electrical-synapse-receptors, mn.synapse-model]
+- id: na.ltd-bcm
+  title: 長期抑圧とカルシウム仮説・BCM 則
+  level: gr
+  prerequisites: [na.ltp]
+- id: na.cortical-reorganization
+  title: 皮質の再編成とヘブ則の競合
+  level: gr
+  prerequisites: [na.ltd-bcm, na.somatosensory, math.linear-algebra]
