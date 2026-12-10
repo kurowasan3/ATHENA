@@ -47,3 +47,15 @@
   title: 多チャネルの読み出しと時分割多重
   level: gr
   prerequisites: [ne.band-design, ne.multichannel-electrode]
+- id: ne.stimulation-principle
+  title: 電気刺激の原理（活性化関数・強さ—時間曲線）
+  level: gr
+  prerequisites: [ne.volume-conduction, mn.cable-equation]
+- id: ne.charge-injection
+  title: 電荷注入と安全限界
+  level: gr
+  prerequisites: [ne.electrode-equivalent-circuit, ne.stimulation-principle]
+- id: ne.stimulation-waveform
+  title: 刺激波形（二相性・電荷の均衡）
+  level: gr
+  prerequisites: [ne.charge-injection]

@@ -76,3 +76,25 @@
   levels: [gr]
   notes: 容量結合と疑似抵抗による神経記録用の低雑音・低消費電力の増幅器。ne 4 章の照合先。
   bib_checked: false
+- id: ref.shannon-1992
+  kind: paper
+  title: A model of safe levels for electrical stimulation
+  authors: [Robert V. Shannon]
+  publisher: "IEEE Transactions on Biomedical Engineering 39(4): 424–426"
+  year: 1992
+  url: https://doi.org/10.1109/10.126616
+  fields: [ne]
+  levels: [gr]
+  notes: 電荷と電荷密度による刺激の安全限界の経験式（シャノンの式）。ne 5 章の照合先。
+  bib_checked: false
+- id: ref.rattay-1989
+  kind: paper
+  title: Analysis of models for extracellular fiber stimulation
+  authors: [Frank Rattay]
+  publisher: "IEEE Transactions on Biomedical Engineering 36(7): 676–682"
+  year: 1989
+  url: https://doi.org/10.1109/10.32099
+  fields: [ne, mn]
+  levels: [gr]
+  notes: 細胞外刺激での活性化関数（電位の 2 階微分）の解析。ne 5 章の照合先。
+  bib_checked: false
