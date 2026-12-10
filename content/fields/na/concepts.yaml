@@ -59,3 +59,15 @@
   title: 末梢神経の構造と神経伝導検査
   level: ub
   prerequisites: [na.myelin-saltatory]
+- id: na.somatosensory
+  title: 感覚の符号化と体性感覚の経路
+  level: ua
+  prerequisites: [na.spinal-cord, na.cerebral-cortex]
+- id: na.visual-system
+  title: 視覚系（網膜の受容野と視覚経路）
+  level: ua
+  prerequisites: [na.somatosensory]
+- id: na.auditory-system
+  title: 聴覚系（蝸牛の周波数地図と音源定位）
+  level: ua
+  prerequisites: [na.somatosensory]
