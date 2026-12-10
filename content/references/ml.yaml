@@ -155,3 +155,25 @@
   levels: [gr]
   notes: 勾配のクリッピングを提案し、勾配消失・爆発を力学系の観点から論じた論文。ml 6 章の照合先。
   bib_checked: false
+- id: ref.vaswani-2017
+  kind: paper
+  title: Attention is all you need
+  authors: [Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin]
+  publisher: Advances in Neural Information Processing Systems 30 (NeurIPS 2017)
+  year: 2017
+  url: https://arxiv.org/abs/1706.03762
+  fields: [ml]
+  levels: [gr]
+  notes: Transformer を提案した論文（スケール付き内積注意、多頭注意、正弦波の位置符号化）。ml 7 章の照合先。
+  bib_checked: false
+- id: ref.bahdanau-2015
+  kind: paper
+  title: Neural machine translation by jointly learning to align and translate
+  authors: [Dzmitry Bahdanau, Kyunghyun Cho, Yoshua Bengio]
+  publisher: ICLR 2015
+  year: 2015
+  url: https://arxiv.org/abs/1409.0473
+  fields: [ml]
+  levels: [gr]
+  notes: RNN の翻訳モデルに注意機構を導入した論文。ml 7 章の照合先。
+  bib_checked: false

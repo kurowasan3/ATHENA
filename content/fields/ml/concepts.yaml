@@ -67,3 +67,15 @@
   title: ゲート付き RNN（LSTM・GRU）
   level: gr
   prerequisites: [ml.vanishing-gradient]
+- id: ml.attention
+  title: 注意機構（スケール付き内積注意・自己注意・多頭注意）
+  level: gr
+  prerequisites: [ml.mlp, ml.optimizers]
+- id: ml.positional-encoding
+  title: 位置符号化
+  level: gr
+  prerequisites: [ml.attention, sp.fourier-series]
+- id: ml.transformer-sequence
+  title: Transformer による系列モデリング（因果マスク・計算量）
+  level: gr
+  prerequisites: [ml.attention, ml.positional-encoding, ml.gated-rnn]
