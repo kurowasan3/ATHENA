@@ -221,3 +221,37 @@
   levels: [gr]
   notes: 画像の大部分を隠して復元するマスク自己符号化器。ml 8 章の照合先。
   bib_checked: false
+- id: ref.kalman-1960
+  kind: paper
+  title: A new approach to linear filtering and prediction problems
+  authors: [Rudolf E. Kálmán]
+  publisher: "Journal of Basic Engineering 82(1): 35–45"
+  year: 1960
+  url: https://doi.org/10.1115/1.3662552
+  fields: [ml, sp]
+  levels: [gr]
+  notes: カルマンフィルタを導入した論文。ml 9 章・11 章の照合先。
+  bib_checked: false
+- id: ref.fpp3
+  kind: textbook
+  title: "Forecasting: Principles and Practice (3rd ed.)"
+  authors: [Rob J. Hyndman, George Athanasopoulos]
+  publisher: OTexts
+  year: 2021
+  url: https://otexts.com/fpp3/
+  fields: [ml]
+  levels: [ua, gr]
+  access: 著者のサイトで全文が無料公開されている
+  notes: 時系列予測の入門書。持続予測などの基準、予測の評価、時系列の交差検証。ml 9 章の照合先。
+  bib_checked: false
+- id: ref.gu-2022-s4
+  kind: paper
+  title: Efficiently modeling long sequences with structured state spaces
+  authors: [Albert Gu, Karan Goel, Christopher Ré]
+  publisher: ICLR 2022
+  year: 2022
+  url: https://arxiv.org/abs/2111.00396
+  fields: [ml]
+  levels: [rs]
+  notes: 線形の状態空間モデルを深層学習の層として使う S4。ml 9 章の照合先。
+  bib_checked: false

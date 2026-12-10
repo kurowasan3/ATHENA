@@ -91,3 +91,15 @@
   title: 事前学習と転移学習
   level: gr
   prerequisites: [ml.contrastive-learning, ml.masked-prediction]
+- id: ml.state-space-model
+  title: 状態空間モデルとカルマンフィルタ
+  level: gr
+  prerequisites: [math.probability, sp.ar-model]
+- id: ml.deep-forecasting
+  title: 深層時系列モデルと多段予測
+  level: gr
+  prerequisites: [ml.gated-rnn, ml.state-space-model]
+- id: ml.forecast-evaluation
+  title: 時系列予測の評価（基準・時系列の交差検証）
+  level: gr
+  prerequisites: [ml.regularization]
