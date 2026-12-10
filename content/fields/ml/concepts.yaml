@@ -11,3 +11,15 @@
   title: ロジスティック回帰と最尤推定
   level: ub
   prerequisites: [ml.least-squares]
+- id: ml.max-margin
+  title: マージン最大化とヒンジ損失
+  level: ua
+  prerequisites: [ml.logistic-regression, ml.regularization]
+- id: ml.svm-dual
+  title: SVM の双対問題とサポートベクター
+  level: ua
+  prerequisites: [ml.max-margin]
+- id: ml.kernel-method
+  title: カーネル法
+  level: ua
+  prerequisites: [ml.svm-dual]
