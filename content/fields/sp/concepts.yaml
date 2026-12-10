@@ -47,3 +47,15 @@
   title: フィルタの位相特性と双一次変換
   level: ua
   prerequisites: [sp.iir]
+- id: sp.line-noise
+  title: 電源ノイズの除去
+  level: ua
+  prerequisites: [sp.iir]
+- id: sp.ica
+  title: 独立成分分析によるアーチファクト除去
+  level: ua
+  prerequisites: [math.linear-algebra, math.probability]
+- id: sp.referencing
+  title: 参照電極と再参照
+  level: ua
+  prerequisites: [sp.lti]

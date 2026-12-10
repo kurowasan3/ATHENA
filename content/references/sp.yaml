@@ -23,3 +23,27 @@
   access: 全章の PDF が無料でダウンロードできる
   notes: 線形システム・畳み込み・フィルタを、式を抑えめに実例で説明する入門書。sp 1〜4 章の照合先。
   bib_checked: true
+- id: ref.hyvarinen-oja-2000
+  kind: paper
+  title: "Independent component analysis: algorithms and applications"
+  authors: [Aapo Hyvärinen, Erkki Oja]
+  publisher: "Neural Networks 13(4–5): 411–430"
+  year: 2000
+  url: https://doi.org/10.1016/S0893-6080(00)00026-5
+  fields: [sp]
+  levels: [ua, gr]
+  access: 著者のサイトで原稿が公開されている
+  notes: ICA の定義、非ガウス性による推定、FastICA。sp 5 章の照合先。
+  bib_checked: true
+- id: ref.jung-2000-ica
+  kind: paper
+  title: Removing electroencephalographic artifacts by blind source separation
+  authors: [Tzyy-Ping Jung, Scott Makeig, Colin Humphries, Te-Won Lee, Martin J. McKeown, Vicente Iragui, Terrence J. Sejnowski]
+  publisher: "Psychophysiology 37(2): 163–178"
+  year: 2000
+  url: https://doi.org/10.1111/1469-8986.3720163
+  fields: [sp, ne]
+  levels: [ua, gr]
+  access: 著者のサイトで PDF が公開されている
+  notes: 脳波の瞬目・眼球運動・筋電・電源ノイズなどを ICA で分離して除去する方法を提案した。sp 5 章の照合先。
+  bib_checked: true
