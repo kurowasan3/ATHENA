@@ -23,3 +23,15 @@
   title: カーネル法
   level: ua
   prerequisites: [ml.svm-dual]
+- id: ml.decision-tree
+  title: 決定木
+  level: ua
+  prerequisites: [ml.regularization]
+- id: ml.random-forest
+  title: バギングとランダムフォレスト
+  level: ua
+  prerequisites: [ml.decision-tree]
+- id: ml.gradient-boosting
+  title: 勾配ブースティング
+  level: ua
+  prerequisites: [ml.decision-tree]

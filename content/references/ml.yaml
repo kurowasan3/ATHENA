@@ -34,3 +34,25 @@
   levels: [gr]
   notes: ソフトマージンの SVM を導入した論文。ml 2 章の照合先。
   bib_checked: false
+- id: ref.breiman-2001
+  kind: paper
+  title: Random forests
+  authors: [Leo Breiman]
+  publisher: "Machine Learning 45(1): 5–32"
+  year: 2001
+  url: https://doi.org/10.1023/A:1010933404324
+  fields: [ml]
+  levels: [gr]
+  notes: ランダムフォレストを導入した論文。ml 3 章の照合先。
+  bib_checked: false
+- id: ref.friedman-2001
+  kind: paper
+  title: "Greedy function approximation: A gradient boosting machine"
+  authors: [Jerome H. Friedman]
+  publisher: "Annals of Statistics 29(5): 1189–1232"
+  year: 2001
+  url: https://doi.org/10.1214/aos/1013203451
+  fields: [ml]
+  levels: [gr]
+  notes: 勾配ブースティングを損失の関数空間での勾配降下として定式化した論文。ml 3 章の照合先。
+  bib_checked: false
