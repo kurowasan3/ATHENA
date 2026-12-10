@@ -95,3 +95,15 @@
   title: 皮質の再編成とヘブ則の競合
   level: gr
   prerequisites: [na.ltd-bcm, na.somatosensory, math.linear-algebra]
+- id: na.cortical-layers
+  title: 大脳皮質の層構造と電流源密度
+  level: gr
+  prerequisites: [na.cerebral-cortex, na.neuron-morphology]
+- id: na.ei-balance
+  title: 皮質回路の興奮・抑制バランスと振動
+  level: gr
+  prerequisites: [na.cortical-layers, mn.ei-circuit]
+- id: na.eeg-origin
+  title: 脳波の起源と周波数帯
+  level: gr
+  prerequisites: [na.cortical-layers, na.ei-balance]
