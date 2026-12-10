@@ -91,3 +91,11 @@
   title: 臨床試験の設計（相・無作為化・標本の大きさ）
   level: gr
   prerequisites: [cn.research-ethics, math.probability]
+- id: cn.neuroprosthetics
+  title: 神経補綴の全体像
+  level: rs
+  prerequisites: [cn.sci-recovery, cn.dbs, na.auditory-system, na.visual-system]
+- id: cn.clinical-needs
+  title: 未充足の臨床ニーズと技術の評価
+  level: rs
+  prerequisites: [cn.neuroprosthetics, cn.clinical-trials]
