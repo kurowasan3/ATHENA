@@ -59,3 +59,11 @@
   title: チョッパ安定化
   level: gr
   prerequisites: [ec.flicker-noise-design, sp.fourier-transform]
+- id: ec.weak-inversion-design
+  title: 弱反転領域での設計（反転係数・速さと電流）
+  level: gr
+  prerequisites: [ec.amplifier-thermal-noise]
+- id: ec.power-noise-tradeoff
+  title: 電力と雑音のトレードオフ
+  level: gr
+  prerequisites: [ec.weak-inversion-design, ec.chopper]

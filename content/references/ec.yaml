@@ -80,3 +80,25 @@
   levels: [gr]
   notes: 神経の電場電位を長期に測るためのチョッパ安定化増幅器。ec 5 章の照合先。
   bib_checked: false
+- id: ref.ekv-1995
+  kind: paper
+  title: An analytical MOS transistor model valid in all regions of operation and dedicated to low-voltage and low-current applications
+  authors: [Christian C. Enz, François Krummenacher, Eric A. Vittoz]
+  publisher: "Analog Integrated Circuits and Signal Processing 8: 83–114"
+  year: 1995
+  url: https://doi.org/10.1007/BF01239381
+  fields: [ec]
+  levels: [gr]
+  notes: 弱反転から強反転までを 1 つの式で表す MOSFET のモデル（EKV モデル）。ec 6 章の照合先。
+  bib_checked: false
+- id: ref.muller-2012
+  kind: paper
+  title: A 0.013 mm², 5 µW, DC-coupled neural signal acquisition IC with 0.5 V supply
+  authors: [Rikky Muller, Simone Gambini, Jan M. Rabaey]
+  publisher: "IEEE Journal of Solid-State Circuits 47(1): 232–243"
+  year: 2012
+  url: https://doi.org/10.1109/JSSC.2011.2163552
+  fields: [ec, ne]
+  levels: [gr]
+  notes: 低い電源電圧の神経信号取得回路。電源電圧を含めた効率の指標（PEF）が使われている。ec 6 章の照合先。
+  bib_checked: false
