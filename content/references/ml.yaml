@@ -111,3 +111,47 @@
   levels: [gr]
   notes: 脳波の BCI のための小さな CNN（時間方向の畳み込み＋電極方向の畳み込み）。ml 5 章の照合先。
   bib_checked: false
+- id: ref.hochreiter-1997
+  kind: paper
+  title: Long short-term memory
+  authors: [Sepp Hochreiter, Jürgen Schmidhuber]
+  publisher: "Neural Computation 9(8): 1735–1780"
+  year: 1997
+  url: https://doi.org/10.1162/neco.1997.9.8.1735
+  fields: [ml]
+  levels: [gr]
+  notes: LSTM を提案した論文（忘却ゲートは後の改良で加わった）。ml 6 章の照合先。
+  bib_checked: false
+- id: ref.cho-2014
+  kind: paper
+  title: Learning phrase representations using RNN encoder–decoder for statistical machine translation
+  authors: [Kyunghyun Cho, Bart van Merriënboer, Caglar Gulcehre, Dzmitry Bahdanau, Fethi Bougares, Holger Schwenk, Yoshua Bengio]
+  publisher: Proceedings of EMNLP 2014
+  year: 2014
+  url: https://arxiv.org/abs/1406.1078
+  fields: [ml]
+  levels: [gr]
+  notes: GRU（ゲート付き再帰ユニット）を導入した論文。ml 6 章の照合先。
+  bib_checked: false
+- id: ref.bengio-1994
+  kind: paper
+  title: Learning long-term dependencies with gradient descent is difficult
+  authors: [Yoshua Bengio, Patrice Simard, Paolo Frasconi]
+  publisher: "IEEE Transactions on Neural Networks 5(2): 157–166"
+  year: 1994
+  url: https://doi.org/10.1109/72.279181
+  fields: [ml]
+  levels: [gr]
+  notes: RNN の勾配消失・爆発を分析した論文。ml 6 章の照合先。
+  bib_checked: false
+- id: ref.pascanu-2013
+  kind: paper
+  title: On the difficulty of training recurrent neural networks
+  authors: [Razvan Pascanu, Tomas Mikolov, Yoshua Bengio]
+  publisher: Proceedings of ICML 2013
+  year: 2013
+  url: https://arxiv.org/abs/1211.5063
+  fields: [ml]
+  levels: [gr]
+  notes: 勾配のクリッピングを提案し、勾配消失・爆発を力学系の観点から論じた論文。ml 6 章の照合先。
+  bib_checked: false

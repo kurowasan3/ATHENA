@@ -55,3 +55,15 @@
   title: 時系列のための 1 次元 CNN
   level: ua
   prerequisites: [ml.convolution-layer, ml.optimizers]
+- id: ml.rnn-basics
+  title: 再帰型ネットワークと時間方向の逆伝播
+  level: gr
+  prerequisites: [ml.backprop, sp.iir]
+- id: ml.vanishing-gradient
+  title: 勾配消失と勾配爆発
+  level: gr
+  prerequisites: [ml.rnn-basics]
+- id: ml.gated-rnn
+  title: ゲート付き RNN（LSTM・GRU）
+  level: gr
+  prerequisites: [ml.vanishing-gradient]
