@@ -1,0 +1,13 @@
+# 電子工学・制御工学の概念と前提関係。
+- id: ec.pn-junction
+  title: pn 接合とダイオード
+  level: ub
+  prerequisites: [phys.electrostatics, phys.boltzmann]
+- id: ec.mosfet
+  title: MOSFET（強反転・弱反転、相互コンダクタンス）
+  level: ub
+  prerequisites: [ec.pn-junction]
+- id: ec.noise-physics
+  title: 雑音の物理（熱雑音・ショット雑音・1/f 雑音・kT/C）
+  level: ub
+  prerequisites: [phys.boltzmann, sp.psd]

@@ -1,0 +1,11 @@
+# 電子工学・制御工学（ec）の文献。
+- id: ref.sze-ng
+  kind: textbook
+  title: Physics of Semiconductor Devices (3rd ed.)
+  authors: [Simon M. Sze, Kwok K. Ng]
+  publisher: Wiley
+  year: 2007
+  fields: [ec]
+  levels: [ua, gr]
+  notes: pn 接合・MOSFET の物理の標準的な教科書。ec 1 章の照合先。
+  bib_checked: false
