@@ -22,14 +22,16 @@ problems: []
 papers: []
 simulations: [sim.hh]
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_reduced.py::test_trace_determinant_classification
     - checks/mn/test_reduced.py::test_fhn_rest_is_stable_focus
     - checks/mn/test_reduced.py::test_fhn_hopf_currents
     - checks/mn/test_reduced.py::test_fhn_quasi_threshold
     - checks/test_code_blocks.py::test_lecture_code_blocks_run
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/mn-ch05.md）。
 authoring:
   by: ai-assisted
 ---

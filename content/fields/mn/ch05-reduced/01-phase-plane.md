@@ -22,12 +22,14 @@ problems: []
 papers: []
 simulations: []
 verification:
-  level: L0
+  level: L1
+  checked_on: 2026-12-10
+  reviewed_by: reviewer
   checks:
     - checks/mn/test_reduced.py::test_fhn_nullclines_and_unique_fixed_point
     - checks/mn/test_reduced.py::test_fhn_flow_directions
     - checks/test_code_blocks.py::test_lecture_code_blocks_run
-  notes: AI の補助で執筆。自動検算は通過しているが、人による通読が済むまで L0。
+  notes: AI の補助で執筆。自動検算を通過し、2026-12-10 に通読担当が通読した（docs/reviews/mn-ch05.md）。
 authoring:
   by: ai-assisted
 ---
