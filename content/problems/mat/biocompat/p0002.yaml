@@ -1,0 +1,32 @@
+id: p.mat.biocompat.0002
+type: calculation
+difficulty: 1
+level: ua
+concepts: [mat.mechanical-mismatch]
+statement: |
+  シリコン（170 GPa）と脳（1 kPa）のヤング率の比は、何桁か（常用対数で答えよ）。
+answer:
+  kind: numeric
+  value: 8.23
+  tolerance: 0.01
+  accept: ["8.230", "log10(170e9/1e3)"]
+  reject: ["6", "11.2", "5.23"]
+solution: |
+  
+
+  $$
+  \log_{10}\frac{1.7\times 10^{11}}{10^3} = 8.23.
+  $$
+
+  約 8 桁の違いで、ポリイミド（2.5 GPa）でもまだ 6 桁、シリコーン（1 MPa）で 3 桁違う。
+lectures: [mat.biocompat.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

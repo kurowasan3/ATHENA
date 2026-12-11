@@ -1,0 +1,34 @@
+id: p.mat.corrosion.0001
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mat.corrosion-mechanism]
+statement: |
+  白金（原子量 195.08、密度 21.45 g/cm³、2 電子で溶ける）が 0.2 µA/cm² で溶け続けると、1 年に何 µm 薄くなるか（$F = 96485$ C/mol、1 年 = $3.156\times 10^7$ s）。
+answer:
+  kind: numeric
+  value: 2.975
+  tolerance: 0.005
+  unit: "µm"
+  accept: ["2.97", "0.2e-6*195.08/(2*96485*21.45)*3.156e7*1e4"]
+  reject: ["5.95", "14.9", "0.000297"]
+solution: |
+  $$
+  \begin{aligned}
+  \frac{iM}{nF\rho} &= \frac{0.2\times 10^{-6}\times 195.08}{2\times 96485\times 21.45}\\
+  &= 9.43\times 10^{-12}\ \text{cm/s},
+  \end{aligned}
+  $$
+
+  1 年で $2.98\times 10^{-4}$ cm $= 2.98$ µm。薄い電極の膜（数百 nm）なら 1 か月ほどで失われる計算になる。$n = 1$ とすると 2 倍。
+lectures: [mat.corrosion.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

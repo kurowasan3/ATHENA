@@ -17,7 +17,7 @@ resume: |
   - 炭素材料：炭素繊維、グラフェン、カーボンナノチューブ、ホウ素を加えたダイヤモンドなど。広い電位窓、高い表面積、柔軟性などを使い分ける。
   - 高速掃引 CV（FSCV）：数百 V/s で電位を振り、ドーパミンなどの酸化・還元の電流を測る。
   - 直径 7 µm・長さ 100 µm の炭素繊維（2.2×10⁻⁵ cm²、0.44 nF）を 400 V/s で振ると、二重層の充電電流だけで 176 nA。神経伝達物質の信号（nA 程度とされる）よりずっと大きいので、背景を差し引いて測る。
-problems: []
+problems: [p.mat.electrodes.0003]
 papers:
   - doi: "10.1373/49.10.1763"
     citation: "Robinson DL, Venton BJ, Heien MLAV, Wightman RM. Detecting subsecond dopamine release with fast-scan cyclic voltammetry in vivo. Clinical Chemistry 49: 1763–1773 (2003)."

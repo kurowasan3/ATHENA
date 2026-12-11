@@ -1,0 +1,27 @@
+id: p.mat.electrochem.0002
+type: calculation
+difficulty: 1
+level: ua
+concepts: [mat.electrode-reaction]
+statement: |
+  1 回の刺激パルスで 50 nC の電荷がすべてファラデー反応に使われた。反応した電子の物質量を pmol で求めよ（$F = 96485$ C/mol）。
+answer:
+  kind: numeric
+  value: 0.5182
+  tolerance: 0.0005
+  unit: "pmol"
+  accept: ["0.518", "50e-9/96485*1e12"]
+  reject: ["518.2", "0.2591", "5.18"]
+solution: |
+  $50\times 10^{-9}/96485 = 5.18\times 10^{-13}$ mol $= 0.518$ pmol。100 Hz で 1 時間続けると $3.6\times 10^5$ パルスで 0.19 µmol になり、不可逆な反応なら電極や周りの組織に生成物がたまる。
+lectures: [mat.electrochem.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

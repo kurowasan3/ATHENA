@@ -1,0 +1,27 @@
+id: p.mat.surface.0002
+type: calculation
+difficulty: 1
+level: ua
+concepts: [mat.bioactive-coating]
+statement: |
+  厚さ 20 µm の薬を含む膜（拡散係数 $10^{-16}$ m²/s）からの放出の時間の目安 $L^2/D$ を日で求めよ。
+answer:
+  kind: numeric
+  value: 46.3
+  tolerance: 0.05
+  unit: "日"
+  accept: ["46.30", "(20e-6)^2/1e-16/86400"]
+  reject: ["11.6", "4000000", "185.2"]
+solution: |
+  $(2\times 10^{-5})^2/10^{-16} = 4\times 10^6$ s $= 46.3$ 日。講義の 10 µm（11.6 日）の 4 倍で、厚さの 2 乗に比例する。慢性の炎症は何か月も続くので、膜を厚くしてもまだ短い。
+lectures: [mat.surface.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

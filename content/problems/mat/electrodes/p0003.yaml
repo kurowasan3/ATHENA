@@ -1,0 +1,27 @@
+id: p.mat.electrodes.0003
+type: calculation
+difficulty: 1
+level: ua
+concepts: [mat.carbon-electrodes]
+statement: |
+  二重層容量 0.3 nF の炭素繊維電極に、300 V/s の三角波を加える。二重層の充電電流 $C\,dV/dt$ を nA で求めよ。
+answer:
+  kind: numeric
+  value: 90
+  tolerance: 0.1
+  unit: "nA"
+  accept: ["90.0", "0.3e-9*300*1e9"]
+  reject: ["0.09", "900", "1"]
+solution: |
+  $0.3\times 10^{-9}\times 300 = 9\times 10^{-8}$ A $= 90$ nA。神経伝達物質の酸化の電流（nA 程度）よりずっと大きいので、FSCV では背景の電流を差し引いて測る。
+lectures: [mat.electrodes.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

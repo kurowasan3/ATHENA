@@ -1,0 +1,27 @@
+id: p.mat.tissue.0002
+type: calculation
+difficulty: 3
+level: ua
+concepts: [mat.glial-scar]
+statement: |
+  半径 10 µm の球形の電極を、導電率 0.06 S/m・厚さ 30 µm のグリアの層が覆い、その外は 0.3 S/m の組織とする。広がり抵抗は、層がない場合の何倍になるか（同心球の抵抗 $\frac{1}{4\pi\sigma}\left(\frac1a - \frac1b\right)$ を直列に足す）。
+answer:
+  kind: numeric
+  value: 4
+  tolerance: 0.005
+  unit: "倍"
+  accept: ["4", "(1/0.06*(1/10 - 1/40) + 1/0.3/40)/(1/0.3/10)"]
+  reject: ["5", "1.25", "0.25"]
+solution: |
+  層の部分 $\frac{1}{0.06}\left(\frac{1}{10} - \frac{1}{40}\right) = 1.25$、外側 $\frac{1}{0.3}\cdot\frac{1}{40} = 0.083$、合わせて 1.333（共通の $1/(4\pi)$ と µm⁻¹ を省略）。層がなければ $\frac{1}{0.3}\cdot\frac{1}{10} = 0.333$ なので 4.0 倍。電極に近い部分の導電率が全体を決める。
+lectures: [mat.tissue.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

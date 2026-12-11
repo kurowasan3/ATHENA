@@ -1,0 +1,35 @@
+id: p.mat.tissue.0004
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mat.inflammation]
+statement: |
+  炎症のモデル $dI/dt = -I/\tau + c$ で、$\tau = 5$ 日、持続的な刺激の定常値 $c\tau = 0.3$、$I(0) = 1$ のとき、10 日後の $I$ を求めよ。
+answer:
+  kind: numeric
+  value: 0.3947
+  tolerance: 0.001
+  accept: ["0.395", "0.3 + 0.7*exp(-2)"]
+  reject: ["0.1353", "0.3", "0.4353"]
+solution: |
+  解は
+
+  $$
+  \begin{aligned}
+  I(t) &= c\tau + (I_0 - c\tau)e^{-t/\tau}\\
+  &= 0.3 + 0.7e^{-2} = 0.395.
+  \end{aligned}
+  $$
+
+  急性の部分は数週間で消え、長期には持続的な刺激で決まる 0.3 に落ち着く。慢性の反応を減らすには、$c$（異物、組織の動き、血液脳関門の破綻）を下げる必要がある。
+lectures: [mat.tissue.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -1,0 +1,27 @@
+id: p.mat.surface.0003
+type: calculation
+difficulty: 1
+level: ua
+concepts: [mat.surface-modification]
+statement: |
+  表面を粗くして実効面積を見かけの 30 倍にした。二重層容量 20 µF/cm² の電極の、低い周波数での見かけの面積あたりの容量を mF/cm² で求めよ。
+answer:
+  kind: numeric
+  value: 0.6
+  tolerance: 0.002
+  unit: "mF/cm²"
+  accept: ["0.60", "20*30/1000"]
+  reject: ["600", "20", "0.02"]
+solution: |
+  $20\times 30 = 600$ µF/cm² $= 0.6$ mF/cm²。ただし高い周波数では細孔の奥まで電流が届かず（問題 0001）、実効の容量は小さくなる。
+lectures: [mat.surface.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

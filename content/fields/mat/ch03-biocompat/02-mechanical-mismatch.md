@@ -17,7 +17,7 @@ resume: |
   - ヤング率の目安：シリコン 170 GPa、ポリイミド 2.5 GPa、シリコーン 1 MPa、脳 1 kPa。シリコンと脳で約 8 桁。
   - 長さ 2 mm・幅 100 µm の針の先を 10 µm 動かすのに要る力：シリコン 15 µm で 17.9 µN、ポリイミド 5 µm で 0.0098 µN。組織（応力 100 Pa）が針に及ぼす力の目安 20 µN。硬い針は組織の動きに逆らい、柔らかい針は組織と一緒に動く。
   - 仮説：硬い電極は組織に繰り返しひずみを与え、慢性的な炎症を長引かせる。柔らかい電極で反応が小さくなる報告があるが、形・大きさ・表面の違いとの切り分けが難しい。
-problems: []
+problems: [p.mat.biocompat.0001, p.mat.biocompat.0002]
 papers:
   - doi: "10.1088/1741-2560/2/4/006"
     citation: "Subbaroyan J, Martin DC, Kipke DR. A finite-element model of the mechanical effects of implantable microelectrodes in the cerebral cortex. Journal of Neural Engineering 2: 103–113 (2005)."

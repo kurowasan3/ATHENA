@@ -17,7 +17,7 @@ resume: |
   - 加速係数（アレニウス）$\exp\!\left(\frac{E_a}{k}\left(\frac{1}{T_1} - \frac{1}{T_2}\right)\right)$：E_a = 0.5・0.7・1.0 eV で、87 ℃ は 37 ℃ の 13.4・37.9・180 倍。「10 ℃ で 2 倍」なら 32 倍。
   - 活性化エネルギーで加速係数は桁で変わる。劣化の機構が温度で変わらないことが前提。
   - ワイブル分布の B10（10 % が故障する時間）＝ η(−ln 0.9)^{1/β}：87 ℃ で η = 100 日・β = 2 なら 32.5 日。E_a = 0.7 eV で 37 ℃ に換算すると η = 10.4 年、B10 = 3.4 年。
-problems: []
+problems: [p.mat.corrosion.0003, p.mat.corrosion.0004]
 papers: []
 simulations: []
 verification:

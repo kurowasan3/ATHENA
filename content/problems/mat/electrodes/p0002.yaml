@@ -1,0 +1,27 @@
+id: p.mat.electrodes.0002
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mat.conducting-polymers]
+statement: |
+  直径 15 µm の円形の記録点に、体積容量 40 F/cm³ の PEDOT を厚さ 0.5 µm で塗った。PEDOT の容量を nF で求めよ。
+answer:
+  kind: numeric
+  value: 3.534
+  tolerance: 0.005
+  unit: "nF"
+  accept: ["3.53", "40*pi*(7.5e-4)^2*0.5e-4*1e9"]
+  reject: ["14.1", "7.07", "0.0353"]
+solution: |
+  面積 $\pi(7.5\times 10^{-4}\ \text{cm})^2 = 1.77\times 10^{-6}$ cm²、体積 $\times 0.5\times 10^{-4}$ cm $= 8.84\times 10^{-11}$ cm³、容量 $40\times 8.84\times 10^{-11} = 3.53$ nF。1 kHz でのインピーダンスは 45 kΩ で、平らな白金（数十 pF、数 MΩ）より 2 桁小さい。直径を半径として使うと 4 倍の 14.1 nF。
+lectures: [mat.electrodes.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

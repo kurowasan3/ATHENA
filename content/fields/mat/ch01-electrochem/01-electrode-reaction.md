@@ -17,7 +17,7 @@ resume: |
   - 電極反応：Ox + ne⁻ ⇄ Red。電子は電極、イオン・分子は電解液の側にいて、界面で電子が受け渡される。
   - ネルンストの式 $E = E^\circ + \frac{RT}{nF}\ln\frac{[\mathrm{Ox}]}{[\mathrm{Red}]}$。37 ℃ で RT/F = 26.7 mV、1 電子なら濃度比 10 倍で 61.5 mV。
   - ファラデーの法則：電荷 Q で反応する電子は Q/F mol。10 nC で 1.04×10⁻¹³ mol。すべて水の還元に使われると水素 5.2×10⁻¹⁴ mol。
-problems: []
+problems: [p.mat.electrochem.0001, p.mat.electrochem.0002]
 papers: []
 simulations: []
 verification:

@@ -1,0 +1,27 @@
+id: p.mat.corrosion.0002
+type: calculation
+difficulty: 1
+level: ua
+concepts: [mat.insulation-degradation]
+statement: |
+  厚さ 20 µm の高分子の膜で、水の拡散係数が $5\times 10^{-10}$ cm²/s のとき、拡散の時間遅れ $L^2/(6D)$ を秒で求めよ。
+answer:
+  kind: numeric
+  value: 1333.3
+  tolerance: 1
+  unit: "s"
+  accept: ["1333", "(20e-4)^2/(6*5e-10)"]
+  reject: ["8000", "133.3", "0.0013"]
+solution: |
+  $(2\times 10^{-3})^2/(6\times 5\times 10^{-10}) = 1333$ s（約 22 分）。高分子の膜は短時間で水を含むので、絶縁の性能は「水を含んだ状態」で保たれなければならない。
+lectures: [mat.corrosion.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

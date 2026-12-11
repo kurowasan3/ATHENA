@@ -1,0 +1,38 @@
+id: p.mat.biocompat.0001
+type: calculation
+difficulty: 3
+level: ua
+concepts: [mat.mechanical-mismatch]
+statement: |
+  長さ $L = 2$ mm、幅 100 µm、厚さ 10 µm のポリイミド（2.5 GPa）の片持ち梁の先端を 10 µm 曲げるのに要る力 $F = 3EI\delta/L^3$（$I = wt^3/12$）を µN で求めよ。
+answer:
+  kind: numeric
+  value: 0.07813
+  tolerance: 0.0002
+  unit: "µN"
+  accept: ["0.0781", "3*2.5e9*(100e-6*(10e-6)^3/12)*10e-6/(2e-3)^3*1e6"]
+  reject: ["0.0098", "0.625", "78.1"]
+solution: |
+  
+
+  $$
+  \begin{aligned}
+  I &= \frac{100\times 10^{-6}\times(10^{-5})^3}{12}\\
+  &= 8.33\times 10^{-21}\ \text{m}^4,\\
+  F &= \frac{3\times 2.5\times 10^9\times I\times 10^{-5}}{(2\times 10^{-3})^3}\\
+  &= 7.8\times 10^{-8}\ \text{N}.
+  \end{aligned}
+  $$
+
+  厚さ 5 µm（講義の 0.0098 µN）の 8 倍で、厚さの 3 乗に比例する。組織が及ぼす力（数十 µN）よりずっと小さいので、組織と一緒に動く。
+lectures: [mat.biocompat.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

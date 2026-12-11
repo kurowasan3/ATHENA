@@ -17,7 +17,7 @@ resume: |
   - 非ファラデー過程：二重層の充放電。電子は界面を越えない。ファラデー過程：酸化還元で電子が界面を越える。可逆（逆向きの電流で元に戻る）と不可逆がある。
   - バトラー—ボルマーの式 $i = i_0(e^{\alpha f\eta} - e^{-(1-\alpha)f\eta})$、$f = F/RT$。α = 0.5 で η = 5・50・100・200 mV なら i/i₀ = 0.187・2.16・6.34・42.1。
   - 小さな η：$i \approx i_0 f\eta$、電荷移動抵抗 $R_{ct} = RT/(Fi_0)$（i₀ = 1 µA で 26.7 kΩ）。大きな η：ターフェル勾配 123 mV/桁（37 ℃）。
-problems: []
+problems: [p.mat.electrochem.0004, p.mat.electrochem.0005]
 papers: []
 simulations: []
 verification:

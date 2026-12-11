@@ -1,0 +1,26 @@
+id: p.mat.tissue.0003
+type: calculation
+difficulty: 1
+level: ua
+concepts: [mat.glial-scar]
+statement: |
+  電位が距離に反比例するとき、記録できる細胞が電極から 20 µm から 50 µm に遠ざけられると、スパイクの振幅は何倍になるか。
+answer:
+  kind: numeric
+  value: 0.4
+  tolerance: 0.002
+  accept: ["0.40", "20/50"]
+  reject: ["0.16", "2.5", "0.6"]
+solution: |
+  $20/50 = 0.4$ 倍。遠くでは双極子として $1/r^2$ で減るとみなすと 0.16 倍になり、実際の低下はこの間にある。いずれにせよ、細胞が数十 µm 遠ざかるだけで信号は大きく弱まる。
+lectures: [mat.tissue.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -18,7 +18,7 @@ resume: |
   - 2 つの反応の電流が等しくなる電位が腐食電位（混成電位）。仮の例で −0.0533 V、腐食電流 12.9 µA/cm²。
   - 厚さの減る速さ iM/(nFρ)：白金が 1 µA/cm² で溶け続けると 14.9 µm/年。
   - 刺激の電流は、電極を腐食電位から大きく動かし、溶出を加速しうる。電荷の均衡（ne 5 章）が重要な理由の 1 つ。
-problems: []
+problems: [p.mat.corrosion.0001]
 papers: []
 simulations: []
 verification:

@@ -18,7 +18,7 @@ resume: |
   - 仮の例：割合が 0.8·e^{−t/36}（月）で減るとき、3 か月ごとの観測に対数の直線を当てはめると時定数 35.7 か月、半減期 24.7 か月（真値 25.0）。
   - 瘢痕で細胞が 20 → 70 µm に遠ざかると、SNR 10 は 2.9 に。
   - 原因の切り分け：インピーダンスが上がり振幅が下がる → 組織の反応。インピーダンスが急に下がる → 絶縁の劣化。急に全部が使えなくなる → 配線・コネクタの故障。
-problems: []
+problems: [p.mat.chronic.0001, p.mat.chronic.0002, p.mat.chronic.0003, p.mat.chronic.0004]
 papers:
   - doi: "10.1088/1741-2560/10/6/066014"
     citation: "Barrese JC, et al. Failure mode analysis of silicon-based intracortical microelectrode arrays in non-human primates. Journal of Neural Engineering 10: 066014 (2013)."

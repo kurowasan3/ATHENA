@@ -17,7 +17,7 @@ resume: |
   - 急性の炎症：刺し入れの損傷（血管の破れ、細胞の死）に対する反応。数日〜数週間で落ち着く。
   - 慢性の炎症：電極がある限り続く刺激（異物、組織の動き、血液脳関門の破綻）による反応。
   - モデル dI/dt = −I/τ + c（τ = 3 日、cτ = 0.2）：1・7・28 日で 0.773・0.278・0.200。持続的な刺激がなければ 0.717・0.097・0.000。長期の状態は急性ではなく持続的な刺激 c で決まる。
-problems: []
+problems: [p.mat.tissue.0004]
 papers:
   - doi: "10.1016/j.biomaterials.2013.03.007"
     citation: "Saxena T, et al. The impact of chronic blood–brain barrier breach on intracortical electrode function. Biomaterials 34: 4703–4713 (2013)."

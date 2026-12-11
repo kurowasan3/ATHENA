@@ -16,7 +16,7 @@ resume: |
   - 金属表面の電荷に引き寄せられたイオンが、表面に密着した層（ヘルムホルツ層）と、熱運動で広がった層（拡散層）をつくる。
   - デバイ長 $\lambda_D = \sqrt{\varepsilon kT/(2nq^2)}$：0.15 mol/L で 0.80 nm、0.001 mol/L で 9.8 nm。
   - 容量：ヘルムホルツ層（比誘電率 6、0.3 nm）17.7 µF/cm²、拡散層 86.8 µF/cm²、直列で 14.7 µF/cm²。ne 2 章で使った 20 µF/cm² と同じ程度。
-problems: []
+problems: [p.mat.electrochem.0003]
 papers: []
 simulations: []
 verification:

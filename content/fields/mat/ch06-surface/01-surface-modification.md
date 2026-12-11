@@ -17,7 +17,7 @@ resume: |
   - 実効面積が r 倍なら、低い周波数の容量も r 倍（r = 50 で 20 µF/cm² → 1 mF/cm²）。
   - 細孔（半径 50 nm、電解液 1.5 S/m）に交流が入り込む深さ √(r_pσ/(2ωC_dl))：100 Hz・1 kHz・10 kHz で 17.3・5.46・1.73 µm。高い周波数・短いパルスでは、深い細孔の奥の面積は使われない。
   - 化学的な改質：密着層（はがれ防止）、親水化、たんぱく質の吸着の制御。
-problems: []
+problems: [p.mat.surface.0001, p.mat.surface.0003]
 papers: []
 simulations: []
 verification:

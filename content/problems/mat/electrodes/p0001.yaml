@@ -1,0 +1,27 @@
+id: p.mat.electrodes.0001
+type: calculation
+difficulty: 1
+level: ua
+concepts: [mat.metal-oxide-electrodes]
+statement: |
+  ある電極のモデルを、二重層容量 25 µF/cm² と、電位窓の中で可逆な吸着による電荷 150 µC/cm² とする。電位窓が −0.6〜0.4 V のとき、陰極の電荷蓄積容量 CSC_c を µC/cm² で求めよ。
+answer:
+  kind: numeric
+  value: 175
+  tolerance: 0.2
+  unit: "µC/cm²"
+  accept: ["175.0", "25*1.0 + 150"]
+  reject: ["150", "25", "185"]
+solution: |
+  二重層の分は $25\ \mu\text{F/cm}^2\times 1.0\ \text{V} = 25$ µC/cm²、吸着の分 150 µC/cm² を足して 175 µC/cm²。CSC はゆっくりの CV で測る量で、短いパルスで実際に注入できる電荷はこれより小さい。
+lectures: [mat.electrodes.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

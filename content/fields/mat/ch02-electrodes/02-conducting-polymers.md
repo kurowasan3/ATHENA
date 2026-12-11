@@ -17,7 +17,7 @@ resume: |
   - 導電性高分子：共役した主鎖を電子（正孔）が動き、膜の中にイオンも出入りする。膜の体積全体が二重層のようにふるまう（体積容量）。
   - 直径 20 µm の記録点で、平らな白金は 62.8 pF（1 kHz で 2.53 MΩ）。体積容量 40 F/cm³ の PEDOT を 1 µm 塗ると 12.6 nF、容量のインピーダンス 12.7 kΩ、全体は広がり抵抗 83.3 kΩ と合わせて 84.3 kΩ。
   - 課題：長期の密着・機械的な安定性、刺激での劣化。
-problems: []
+problems: [p.mat.electrodes.0002]
 papers:
   - doi: "10.1002/adma.201501810"
     citation: "Green R, Abidian MR. Conducting polymers for neural prosthetic and neural interface applications. Advanced Materials 27: 7620–7637 (2015)."

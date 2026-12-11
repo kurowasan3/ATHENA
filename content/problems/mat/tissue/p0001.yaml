@@ -1,0 +1,27 @@
+id: p.mat.tissue.0001
+type: calculation
+difficulty: 1
+level: ua
+concepts: [mat.foreign-body-reaction]
+statement: |
+  神経細胞の密度を $6\times 10^4$ 個/mm³ とすると、電極から半径 50 µm 以内にある細胞の数を求めよ。
+answer:
+  kind: numeric
+  value: 31.42
+  tolerance: 0.05
+  unit: "個"
+  accept: ["31.4", "6e4*4/3*pi*0.05^3"]
+  reject: ["471", "7.85", "10"]
+solution: |
+  $\frac43\pi(0.05\ \text{mm})^3 = 5.24\times 10^{-4}$ mm³、これに密度を掛けて 31.4 個。電極が記録できる細胞はこの程度の数しかないので、まわりの細胞が失われると影響が大きい。
+lectures: [mat.tissue.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

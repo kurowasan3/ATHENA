@@ -1,0 +1,24 @@
+id: p.mat.biocompat.0003
+type: calculation
+difficulty: 1
+level: ua
+concepts: [mat.biocompat-evaluation]
+statement: |
+  生体適合性の考え方として正しいものを選べ。
+answer:
+  kind: choice
+  options: ["生体適合性は材料に固有の性質で、どの用途でも同じ結果になる", "同じ材料でも、置く場所・接触の期間・用途によって評価が変わる", "細胞毒性試験に合格すれば、長期の埋植でも安全と言える", "生体適合性は機械的な性質だけで決まる"]
+  correct: 1
+solution: |
+  生体適合性は「特定の用途で、適切な宿主の反応を示す能力」と定義され、材料だけでは決まらない。皮膚に短時間触れる用途と、脳に何年も埋める用途では、必要な試験も評価も違う。ISO 10993 は、接触の種類と期間からリスクを評価して試験を選ぶ枠組みである。
+lectures: [mat.biocompat.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -17,7 +17,7 @@ resume: |
   - 拡散の時間遅れ L²/(6D)：厚さ 10 µm、拡散係数 10⁻⁹ cm²/s で 167 s。高分子の膜は数分〜数時間で水を含む → 「水を通さない」のではなく「水を含んでも絶縁を保つ」ことが求められる。
   - 劣化の主な原因：下地との界面に水がたまる剥離、ピンホールなどの欠陥、膜の加水分解・ひび割れ。
   - 配線と液の間の容量（幅 10 µm・長さ 2 mm・厚さ 5 µm で 0.11 pF）は、膜が水を含む・薄くなると増え、信号の漏れと配線間の混信が増える。
-problems: []
+problems: [p.mat.corrosion.0002]
 papers:
   - doi: "10.1002/polb.22169"
     citation: "Hassler C, Boretius T, Stieglitz T. Polymers for neural implants. Journal of Polymer Science Part B: Polymer Physics 49: 18–33 (2011)."

@@ -18,7 +18,7 @@ resume: |
   - 白金のモデル（二重層 20 µF/cm²＋吸着 210 µC/cm²、−0.6〜0.8 V）：CSC_c = 28 + 210 = 238 µC/cm²。二重層だけなら 28。
   - イリジウム酸化物：膜の中のイリジウムの酸化状態が可逆に変わり、膜全体が電荷を蓄える。膜を厚くすると CSC が増える。
   - CSC（ゆっくりの CV）と、短いパルスで実際に注入できる電荷（電荷注入容量）は別物。
-problems: []
+problems: [p.mat.electrodes.0001]
 papers: []
 simulations: []
 verification:

@@ -18,7 +18,7 @@ resume: |
   - 異物反応：表面へのたんぱく質の吸着 → 免疫細胞（マクロファージ）が集まる → 取り除けないと融合して異物巨細胞に → 線維で包む（被膜）。
   - 脳では、ミクログリアとアストロサイトが主役で、線維ではなくグリアの層（グリア瘢痕、2 項）ができる。
   - 50 µV を超えるのは 53 µm 以内の細胞（ne 1 章）。密度 5×10⁴ 個/mm³ でその中に 31 個。まわり 30・50 µm の細胞がいなくなると 25.5・5.0 個。
-problems: []
+problems: [p.mat.tissue.0001]
 papers:
   - doi: "10.1016/j.smim.2007.11.004"
     citation: "Anderson JM, Rodriguez A, Chang DT. Foreign body reaction to biomaterials. Seminars in Immunology 20: 86–100 (2008)."

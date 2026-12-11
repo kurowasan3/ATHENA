@@ -1,0 +1,26 @@
+id: p.mat.electrochem.0004
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mat.faradaic]
+statement: |
+  バトラー—ボルマーの式 $i/i_0 = e^{\alpha f\eta} - e^{-(1-\alpha)f\eta}$（$f = F/RT$、37 ℃ で $1/f = 26.73$ mV）で、$\alpha = 0.5$、過電圧 $\eta = 30$ mV のときの $i/i_0$ を求めよ。
+answer:
+  kind: numeric
+  value: 1.1823
+  tolerance: 0.0035
+  accept: ["1.18", "2*sinh(0.5*30/26.727)"]
+  reject: ["1.1224", "0.5612", "3.07"]
+solution: |
+  $\alpha f\eta = 0.5\times 30/26.73 = 0.561$ なので $e^{0.561} - e^{-0.561} = 1.753 - 0.571 = 1.18$。線形の近似 $f\eta = 1.12$ より少し大きい。過電圧が大きくなると、逆向きの項が無視できて指数関数的に増える（ターフェル領域）。
+lectures: [mat.electrochem.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

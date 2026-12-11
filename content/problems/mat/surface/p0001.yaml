@@ -1,0 +1,33 @@
+id: p.mat.surface.0001
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mat.surface-modification]
+statement: |
+  細孔（半径 50 nm、電解液の導電率 1.5 S/m、二重層容量 0.2 F/m²）に交流が入り込む深さ $\sqrt{r_p\sigma/(2\omega C_{dl})}$ を、400 Hz について µm で求めよ。
+answer:
+  kind: numeric
+  value: 8.637
+  tolerance: 0.01
+  unit: "µm"
+  accept: ["8.64", "sqrt(50e-9*1.5/(2*2*pi*400*0.2))*1e6"]
+  reject: ["17.3", "1.73", "3.46"]
+solution: |
+  $\omega = 2\pi\times 400 = 2513$ rad/s なので
+
+  $$
+  \sqrt{\frac{5\times 10^{-8}\times 1.5}{2\times 2513\times 0.2}} = 8.64\times 10^{-6}\ \text{m}.
+  $$
+
+  100 Hz（17.3 µm）の半分で、深さは $1/\sqrt f$ に比例する。短いパルスでは細孔の奥の面積は使われない。
+lectures: [mat.surface.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。
