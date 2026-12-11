@@ -1,0 +1,35 @@
+id: p.mn.lif.0002
+type: derivation
+difficulty: 1
+level: ua
+concepts: [mn.lif-model, mn.fi-curve]
+statement: |
+  LIF ニューロンのレオベース（反復発火が起こる最小の一定電流）$I_\mathrm{rh}$ を、閾値 $V_\mathrm{th}$、静止電位 $E_L$、入力抵抗 $R_\mathrm{in}$ で表せ。
+  （入力では `V_th`、`E_L`、`R_in` を使う）
+answer:
+  kind: expression
+  expr: "(V_th - E_L)/R_in"
+  variables: { V_th: [-60, -40], E_L: [-80, -65], R_in: [1, 500] }
+  accept: ["V_th/R_in - E_L/R_in", "-(E_L - V_th)/R_in"]
+  reject: ["V_th/R_in", "(V_th - E_L)*R_in", "(E_L - V_th)/R_in"]
+hints:
+  - 一定電流で膜電位が近づく値 $V_\infty = E_L + R_\mathrm{in}I$ が閾値に届くかどうかを考える。
+solution: |
+  一定電流 $I$ のもとで、膜電位は $V_\infty = E_L + R_\mathrm{in}I$ に指数関数的に近づく。$V_\infty \le V_\mathrm{th}$ なら閾値に届かず発火しない。届く最小の電流は $V_\infty = V_\mathrm{th}$ から
+
+  $$
+  I_\mathrm{rh} = \frac{V_\mathrm{th} - E_L}{R_\mathrm{in}}.
+  $$
+
+  $V_\mathrm{th}/R_\mathrm{in}$ は静止電位を 0 とみなした誤り。$I_\mathrm{rh}$ ちょうどでは $V_\infty$ に無限に時間をかけて近づくので、発火間隔は無限大（頻度 0）になる。
+lectures: [mn.lif.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_expression_variants_match_sympy
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

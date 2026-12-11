@@ -1,0 +1,35 @@
+id: p.mn.coding.0002
+type: calculation
+difficulty: 3
+level: ua
+concepts: [mn.fisher-information]
+statement: |
+  問題 0001 の細胞の発火数を 100 ms の窓で数える（ポアソン）。好みの向きから 30° 離れた刺激での、この 1 個の細胞の Fisher 情報 $I_F = T f'(\theta)^2/f(\theta)$ を /deg² で求めよ。
+answer:
+  kind: numeric
+  value: 0.00777
+  tolerance: 0.0001
+  unit: /deg²
+  accept: ["0.0078", "7.77e-3"]
+  reject: ["0.0777", "0.0665", "0"]
+hints:
+  - $f'(\theta) = -48e^{-x^2/800}\cdot x/400$（$x = \theta - \theta_0$）。$x = 30$ で $-1.169$ Hz/deg。
+solution: |
+  $f'(30^\circ) = -48\times 0.3247\times\dfrac{30}{400} = -1.169$ Hz/deg、$f = 17.58$ Hz なので
+
+  $$
+  I_F = 0.1\times\frac{1.169^2}{17.58} = 0.00777\ /\text{deg}^2.
+  $$
+
+  $T$ を掛け忘れると 10 倍の 0.0777 になる。講義の最大値（±27° で 0.0080）に近い。好みの向き（$f' = 0$）では Fisher 情報は 0 で、細胞はチューニング曲線の斜面で最もよく刺激を区別する。
+lectures: [mn.coding.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

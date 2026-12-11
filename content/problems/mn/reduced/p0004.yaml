@@ -1,0 +1,29 @@
+id: p.mn.reduced.0004
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mn.phase-plane]
+statement: |
+  SNIC 分岐で反復発火が始まるニューロンでは、分岐点の近くで発火頻度が $f \propto \sqrt{I - I_\mathrm{SN}}$ に従う。$I - I_\mathrm{SN} = 1\ \mu\mathrm{A/cm^2}$ で $f = 5$ Hz だったとき、$I - I_\mathrm{SN} = 4\ \mu\mathrm{A/cm^2}$ での発火頻度は何 Hz か。
+answer:
+  kind: numeric
+  value: 10
+  tolerance: 0.05
+  unit: Hz
+  accept: ["10.0", "5*sqrt(4)"]
+  reject: ["20", "5", "2.5"]
+solution: |
+  $f \propto \sqrt{I - I_\mathrm{SN}}$ なので、$I - I_\mathrm{SN}$ が 4 倍になると $f$ は $\sqrt4 = 2$ 倍で、10 Hz。
+
+  20 Hz（線形に比例すると考えた場合）は誤り。分岐点の近くでは、軌道が消えたばかりの固定点の「跡」の近くをゆっくり通るため、その通過時間が $1/\sqrt{I - I_\mathrm{SN}}$ で長くなり、それが周期を決める。
+lectures: [mn.reduced.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

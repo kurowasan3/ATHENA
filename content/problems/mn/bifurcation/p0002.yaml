@@ -1,0 +1,28 @@
+id: p.mn.bifurcation.0002
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mn.bifurcation-theory]
+statement: |
+  超臨界 Hopf 分岐の標準形 $\dot r = \mu r + \ell_1 r^3$ で、$\mu = 0.02$、$\ell_1 = -0.5$ とする。安定な周期解の振幅 $r$ を求めよ。
+answer:
+  kind: numeric
+  value: 0.2
+  tolerance: 0.002
+  accept: ["0.20", "sqrt(0.02/0.5)"]
+  reject: ["0.04", "0.1414", "0.01"]
+solution: |
+  $\dot r = 0$、$r > 0$ から $r^2 = \mu/|\ell_1| = 0.02/0.5 = 0.04$、$r = 0.2$。この周期解は、$r$ が少し小さいと $\dot r > 0$、大きいと $\dot r < 0$ になるので安定である。
+
+  振幅は $\sqrt\mu$ に比例して 0 から連続に増える。$\mu$ を 4 倍にすると振幅は 2 倍になる。$r^2 = 0.04$ をそのまま答えるのは誤り。
+lectures: [mn.bifurcation.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -1,0 +1,32 @@
+id: p.mn.synapse.0002
+type: calculation
+difficulty: 1
+level: ua
+concepts: [mn.synapse-model]
+statement: |
+  NMDA 受容体の Mg²⁺ ブロックを $B(V) = 1/(1 + [\mathrm{Mg}]/3.57\cdot e^{-0.062V})$（$V$ は mV、[Mg] は mM）で表す。[Mg] = 1 mM、$V = -40$ mV のとき、ブロックされていない割合 $B$ を求めよ。
+answer:
+  kind: numeric
+  value: 0.2302
+  tolerance: 0.001
+  accept: ["0.230", "1/(1 + exp(0.062*40)/3.57)"]
+  reject: ["0.7698", "0.9969", "0.06"]
+solution: |
+  $e^{-0.062\times(-40)} = e^{2.48} = 11.94$ なので
+
+  $$
+  B = \frac{1}{1 + 11.94/3.57} = \frac{1}{4.345} = 0.230.
+  $$
+
+  −65 mV の 0.06 と 0 mV の 0.78 の間にあり、脱分極とともにブロックが外れていく。指数の符号を誤って $e^{-2.48}$ とすると 0.997 になる。
+lectures: [mn.synapse.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

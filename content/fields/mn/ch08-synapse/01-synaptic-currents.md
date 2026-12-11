@@ -20,7 +20,7 @@ resume: |
   - 6 章の膜（C = 1 nF、g_L = 100 nS）で AMPA 型 10 nS は 2.05 mV の EPSP（電流近似 2.09 mV）、50 nS では 9.43 mV（電流近似 10.46 mV）。
   - NMDA：$B(V) = 1/(1 + [\mathrm{Mg}]/3.57\cdot e^{-0.062V})$。1 mM で −65 mV では 0.06、0 mV では 0.78。
   - 逆転電位が静止膜電位と同じ抑制は電位を動かさないが、EPSP を小さく短くする（シャント抑制）。
-problems: []
+problems: [p.mn.synapse.0001, p.mn.synapse.0002, p.mn.synapse.0005]
 papers: []
 simulations: []
 verification:

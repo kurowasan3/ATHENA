@@ -1,0 +1,24 @@
+id: p.mn.frontier.0004
+type: knowledge
+difficulty: 2
+level: gr
+concepts: [mn.bci-decoder]
+statement: |
+  ReFIT-KF で、閉ループのデータから復号器を再学習するときの「意図した速度」の決め方として、講義で整理した内容に合うものを選べ。
+answer:
+  kind: choice
+  options: ["実際のカーソルの速度をそのまま使う", "カーソルの速度を目標の向きへ回転させ、カーソルが目標の上にあるときは 0 とする", "目標までの距離に比例した速度を、向きを変えずに使う", "常に一定の速さで目標の向きとする"]
+  correct: 1
+solution: |
+  ReFIT-KF は、使用者は常に目標へ向かおうとしているという仮定のもとで、閉ループで得たカーソルの速度を目標の向きへ回転させ、速さは保ったものを意図した速度とした。カーソルが目標の上にあるときは止まろうとしていると考えて 0 とする。実際の速度をそのまま使うと、復号器の誤りまで「意図」として学習してしまう。
+lectures: [mn.frontier.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -219,6 +219,14 @@ TRUTH = {
 }
 
 
+from problem_answers import collect as _collect
+
+_N, _T, CHOICE = _collect()
+assert not set(_N) & set(NUMERIC) and not set(_T) & set(TRUTH), "問題 ID の重複"
+NUMERIC.update(_N)
+TRUTH.update(_T)
+
+
 def problems():
     for path in sorted((ROOT / "content" / "problems").rglob("*.yaml")):
         yield yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -294,3 +302,19 @@ def test_self_graded_have_rubric():
     for p in problems():
         if any(spec["kind"] == "self-graded" for spec in parts(p)):
             assert p.get("rubric"), f"{p['id']}: 採点基準がない"
+
+
+def test_choice_answers():
+    """選択問題：選択肢が重複せず、正解の番号が範囲内にあること。計算で決まるものは CHOICE で正解の番号を計算し直す。"""
+    ids = set()
+    for p in problems():
+        for spec in parts(p):
+            if spec["kind"] != "choice":
+                continue
+            opts = spec["options"]
+            assert len(set(opts)) == len(opts), f"{p['id']}: 選択肢が重複している"
+            assert 0 <= spec["correct"] < len(opts), f"{p['id']}: 正解の番号が範囲外"
+            if p["id"] in CHOICE:
+                assert CHOICE[p["id"]]() == spec["correct"], f"{p['id']}: 計算した正解の番号と一致しない"
+            ids.add(p["id"])
+    assert set(CHOICE) <= ids, f"CHOICE にあるが選択問題でない：{set(CHOICE) - ids}"

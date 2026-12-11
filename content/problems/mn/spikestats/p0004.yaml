@@ -1,0 +1,26 @@
+id: p.mn.spikestats.0004
+type: knowledge
+difficulty: 2
+level: ua
+concepts: [mn.spike-variability]
+statement: |
+  ある細胞の記録で、1 試行の中の発火間隔の CV はほぼ 1 だったが、1 秒の窓のスパイク数の Fano 因子は 3 だった。最も考えやすい説明はどれか。
+answer:
+  kind: choice
+  options: ["スパイク列が非常に規則的である", "各試行はポアソン過程に近いが、試行ごとに発火頻度が大きくばらついている", "不応期が長い", "記録時間が短すぎて CV が計算できていない"]
+  correct: 1
+solution: |
+  CV ≈ 1 は、1 試行の中では発火間隔がポアソン過程と同じくらい不規則であることを示す。定常なポアソン過程なら Fano 因子も 1 になるはずだが、3 と大きい。試行ごとに頻度がばらつくと、$F = 1 + \mathrm{Var}(r)T/\langle r\rangle$ だけ Fano 因子が大きくなる（問題 0003）。
+
+  規則的な発火や長い不応期は CV と Fano 因子をどちらも小さくする。CV と Fano 因子は別の性質を測っており、両方を見ると「試行内の不規則さ」と「試行間のばらつき」を分けられる。
+lectures: [mn.spikestats.02, mn.spikestats.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

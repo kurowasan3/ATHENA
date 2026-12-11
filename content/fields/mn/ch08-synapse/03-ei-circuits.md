@@ -19,7 +19,7 @@ resume: |
   - 安定の条件：ヤコビ行列の跡が負かつ行列式が正。行列式は $D/(\tau_E\tau_I)$、$D = (1 - w_{EE})(1 + w_{II}) + w_{EI}w_{IE}$。
   - $w_{EE} = 2$、$w_{EI} = 2.5$、$w_{IE} = 3$、$w_{II} = 1$、$\tau_E = 10$ ms、$\tau_I = 5$ ms：固有値 $-0.15 \pm 0.296i$ /ms、約 47 Hz の減衰振動。
   - $w_{EE} > 1$ で E だけでは不安定なのに全体が安定な回路（ISN）では、I への入力を増やすと I の定常値が下がる（$dI/dh_I = (1 - w_{EE})/D = -0.18$）。
-problems: []
+problems: [p.mn.synapse.0004]
 papers: []
 simulations: []
 verification:

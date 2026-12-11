@@ -18,7 +18,7 @@ resume: |
   - 発火間隔 $T = t_\mathrm{ref} + \tau_m \ln\dfrac{V_\infty - V_\mathrm{reset}}{V_\infty - V_\mathrm{th}}$（$V_\infty = E_L + R_\mathrm{in} I$）。レオベースは $I_\mathrm{rh} = (V_\mathrm{th} - E_L)/R_\mathrm{in}$。
   - 既定値（$\tau_m = 10$ ms、$R_\mathrm{in} = 10$ MΩ、閾値まで 15 mV、$t_\mathrm{ref} = 2$ ms）で $I_\mathrm{rh} = 1.5$ nA、2 nA で約 63.0 Hz。
   - レオベースの直上では頻度が対数的にしか 0 に近づかず、傾きは無限大。強い電流では $1/t_\mathrm{ref}$ に飽和する。
-problems: []
+problems: [p.mn.lif.0001, p.mn.lif.0002, p.mn.lif.0005]
 papers: []
 simulations: [sim.lif]
 verification:

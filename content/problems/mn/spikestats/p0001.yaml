@@ -1,0 +1,28 @@
+id: p.mn.spikestats.0001
+type: calculation
+difficulty: 1
+level: ua
+concepts: [mn.poisson-process]
+statement: |
+  発火頻度 10 Hz のポアソン過程で、200 ms の窓に少なくとも 1 本のスパイクがある確率を求めよ。
+answer:
+  kind: numeric
+  value: 0.8647
+  tolerance: 0.001
+  accept: ["0.865", "1 - exp(-2)"]
+  reject: ["0.1353", "2", "0.2707"]
+solution: |
+  窓の中の平均のスパイク数は $rT = 10\times 0.2 = 2$。0 本の確率は $e^{-2} = 0.1353$ なので、少なくとも 1 本の確率は $1 - e^{-2} = 0.8647$。
+
+  0.2707 は「ちょうど 1 本」の確率 $2e^{-2}$ で、問われているものと違う。
+lectures: [mn.spikestats.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

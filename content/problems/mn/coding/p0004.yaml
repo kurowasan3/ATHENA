@@ -1,0 +1,27 @@
+id: p.mn.coding.0004
+type: calculation
+difficulty: 1
+level: ua
+concepts: [mn.mutual-information]
+statement: |
+  加法的なガウス雑音の通信路で、信号対雑音比（分散の比）が SNR = 7 のとき、1 回の観測あたりの相互情報量 $\tfrac12\log_2(1 + \mathrm{SNR})$ を bit で求めよ。
+answer:
+  kind: numeric
+  value: 1.5
+  tolerance: 0.005
+  unit: bit
+  accept: ["1.50", "0.5*log2(8)"]
+  reject: ["3", "1.04", "2.807"]
+solution: |
+  $\tfrac12\log_2 8 = \tfrac12\times 3 = 1.5$ bit。$\tfrac12$ を忘れると 3 bit。SNR を 2 倍にしても情報は 0.5 bit しか増えない（対数的）。
+lectures: [mn.coding.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

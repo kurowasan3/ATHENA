@@ -18,7 +18,7 @@ resume: |
   - 適応つき LIF：$\tau_m\,dV/dt = -(V - E_L) + R_\mathrm{in}(I - w)$、$\tau_w\,dw/dt = -w$、スパイクごとに $w \to w + b$。
   - $b = 0.1$ nA、$\tau_w = 100$ ms では、2 nA で最初の間隔が約 57.6 Hz 相当、定常で約 37.8 Hz（適応なしは 63.0 Hz）。
   - 平均場の近似 $f = F(I - b\tau_w f)$ は 36.8 Hz と、少し低めに出る。
-problems: []
+problems: [p.mn.lif.0005]
 papers: []
 simulations: [sim.lif]
 verification:

@@ -1,0 +1,33 @@
+id: p.mn.population.0001
+type: calculation
+difficulty: 2
+level: gr
+concepts: [mn.balanced-network]
+statement: |
+  興奮と抑制の釣り合ったネットワークで、抑制性入力の数の比 $\gamma = C_I/C_E = 0.25$、相対的な抑制の強さ $g = 5$、外部入力の頻度 $\nu_\mathrm{ext} = 8$ Hz とする。入力の数 $K$ が非常に大きいときに近づく発火頻度（釣り合いの解）を求めよ。
+answer:
+  kind: numeric
+  value: 32
+  tolerance: 0.1
+  unit: Hz
+  accept: ["32.0", "8/(5*0.25 - 1)"]
+  reject: ["8", "-32", "6.4"]
+solution: |
+  平均の入力が発散しないためには $\nu_\mathrm{ext} + \nu(1 - g\gamma) \to 0$ が必要で、
+
+  $$
+  \nu = \frac{\nu_\mathrm{ext}}{g\gamma - 1} = \frac{8}{1.25 - 1} = 32\ \text{Hz}.
+  $$
+
+  $g\gamma > 1$（抑制が優位）でないと正の解はない。講義の $g = 6$ の例（$g\gamma = 1.5$）より抑制が弱いので、同じ外部入力でも頻度は高い。
+lectures: [mn.population.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

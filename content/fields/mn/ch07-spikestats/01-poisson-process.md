@@ -18,7 +18,7 @@ resume: |
   - 時間 $T$ のスパイク数はポアソン分布 $P(n) = (rT)^n e^{-rT}/n!$。発火間隔は指数分布 $p(\tau) = r e^{-r\tau}$。
   - 20 Hz・100 ms では平均 2 本、0 本の確率 13.5 %。発火間隔の中央値は 34.7 ms（平均 50 ms）。
   - 非一様な場合は、最大頻度で一様なポアソン列を作り、確率 $r(t)/r_\mathrm{max}$ で残す（間引き法）。
-problems: []
+problems: [p.mn.spikestats.0001, p.mn.spikestats.0005]
 papers: []
 simulations: []
 verification:

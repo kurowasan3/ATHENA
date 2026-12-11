@@ -18,7 +18,7 @@ resume: |
   - ヌルクライン：$dv/dt = 0$ や $dw/dt = 0$ となる点の集まり。2 つのヌルクラインの交点が固定点。
   - FitzHugh–Nagumo：$dv/dt = v - v^3/3 - w + I$、$dw/dt = \varepsilon(v + a - bw)$。$v$ ヌルクラインは 3 次関数、$w$ ヌルクラインは直線。
   - $a = 0.7$、$b = 0.8$、$\varepsilon = 0.08$、$I = 0$ の固定点は $(v, w) \approx (-1.199, -0.624)$。
-problems: []
+problems: [p.mn.reduced.0001]
 papers: []
 simulations: []
 verification:

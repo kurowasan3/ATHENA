@@ -19,7 +19,7 @@ resume: |
   - Morris–Lecar：Ca²⁺ 電流（瞬時に活性化）と K⁺ 電流（遅い変数 $w$）の 2 変数モデル。
   - Hopf の組：反復発火は $I \approx 91.3$ μA/cm² から約 10 Hz の有限の頻度で現れる。静止状態は $I \approx 93.9$ μA/cm²（Hopf 分岐）まで安定なまま共存する。
   - SNIC の組：$I \approx 39.96$ μA/cm² で安定な固定点が鞍点とぶつかって消え、頻度は 0 から $\sqrt{I - I_{\mathrm{SN}}}$ に比例して始まる。
-problems: []
+problems: [p.mn.reduced.0004, p.mn.reduced.0005]
 papers: []
 simulations: [sim.hh, sim.lif]
 verification:

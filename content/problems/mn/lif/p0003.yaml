@@ -1,0 +1,29 @@
+id: p.mn.lif.0003
+type: calculation
+difficulty: 1
+level: ua
+concepts: [mn.rate-model]
+statement: |
+  線形の発火率モデル $\tau_r\,dr/dt = -r + F$（$F$ は一定）で、$\tau_r = 20$ ms、$r(0) = 0$ とする。$r$ が最終値の 90 % に達するまでの時間を ms で求めよ。
+answer:
+  kind: numeric
+  value: 46.05
+  tolerance: 0.1
+  unit: ms
+  accept: ["46.1", "20*ln(10)"]
+  reject: ["18", "2.1", "20"]
+solution: |
+  $r(t) = F(1 - e^{-t/\tau_r})$ なので、$1 - e^{-t/\tau_r} = 0.9$ から $t = \tau_r\ln 10 = 20\times 2.303 = 46.05$ ms。
+
+  $0.9\tau_r = 18$ ms とするのは、指数関数の立ち上がりを直線と取り違えた誤り。
+lectures: [mn.lif.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -1,0 +1,42 @@
+id: p.mn.population.0002
+type: calculation
+difficulty: 2
+level: gr
+concepts: [mn.mean-field]
+statement: |
+  平均場の式
+
+  $$
+  \mu = C_E J\tau\,\bigl(\nu_\mathrm{ext} + \nu(1 - g\gamma)\bigr)
+  $$
+
+  で、$C_E = 400$、$J = 0.2$ mV、$\tau = 20$ ms、$\nu_\mathrm{ext} = 10$ Hz、ネットワークの発火頻度 $\nu = 15$ Hz、$g = 6$、$\gamma = 0.25$ とする。平均の入力 $\mu$ を mV で求めよ。
+answer:
+  kind: numeric
+  value: 4.0
+  tolerance: 0.02
+  unit: mV
+  accept: ["4", "400*0.2*0.02*(10 - 7.5)"]
+  reject: ["40", "16", "28"]
+solution: |
+  $C_E J\tau = 400\times 0.2\ \text{mV}\times 0.02\ \text{s} = 1.6$ mV·s なので
+
+  $$
+  \begin{aligned}
+  \mu &= 1.6\times(10 + 15\times(1 - 1.5))\\
+  &= 1.6\times 2.5 = 4.0\ \text{mV}.
+  \end{aligned}
+  $$
+
+  外部入力だけなら $1.6\times 10 = 16$ mV だが、ネットワークの抑制が興奮を上回る分（$15\times(-0.5) = -7.5$ Hz 相当）が差し引かれる。$\tau$ を ms のまま 20 と掛けると 1000 倍の誤りになる。
+lectures: [mn.population.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -1,0 +1,24 @@
+id: p.mn.coding.0005
+type: knowledge
+difficulty: 2
+level: ua
+concepts: [mn.mutual-information]
+statement: |
+  刺激ごとに 10 試行ずつ記録し、応答の度数分布をそのまま確率として相互情報量を計算した。この推定値について正しいものを選べ。
+answer:
+  kind: choice
+  options: ["真の値より小さく出やすい", "真の値より大きく出やすい", "試行数によらず偏りはない", "必ず 0 になる"]
+  correct: 1
+solution: |
+  少ない試行の度数分布では、刺激ごとの応答の分布が偶然に違って見えるので、応答が刺激をよく区別しているように見え、相互情報量は過大に推定される。講義の例（真値 0.288 bit）では、10 試行で 0.418、200 試行でも 0.296 だった。偏りの補正（シャッフルした値を引く、外挿する等）が必要である。
+lectures: [mn.coding.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

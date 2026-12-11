@@ -18,7 +18,7 @@ resume: |
   - 線形にすると、ステップ入力に $\tau_r$ で 63.2 %、$3\tau_r$ で 95.0 % まで近づく。
   - 自己興奮 $\tau_r\,dr/dt = -r + \varphi(wr + I)$。固定点は $r = \varphi(wr + I)$、安定条件は $w\varphi' < 1$。
   - $w = 8$、$\theta = 4$、$k = 1$ のシグモイドでは $|I| < 1.066$ で双安定。$I = 0$ の固定点は約 0.021（安定）、0.5（不安定）、0.979（安定）。
-problems: []
+problems: [p.mn.lif.0003, p.mn.lif.0004]
 papers: []
 simulations: []
 verification:

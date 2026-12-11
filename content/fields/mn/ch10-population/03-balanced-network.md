@@ -20,7 +20,7 @@ resume: |
   - g = 6、ν_ext = 10 Hz では釣り合いの解 20 Hz。平均場は K = 400、1600、6400、25600 で 1.37、11.15、15.45、17.68 Hz と近づく。
   - 外部入力だけの平均は 16 → 128 mV と増えるが、正味の平均は 14〜15 mV（閾値 20 mV より下）にとどまる。
   - K = 1600 のシミュレーション：約 10.4 Hz、CV 約 0.68。
-problems: []
+problems: [p.mn.population.0001, p.mn.population.0004]
 papers: []
 simulations: []
 verification:

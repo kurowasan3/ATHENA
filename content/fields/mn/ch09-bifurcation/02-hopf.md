@@ -19,7 +19,7 @@ resume: |
   - 超臨界（$\ell_1 < 0$）：分岐後に振幅 $\sqrt{\mu/|\ell_1|}$ の安定な周期解が生まれ、振幅は 0 から連続に増える。
   - 亜臨界（$\ell_1 > 0$）：分岐の手前に不安定な周期解があり、分岐点で大振幅の振動へ跳ぶ。手前の範囲で双安定。
   - FHN（a = 0.7、b = 0.8、ε = 0.08）と Morris–Lecar の Hopf の組はどちらも亜臨界。b = 0 の FHN 型は超臨界で、振幅は √ 則に従う（距離 4 倍で 2.05 倍）。
-problems: []
+problems: [p.mn.bifurcation.0002]
 papers: []
 simulations: []
 verification:

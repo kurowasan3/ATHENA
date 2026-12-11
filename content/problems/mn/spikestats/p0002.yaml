@@ -1,0 +1,34 @@
+id: p.mn.spikestats.0002
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mn.spike-variability]
+statement: |
+  絶対不応期 $d = 5$ ms をもつポアソン過程（不応期の後は一定の率で発火する）で、出力の平均発火頻度が $r = 40$ Hz だった。発火間隔の CV を求めよ。
+answer:
+  kind: numeric
+  value: 0.8
+  tolerance: 0.005
+  accept: ["0.80", "1 - 0.005*40"]
+  reject: ["1", "0.2", "0.64"]
+hints:
+  - 発火間隔は $d$ と指数分布の和。平均は $1/r$、標準偏差は指数分布の部分だけから来る。
+solution: |
+  発火間隔は $d + X$（$X$ は指数分布）。平均 $1/r = 25$ ms から $X$ の平均は $25 - 5 = 20$ ms で、指数分布の標準偏差は平均と同じ 20 ms。したがって
+
+  $$
+  \mathrm{CV} = \frac{20}{25} = 0.8 = 1 - dr.
+  $$
+
+  不応期があると間隔の短いものがなくなり、ポアソン過程（CV = 1）より規則的になる。0.64 は CV² で、問われているものと違う。
+lectures: [mn.spikestats.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

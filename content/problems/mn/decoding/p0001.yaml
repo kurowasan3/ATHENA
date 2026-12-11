@@ -1,0 +1,35 @@
+id: p.mn.decoding.0001
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mn.bayesian-decoding]
+statement: |
+  刺激 $\theta$ の事前分布が $N(0, 10^2)$（度）で、ある試行の尤度が $N(8, 6^2)$ のガウス関数だった。事後分布の平均を度で求めよ。
+answer:
+  kind: numeric
+  value: 5.882
+  tolerance: 0.01
+  unit: deg
+  accept: ["5.88", "8*100/136"]
+  reject: ["8", "4", "2.118"]
+hints:
+  - 事後の精度は精度の和。事後平均は精度で重みづけた平均。
+solution: |
+  精度（分散の逆数）は事前 $1/100$、尤度 $1/36$。事後平均は精度で重みづけた平均で
+
+  $$
+  \frac{0\times\frac{1}{100} + 8\times\frac{1}{36}}{\frac{1}{100} + \frac{1}{36}} = \frac{8\times 100}{136} = 5.88^\circ.
+  $$
+
+  尤度の最大値 8° から、事前分布の中心 0° の側へ引き寄せられる。事後の標準偏差は $\sqrt{1/(1/100 + 1/36)} = 5.14^\circ$ で、どちらの分布より狭い。
+lectures: [mn.decoding.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

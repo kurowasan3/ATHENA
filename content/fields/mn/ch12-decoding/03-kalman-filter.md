@@ -18,7 +18,7 @@ resume: |
   - 予測：$m^- = A m$、$P^- = A^2 P + Q$。更新：精度を足す $1/P = 1/P^- + \mathbf H^\top R^{-1} \mathbf H$。
   - $A = 0.95$、$Q = 1$、観測の情報 1 の例：定常の予測分散 1.548、事後分散 0.608。各ステップの観測だけを使うと分散 1。
   - シミュレーション（20000 ステップ）で約 0.60 と約 1.00。
-problems: []
+problems: [p.mn.decoding.0002]
 papers: []
 simulations: []
 verification:

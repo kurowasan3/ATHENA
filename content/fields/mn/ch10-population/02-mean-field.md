@@ -19,7 +19,7 @@ resume: |
   - 自己無撞着の式 $\nu = \phi(\mu(\nu), \sigma(\nu))$（$\phi$ は 7 章の Siegert の式）。
   - $C_E = 400$、$J = 0.2$ mV、$\nu_\mathrm{ext} = 2\nu_\mathrm{thr}$：g = 5、6、8 で 46.5、29.4、17.4 Hz。g = 6 の平均入力 16.5 mV は閾値 20 mV より下。
   - 5000 個のネットワークのシミュレーションでは g = 6 で 28.2 Hz（約 4 % 低い）、CV 約 0.69。
-problems: []
+problems: [p.mn.population.0002, p.mn.population.0003]
 papers: []
 simulations: []
 verification:

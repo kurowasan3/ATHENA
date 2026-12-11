@@ -1,0 +1,44 @@
+id: p.mn.synapse.0004
+type: calculation
+difficulty: 3
+level: ua
+concepts: [mn.ei-circuit]
+statement: |
+  線形化した E-I 回路で $w_{EE} = 1.5$、$w_{EI} = 2$、$w_{IE} = 2$、$w_{II} = 0.5$、$\tau_E = 10$ ms、$\tau_I = 5$ ms とする（この回路は安定）。抑制性の集団への入力 $h_I$ を少し増やしたときの、抑制性の集団の定常値の変化率 $dI/dh_I$ を求めよ。
+answer:
+  kind: numeric
+  value: -0.1538
+  tolerance: 0.002
+  accept: ["-0.154", "-0.5/3.25", "-2/13"]
+  reject: ["0.1538", "0.4615", "0.6667"]
+hints:
+  - $D = (1 - w_{EE})(1 + w_{II}) + w_{EI}w_{IE}$、$dI/dh_I = (1 - w_{EE})/D$。
+solution: |
+  $$
+  D = (1 - 1.5)(1 + 0.5) + 2\times 2 = 3.25
+  $$
+
+  なので
+
+  $$
+  \frac{dI}{dh_I} = \frac{1 - w_{EE}}{D} = \frac{-0.5}{3.25} = -0.154.
+  $$
+
+  抑制性の集団への入力を増やしたのに、その定常値が下がる（逆説的な効果）。$w_{EE} > 1$ で、興奮性の集団だけでは不安定な ISN だからである。安定性は、ヤコビ行列
+
+  $$
+  J = \begin{pmatrix}0.05 & -0.2\\ 0.4 & -0.3\end{pmatrix}\ \text{/ms}
+  $$
+
+  のトレース $-0.25$、行列式 $0.065$ から確かめられる。
+lectures: [mn.synapse.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

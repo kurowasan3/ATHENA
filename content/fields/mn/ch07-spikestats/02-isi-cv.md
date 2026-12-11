@@ -20,7 +20,7 @@ resume: |
   - CV = ISI の標準偏差 / 平均。ポアソン過程は 1、規則的な発火は 0 に近い。
   - 不応期 $d$ つきポアソン過程は $\mathrm{CV} = 1 - dr$、形 $k$ のガンマ過程は $1/\sqrt{k}$。
   - 雑音のある LIF（σ = 3 mV）：2 nA で CV 0.30、1.2 nA で 0.61、0.8 nA で 0.90。閾値より下で雑音が発火を引き起こすほど CV は 1 に近づく。
-problems: []
+problems: [p.mn.spikestats.0002, p.mn.spikestats.0004]
 papers: []
 simulations: []
 verification:

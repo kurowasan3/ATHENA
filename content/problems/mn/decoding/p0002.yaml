@@ -1,0 +1,30 @@
+id: p.mn.decoding.0002
+type: calculation
+difficulty: 3
+level: ua
+concepts: [mn.kalman-decoding]
+statement: |
+  1 次元のカルマンフィルタで、状態の遷移 $A = 0.9$、状態の雑音の分散 $Q = 1$、各ステップの観測の情報 $\mathbf H^\top R^{-1}\mathbf H = 2$ とする。定常状態での事後分散 $P$ を求めよ（数値的に反復してよい）。
+answer:
+  kind: numeric
+  value: 0.3605
+  tolerance: 0.001
+  accept: ["0.36", "0.36049"]
+  reject: ["0.5", "1.292", "0.333"]
+hints:
+  - 予測 $P^- = A^2P + Q$、更新 $1/P = 1/P^- + 2$ を繰り返す。
+solution: |
+  $P^- = 0.81P + 1$、$P = 1/(1/P^- + 2)$ を繰り返すと $P = 0.3605$、$P^- = 1.292$ に収束する。
+
+  観測だけを使うと分散は $1/2 = 0.5$。過去の推定を状態の式で持ち越すことで、0.36 まで下がる。1.292 は予測の段階の分散で、事後分散ではない。
+lectures: [mn.decoding.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

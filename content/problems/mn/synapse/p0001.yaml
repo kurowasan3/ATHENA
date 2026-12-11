@@ -1,0 +1,35 @@
+id: p.mn.synapse.0001
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mn.synapse-model]
+statement: |
+  シナプスのコンダクタンスを差の指数関数 $g(t) \propto e^{-t/\tau_d} - e^{-t/\tau_r}$ で表す。立ち上がり $\tau_r = 1$ ms、減衰 $\tau_d = 10$ ms のとき、頂点の時刻を ms で求めよ。
+answer:
+  kind: numeric
+  value: 2.558
+  tolerance: 0.005
+  unit: ms
+  accept: ["2.56", "10/9*ln(10)"]
+  reject: ["1", "10", "5.5"]
+hints:
+  - $dg/dt = 0$ とおくと $e^{-t/\tau_d}/\tau_d = e^{-t/\tau_r}/\tau_r$。
+solution: |
+  $dg/dt = 0$ から $\dfrac{1}{\tau_d}e^{-t/\tau_d} = \dfrac{1}{\tau_r}e^{-t/\tau_r}$。対数をとって
+
+  $$
+  t^* = \frac{\tau_r\tau_d}{\tau_d - \tau_r}\ln\frac{\tau_d}{\tau_r} = \frac{10}{9}\ln 10 = 2.558\ \text{ms}.
+  $$
+
+  頂点は $\tau_r$ より遅く、$\tau_d$ よりずっと早い。講義の例（0.5 ms と 5 ms）は時定数がすべて半分なので、頂点もちょうど半分の 1.28 ms になる。
+lectures: [mn.synapse.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

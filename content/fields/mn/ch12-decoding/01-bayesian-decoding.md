@@ -18,7 +18,7 @@ resume: |
   - ガウス同士なら、事後の精度（分散の逆数）は事前と尤度の精度の和。
   - 刺激が N(0, 10²) から選ばれるとき（18 個、100 ms）：最尤 6.97°、事後平均 5.52°（ベイズの下限 5.42°）。Cramér–Rao の 6.45° を下回る。
   - 事前分布が広いほど差は小さい（σp = 20° で 6.82° と 6.44°）。
-problems: []
+problems: [p.mn.decoding.0001, p.mn.decoding.0004]
 papers: []
 simulations: []
 verification:

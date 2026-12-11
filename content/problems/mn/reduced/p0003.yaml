@@ -1,0 +1,32 @@
+id: p.mn.reduced.0003
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mn.phase-plane]
+statement: |
+  問題 0001 の固定点（$I = 0.2$、$\varepsilon = 0.08$、$v = -1.069$）で、ヤコビ行列のトレースは $-0.208$、行列式は $0.089$ になる。この固定点の種類として正しいものを選べ。
+answer:
+  kind: choice
+  options: ["安定な結節（回転せずに近づく）", "安定な焦点（回転しながら近づく）", "鞍点", "不安定な焦点"]
+  correct: 1
+hints:
+  - $\det J$ と $\mathrm{tr}\,J$ の符号で安定性、$(\mathrm{tr}\,J)^2$ と $4\det J$ の大小で回転の有無がわかる。
+solution: |
+  $\det J = 0.089 > 0$ なので鞍点ではなく、$\mathrm{tr}\,J = -0.208 < 0$ なので安定である。さらに
+
+  $$
+  (\mathrm{tr}\,J)^2 = 0.043 < 4\det J = 0.357
+  $$
+
+  なので固有値は複素数で、軌道は回転しながら固定点に近づく（安定な焦点）。静止状態に戻るときに膜電位が減衰振動する（下にふれて戻る）ことに対応する。
+lectures: [mn.reduced.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

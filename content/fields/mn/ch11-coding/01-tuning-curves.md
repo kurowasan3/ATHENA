@@ -18,7 +18,7 @@ resume: |
   - 例：最大 50 Hz、基線 2 Hz、幅 20° のガウス型。好みの向きから 20° で 31.1 Hz、40° で 8.5 Hz、90° で 2 Hz。
   - 1 個の細胞では、同じ頻度を与える刺激が 2 つあり（左右の斜面）、ばらつきもあるので刺激は決まらない。
   - 余弦型チューニングで好みの向きが一様なら、集団ベクトル $\sum_i f_i(\theta)\,\mathbf e_i$ は刺激の向きを指す。
-problems: []
+problems: [p.mn.coding.0001]
 papers: []
 simulations: []
 verification:

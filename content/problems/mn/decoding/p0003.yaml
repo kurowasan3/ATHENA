@@ -1,0 +1,24 @@
+id: p.mn.decoding.0003
+type: knowledge
+difficulty: 2
+level: ua
+concepts: [mn.bayesian-decoding]
+statement: |
+  記録された細胞の好みの方向が一部の範囲に偏っている（ある範囲の細胞がほとんどない）とき、集団ベクトルと最尤推定のふるまいとして正しいものを選べ。
+answer:
+  kind: choice
+  options: ["どちらも偏らない", "集団ベクトルは系統的に偏るが、各細胞のチューニングを使う最尤推定は偏らない", "最尤推定だけが偏る", "どちらも同じ量だけ偏る"]
+  correct: 1
+solution: |
+  集団ベクトルは好みの方向の単位ベクトルを発火数で足すだけなので、好みの方向が一様に分布していることを暗に仮定している。偏りがあると、平均の応答からでも推定が系統的にずれる（講義では 30° を −26.3° と誤った）。最尤推定は各細胞のチューニング曲線をそのまま使うので、好みの方向の分布にかかわらず偏らない（講義では 30.3 ± 3.4°）。
+lectures: [mn.decoding.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

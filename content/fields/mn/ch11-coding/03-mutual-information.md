@@ -19,7 +19,7 @@ resume: |
   - 等確率の 2 刺激、5 Hz と 20 Hz のポアソン：窓 50 ms で 0.158 bit、100 ms で 0.288、1 s で 0.951（上限 1 bit）。
   - ガウス通信路：$\tfrac12\log_2(1 + \mathrm{SNR})$。SNR 1、3、15 で 0.5、1、2 bit。
   - 度数から推定すると過大になる：100 ms の例（真値 0.288）で、刺激ごと 10 試行なら 0.418、200 試行でも 0.296。
-problems: []
+problems: [p.mn.coding.0003, p.mn.coding.0004, p.mn.coding.0005]
 papers: []
 simulations: []
 verification:

@@ -18,7 +18,7 @@ resume: |
   - $\det J > 0$ かつ $\mathrm{tr}\,J < 0$ なら安定。$(\mathrm{tr}\,J)^2 < 4\det J$ なら回転しながら近づく（焦点）。
   - FitzHugh–Nagumo（$a = 0.7, b = 0.8, \varepsilon = 0.08$）：$I = 0$ の静止状態は安定な焦点。$I \approx 0.331$ で $\mathrm{tr}\,J = 0$ となり、それより大きい電流では反復発火（$I \approx 1.419$ まで）。
   - 興奮性：小さなずれは戻り、ある大きさを超えたずれは大きく遠回りして戻る。境目は狭い範囲だが厳密な閾値ではない。
-problems: []
+problems: [p.mn.reduced.0002, p.mn.reduced.0003]
 papers: []
 simulations: [sim.hh]
 verification:

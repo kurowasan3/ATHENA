@@ -1,0 +1,32 @@
+id: p.mn.spikestats.0005
+type: programming
+difficulty: 2
+level: ua
+concepts: [mn.poisson-process]
+statement: |
+  時間とともに変わる発火頻度 $r(t) = 20 + 15\sin(2\pi\cdot 2t)$ Hz（$t$ は秒）の非一様ポアソン過程のスパイク列を 5 秒分つくる手順を、間引き法で説明せよ。また、得られたスパイク列が正しいことを確かめる方法を 1 つ挙げよ。
+answer:
+  kind: self-graded
+rubric:
+  - r(t) の最大値 r_max = 35 Hz で一様なポアソン列をつくる（発火間隔を平均 1/r_max の指数分布から引いて足していく、など）ことを述べている
+  - 各スパイクを確率 r(t)/r_max で残し、それ以外を捨てることを述べている
+  - r_max が r(t) 以上でなければならない（下回る時刻があると頻度が足りなくなる）ことに触れている
+  - 確かめる方法として、多数の試行を重ねた PSTH が r(t) に一致すること、または総スパイク数の平均が ∫r dt = 100 に一致すること、などを挙げている
+solution: |
+  1. $r_\mathrm{max} = 35$ Hz（$r(t)$ の最大値）で一様なポアソン列をつくる。平均 $1/35$ 秒の指数分布から間隔を引いて足していき、5 秒を超えたら止める。
+  2. 各スパイクの時刻 $t_i$ で一様乱数 $u_i$ を引き、$u_i < r(t_i)/r_\mathrm{max}$ のものだけ残す。
+
+  $r_\mathrm{max}$ が $r(t)$ を下回る時刻があると、その時刻の頻度が足りなくなるので、$r_\mathrm{max} \ge \max r(t)$ が必要である。
+
+  確かめる方法の例：多数の試行をつくってスパイク時刻のヒストグラム（PSTH）を描き、$r(t)$ に重なるかを見る。また、5 秒間のスパイク数の平均は $\int_0^5 r\,dt = 100$ 本、分散も 100 本²（ポアソン分布）になるはずである。
+lectures: [mn.spikestats.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_self_graded_have_rubric
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

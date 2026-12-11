@@ -1,0 +1,30 @@
+id: p.mn.lif.0005
+type: derivation
+difficulty: 2
+level: ua
+concepts: [mn.fi-curve, mn.adaptation]
+statement: |
+  (1) LIF ニューロンの f–I 曲線の傾きが、レオベースの直上で無限大になる理由を、発火間隔の式から説明せよ。
+  (2) スパイクごとに増える適応電流を加えると、定常の f–I 曲線はどう変わるか。適応電流が負帰還として働くことに触れて説明せよ。
+answer:
+  kind: self-graded
+rubric:
+  - (1) 発火間隔 T が ln((V∞ − Vreset)/(V∞ − Vth)) を含み、I → I_rh で V∞ − Vth → 0 となって T が対数的に無限大になることを述べている
+  - (1) 頻度 f = 1/T が 0 に対数的にしか近づかないため、df/dI が無限大になることを述べている
+  - (2) 発火が多いほど適応電流が大きくなって実効的な入力が減る（負帰還）ことを述べている
+  - (2) その結果、定常の f–I 曲線の傾きが小さくなり（直線に近づき）、レオベース付近の急な立ち上がりがならされることを述べている
+solution: |
+  (1) 発火間隔は $T = t_\mathrm{ref} + \tau_m\ln\dfrac{V_\infty - V_\mathrm{reset}}{V_\infty - V_\mathrm{th}}$ で、$I \to I_\mathrm{rh}$ では $V_\infty - V_\mathrm{th} \propto I - I_\mathrm{rh} \to 0$ となるので、$T \approx \tau_m\ln\dfrac{1}{I - I_\mathrm{rh}}$ のように対数的に発散する。頻度 $f = 1/T$ は $1/\ln(\cdots)$ でしか 0 に近づかず、$df/dI$ は $I_\mathrm{rh}$ で無限大になる。
+
+  (2) 適応電流 $w$ はスパイクごとに増え、平均すると $b\tau_w f$ 程度の大きさになる。実効的な入力は $I - b\tau_w f$ に下がり、発火が多いほど入力が減る負帰還になる。定常の頻度は $f = F(I - b\tau_w f)$ を満たし、傾きは $F'/(1 + b\tau_w F')$ に下がる。とくにレオベース付近の無限大の傾きは有限の $1/(b\tau_w)$ 程度に抑えられ、f–I 曲線は直線に近くなる。
+lectures: [mn.lif.01, mn.lif.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_self_graded_have_rubric
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

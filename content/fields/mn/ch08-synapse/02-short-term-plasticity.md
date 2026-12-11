@@ -20,7 +20,7 @@ resume: |
   - $U = 0.5$、$\tau_\mathrm{rec} = 800$ ms：20 Hz で 2 発目は 0.53 倍、定常は 0.11 倍。
   - 1 秒あたりに伝わる量 $rUx_\mathrm{ss}$ は $1/\tau_\mathrm{rec}$ に飽和する（20 Hz で 1.14、100 Hz で 1.23、上限 1.25）。
   - 促通は放出確率 $u$ がスパイクごとに上がり、時定数 $\tau_f$ で戻ることで表す。
-problems: []
+problems: [p.mn.synapse.0003]
 papers: []
 simulations: []
 verification:

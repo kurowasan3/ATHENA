@@ -1,0 +1,36 @@
+id: p.mn.spikestats.0003
+type: calculation
+difficulty: 2
+level: ua
+concepts: [mn.spike-variability]
+statement: |
+  ある細胞の各試行のスパイク列はポアソン過程だが、試行ごとに発火頻度が平均 10 Hz、標準偏差 3 Hz でばらつく。0.5 秒の窓でのスパイク数の Fano 因子を求めよ。
+answer:
+  kind: numeric
+  value: 1.45
+  tolerance: 0.01
+  accept: ["1 + 9*0.5/10", "1.450"]
+  reject: ["1", "1.9", "0.45"]
+solution: |
+  窓のスパイク数 $N$ の分散は、ポアソンのばらつき $\langle r\rangle T$ と、頻度のばらつき $\mathrm{Var}(r)T^2$ の和になる（全分散の法則）。
+
+  $$
+  \begin{aligned}
+  F &= \frac{\langle r\rangle T + \mathrm{Var}(r)T^2}{\langle r\rangle T}\\
+  &= 1 + \frac{\mathrm{Var}(r)\,T}{\langle r\rangle}\\
+  &= 1 + \frac{9\times 0.5}{10} = 1.45.
+  \end{aligned}
+  $$
+
+  標準偏差 3 Hz を 2 乗し忘れると 1.15、$T$ を掛け忘れると 1.9 になる。頻度のばらつきの寄与は窓が長いほど大きくなる。
+lectures: [mn.spikestats.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

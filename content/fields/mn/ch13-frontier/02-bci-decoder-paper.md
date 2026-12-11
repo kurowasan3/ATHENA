@@ -20,7 +20,7 @@ resume: |
   - 変更 2：カーソルの位置は速度と分けて扱い、位置に関係した発火の変化が速度の復号を乱さないようにする。
   - 評価：目標到達までの時間、成功率、経路のまっすぐさ、Fitts の法則のスループット、長時間・長期の安定性。
   - 再現：論文の数値をそのまま再現するにはデータが要る。ここでは主張ごとに、何を確かめれば再現と言えるかを整理する。
-problems: []
+problems: [p.mn.frontier.0002, p.mn.frontier.0004]
 papers:
   - doi: "10.1038/nn.3265"
     citation: "Gilja V, Nuyujukian P, et al. A high-performance neural prosthesis enabled by control algorithm design. Nature Neuroscience 15: 1752–1757 (2012)."

@@ -1,0 +1,30 @@
+id: p.mn.lif.0004
+type: calculation
+difficulty: 3
+level: ua
+concepts: [mn.rate-model]
+statement: |
+  自己興奮の発火率モデル $\tau_r\,dr/dt = -r + \varphi(wr + I)$、$\varphi(x) = 1/(1 + e^{-(x - 4)})$、$w = 8$ で、入力を $I = 1.5$ にする（講義の双安定の範囲 $|I| < 1.066$ の外）。固定点は 1 つになる。その $r$ を小数第 3 位まで求めよ。
+answer:
+  kind: numeric
+  value: 0.996
+  tolerance: 0.002
+  accept: ["0.9958", "0.99579"]
+  reject: ["0.5", "0.021", "0.979"]
+hints:
+  - $r = \varphi(8r + 1.5)$ を数値的に解く。$r$ が 1 に近いことを予想して、$0.5 < r < 1$ で探す。
+solution: |
+  $g(r) = r - \varphi(8r + 1.5)$ の符号の変わる点を二分法で探すと、$r = 0.996$ だけが根になる。そこで $w\varphi' = 8\varphi(1 - \varphi) = 0.034 < 1$ なので安定である。
+
+  入力が双安定の範囲を超えると、低い活動の固定点と不安定な固定点がぶつかって消え（サドルノード分岐）、高い活動の固定点だけが残る。講義の $I = 0$ の高い固定点 0.979 より、入力の分だけ 1 に近い。
+lectures: [mn.lif.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

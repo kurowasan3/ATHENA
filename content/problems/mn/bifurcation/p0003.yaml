@@ -1,0 +1,24 @@
+id: p.mn.bifurcation.0003
+type: knowledge
+difficulty: 1
+level: ua
+concepts: [mn.prc, mn.bifurcation-theory]
+statement: |
+  ある細胞に一定電流を少しずつ強くして入れたところ、発火が始まった直後の頻度は 0.5 Hz と非常に低く、電流を増やすと頻度は連続的に増えた。この細胞の興奮性のクラスと、典型的な分岐の組み合わせとして正しいものを選べ。
+answer:
+  kind: choice
+  options: ["クラス I・SNIC（鞍点–結節）", "クラス II・Hopf", "クラス III・分岐なし", "クラス II・SNIC（鞍点–結節）"]
+  correct: 0
+solution: |
+  任意に低い頻度から連続に発火が始まるのはクラス I の特徴で、典型的には周期軌道の上で固定点が消える SNIC 分岐による（問題 0001 のボトルネックで周期が発散する）。クラス II（Hopf など）では、発火は有限の頻度で突然始まる。クラス III は一定電流では 1 発しか出ない。
+lectures: [mn.bifurcation.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

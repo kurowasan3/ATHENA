@@ -1,0 +1,29 @@
+id: p.mn.coding.0001
+type: calculation
+difficulty: 1
+level: ua
+concepts: [mn.tuning-curve]
+statement: |
+  ガウス型のチューニング曲線 $f(\theta) = 2 + 48\exp\!\left(-\dfrac{(\theta - \theta_0)^2}{2\cdot 20^2}\right)$ Hz（角度は度）で、好みの向き $\theta_0$ から 30° 離れた刺激に対する平均の発火頻度を求めよ。
+answer:
+  kind: numeric
+  value: 17.58
+  tolerance: 0.05
+  unit: Hz
+  accept: ["17.6", "2 + 48*exp(-1.125)"]
+  reject: ["15.58", "31.1", "50"]
+solution: |
+  $(30)^2/(2\times 400) = 1.125$ なので $f = 2 + 48e^{-1.125} = 2 + 48\times 0.3247 = 17.58$ Hz。
+
+  基線の 2 Hz を足し忘れると 15.58 Hz。
+lectures: [mn.coding.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

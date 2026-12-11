@@ -18,7 +18,7 @@ resume: |
   - 2 次元の回転（2 Hz）を 60 個の細胞に埋め込み雑音を加えた例：上位 2 成分で 79 %、参加率 3.1。dP/dt = MP の当てはめで 1.98 Hz の回転を回収。
   - 回転のダイナミクスがない「順番に山が来る」活動でも、上位 2 成分では回転に見える（反対称部分の割合 0.96）。
   - 低次元の構造の主張には、帰無モデルとの比較が欠かせない。
-problems: []
+problems: [p.mn.frontier.0001, p.mn.frontier.0003]
 papers:
   - doi: "10.1038/nature11129"
     citation: "Churchland MM, Cunningham JP, Kaufman MT, et al. Neural population dynamics during reaching. Nature 487: 51–56 (2012)."

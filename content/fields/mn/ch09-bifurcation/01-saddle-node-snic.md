@@ -19,7 +19,7 @@ resume: |
   - 鞍点–結節分岐の標準形 $\dot x = \mu + x^2$。$\mu < 0$ で 2 つの固定点、$\mu = 0$ で合体、$\mu > 0$ で消える。
   - 固定点が消えた直後は「ボトルネック」を通るのに $\pi/\sqrt{\mu}$ かかる。周期がこれで決まるので頻度は $\sqrt{\mu}$ に比例。
   - θ ニューロン $\dot\theta = (1 - \cos\theta) + (1 + \cos\theta)I$ の周期は $\pi/\sqrt{I}$。$x = \tan(\theta/2)$ で標準形に一致する。
-problems: []
+problems: [p.mn.bifurcation.0001, p.mn.bifurcation.0003]
 papers: []
 simulations: []
 verification:

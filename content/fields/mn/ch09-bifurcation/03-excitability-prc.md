@@ -21,7 +21,7 @@ resume: |
   - SNIC 型（Morris–Lecar、I = 42、6.9 Hz）：PRC はほぼ非負、最大 0.066 /mV。θ ニューロンでは ∝ 1 + cos θ。
   - Hopf 型（I = 95、11.0 Hz）：位相 0.2〜0.65 付近に負の領域（最小 −0.0052 /mV、最大の約 2 割）。
   - 興奮性の結合では、PRC に負の部分がある型の方が同期しやすいと考えられている（モデルや条件による）。
-problems: []
+problems: [p.mn.bifurcation.0003, p.mn.bifurcation.0004]
 papers: []
 simulations: []
 verification:

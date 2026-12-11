@@ -1,0 +1,31 @@
+id: p.mn.coding.0003
+type: calculation
+difficulty: 1
+level: ua
+concepts: [mn.mutual-information]
+statement: |
+  4 つの刺激が確率 1/2、1/4、1/8、1/8 で現れる。刺激のエントロピーを bit で求めよ。
+answer:
+  kind: numeric
+  value: 1.75
+  tolerance: 0.005
+  unit: bit
+  accept: ["7/4", "1.750"]
+  reject: ["2", "1.2130", "1.5"]
+solution: |
+  $$
+  H = \tfrac12\cdot 1 + \tfrac14\cdot 2 + 2\times\tfrac18\cdot 3 = 1.75\ \text{bit}.
+  $$
+
+  等確率なら 2 bit だが、偏りがあると小さくなる。応答がこの刺激について運べる情報（相互情報量）の上限は 1.75 bit である。自然対数で計算すると 1.213（nat）になる。
+lectures: [mn.coding.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

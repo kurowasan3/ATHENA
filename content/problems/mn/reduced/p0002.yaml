@@ -1,0 +1,38 @@
+id: p.mn.reduced.0002
+type: calculation
+difficulty: 3
+level: ua
+concepts: [mn.phase-plane]
+statement: |
+  FitzHugh–Nagumo モデルで $a = 0.7$、$b = 0.8$ とし、講義と違って $\varepsilon = 0.1$ とする。電流 $I$ を 0 から増やしていったとき、固定点のヤコビ行列のトレースが初めて 0 になる $I$ を小数第 3 位まで求めよ。
+answer:
+  kind: numeric
+  value: 0.341
+  tolerance: 0.003
+  accept: ["0.34", "0.3411"]
+  reject: ["0.331", "0.959", "-0.341"]
+hints:
+  - $\mathrm{tr}\,J = 1 - v^2 - \varepsilon b$。これが 0 になる $v$（静止側なので負）を先に求める。
+  - その $v$ が固定点になる $I$ は、$I = w - v + v^3/3$、$w = (v + a)/b$ から決まる。
+solution: |
+  $\mathrm{tr}\,J = (1 - v^2) + (-\varepsilon b) = 0$ から $v^2 = 1 - 0.08 = 0.92$、静止側の枝なので $v = -0.9592$。この点が固定点になる電流は
+
+  $$
+  \begin{aligned}
+  w &= \frac{v + 0.7}{0.8} = -0.3240,\\
+  I &= w - v + \frac{v^3}{3} = 0.341.
+  \end{aligned}
+  $$
+
+  $\varepsilon = 0.08$ の講義の値 0.331 より少し大きい。$\varepsilon$ が大きいほど $w$ の負帰還による減衰 $-\varepsilon b$ が強くなり、不安定になるには $v$ ヌルクラインのより平らな（傾きの小さい）点、つまり極小に近い点まで固定点を動かす必要があるためである。$v = -0.959$ を答えるのは取り違え。
+lectures: [mn.reduced.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

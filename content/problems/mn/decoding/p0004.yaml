@@ -1,0 +1,29 @@
+id: p.mn.decoding.0004
+type: derivation
+difficulty: 3
+level: ua
+concepts: [mn.bayesian-decoding, mn.fisher-information]
+statement: |
+  講義の例では、事後平均の誤差（5.52°）が Cramér–Rao の下限（6.45°）を下回った。これは Cramér–Rao の不等式に反するか。理由とともに説明せよ。また、事前分布が広くなると差が小さくなる理由も述べよ。
+answer:
+  kind: self-graded
+rubric:
+  - 反しないと結論している
+  - Cramér–Rao の下限は偏りのない推定量に対するもので、事後平均は事前分布の中心へ引き寄せる偏りをもつことを述べている
+  - 刺激が事前分布に従って選ばれるときの平均の誤差で比べると、偏りのある推定量の方が小さくなりうること（偏りと分散のトレードオフ）を述べている
+  - 事前分布が広いと事前の情報が弱くなり、事後平均が最尤推定に近づくので差が小さくなることを述べている
+solution: |
+  反しない。Cramér–Rao の不等式は偏りのない推定量の分散の下限である。事後平均は、尤度の最大値を事前分布の中心（0°）の側へ引き寄せるので、真の刺激に対して偏りをもつ。偏りを少し許すことで分散を大きく減らせるので、刺激が事前分布から選ばれるという条件のもとでの平均の 2 乗誤差は、偏りのない推定量の下限より小さくなりうる。その正しい下限は、事前の精度を加えたベイズの下限（講義では 5.42°）である。
+
+  事前分布が広いと事前の精度 $1/\sigma_p^2$ が小さくなり、事後平均の引き寄せが弱まって最尤推定に近づくので、差は小さくなる（講義では $\sigma_p = 20^\circ$ で 6.82° と 6.44°）。
+lectures: [mn.decoding.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_self_graded_have_rubric
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

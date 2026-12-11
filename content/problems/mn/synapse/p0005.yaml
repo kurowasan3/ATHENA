@@ -1,0 +1,31 @@
+id: p.mn.synapse.0005
+type: derivation
+difficulty: 2
+level: ua
+concepts: [mn.synapse-model]
+statement: |
+  逆転電位が静止膜電位と等しい抑制性シナプス（シャント抑制）は、それだけでは膜電位を動かさない。それでも興奮性入力に対する応答を弱める理由を、コンダクタンス型のモデルの式を使って説明せよ。電流型のモデルではこの効果が表せない理由も述べよ。
+answer:
+  kind: self-graded
+rubric:
+  - 抑制の電流 g_inh (V − E_inh) が、V = E_inh（静止電位）では 0 なので、単独では電位を動かさないことを述べている
+  - 興奮性入力で V が上がると V − E_inh > 0 となって外向きの電流が流れ、脱分極を打ち消すことを述べている
+  - 全コンダクタンスが増えて入力抵抗と膜の時定数が下がり、EPSP が小さく短くなることを述べている
+  - 電流型では電流が膜電位によらない一定の値（ここでは 0）になるので、この電位依存の効果が表せないことを述べている
+solution: |
+  抑制の電流は $I_\mathrm{inh} = g_\mathrm{inh}(V - E_\mathrm{inh})$ で、$E_\mathrm{inh}$ が静止電位と同じなら、静止状態では $V - E_\mathrm{inh} = 0$ なので電流は流れない。
+
+  興奮性入力で $V$ が上がると $V - E_\mathrm{inh} > 0$ となり、外向きの電流が流れて脱分極を打ち消す。言いかえると、膜の全コンダクタンスが $g_L + g_\mathrm{inh}$ に増え、入力抵抗と時定数がどちらも下がるので、同じ興奮性の電流に対する EPSP は小さく短くなる。
+
+  電流型のモデルでは抑制の電流を膜電位によらない値で表すので、$V$ を静止電位に固定した近似では 0 になり、効果が消えてしまう。シャント抑制は、コンダクタンス型の $V$ 依存性があって初めて表せる。
+lectures: [mn.synapse.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_self_graded_have_rubric
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

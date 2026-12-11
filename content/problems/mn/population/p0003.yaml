@@ -1,0 +1,39 @@
+id: p.mn.population.0003
+type: calculation
+difficulty: 2
+level: gr
+concepts: [mn.mean-field]
+statement: |
+  問題 0002 と同じ条件で、入力のゆらぎ
+
+  $$
+  \sigma = \sqrt{C_E J^2\tau\,\bigl(\nu_\mathrm{ext} + \nu(1 + g^2\gamma)\bigr)}
+  $$
+
+  を mV で求めよ。
+answer:
+  kind: numeric
+  value: 7.155
+  tolerance: 0.01
+  unit: mV
+  accept: ["7.16", "sqrt(51.2)"]
+  reject: ["51.2", "2.83", "3.578"]
+solution: |
+  $C_E J^2\tau = 400\times 0.04\times 0.02 = 0.32$ mV²·s、$\nu_\mathrm{ext} + \nu(1 + g^2\gamma) = 10 + 15\times 10 = 160$ Hz なので
+
+  $$
+  \sigma = \sqrt{0.32\times 160} = \sqrt{51.2} = 7.16\ \text{mV}.
+  $$
+
+  平均では興奮と抑制が打ち消し合ったが、ゆらぎ（分散）は足し合わさるので大きく残る。平均 4 mV は閾値よりずっと下でも、7 mV 程度のゆらぎで発火が起こる（ゆらぎで駆動される不規則な発火）。$\sigma^2 = 51.2$ を答えるのは誤り。
+lectures: [mn.population.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

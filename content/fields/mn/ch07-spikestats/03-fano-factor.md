@@ -19,7 +19,7 @@ resume: |
   - 更新過程では、窓が長いと $F \to \mathrm{CV}^2$。CV = 0.5 のガンマ過程（20 Hz）では 10 ms で 0.80、100 ms で 0.33、1 s で 0.26。
   - 試行ごとに頻度が揺らぐと $F = 1 + \mathrm{Var}(r)\,T/\langle r \rangle$（ポアソン過程の場合）。平均 20 Hz・標準偏差 5 Hz・1 s で 2.25。
   - CV と Fano 因子は別の量で、片方だけではスパイク列のばらつきを決められない。
-problems: []
+problems: [p.mn.spikestats.0003, p.mn.spikestats.0004]
 papers: []
 simulations: []
 verification:

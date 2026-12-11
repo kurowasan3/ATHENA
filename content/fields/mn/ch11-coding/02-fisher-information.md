@@ -18,7 +18,7 @@ resume: |
   - Cramér–Rao：偏りのない推定量の分散は $1/I_F$ 以上。
   - 1 個の細胞の情報は好みの向きで 0、斜面（±27°）で最大 0.0080 /deg²（100 ms）。
   - 18 個（20° おき）で 0.0240 /deg²、下限の標準偏差 6.45°。36 個で 4.56°。最尤推定は 6.88°（100 ms）、2.04°（1 s、下限 2.04°）。
-problems: []
+problems: [p.mn.coding.0002]
 papers: []
 simulations: []
 verification:
