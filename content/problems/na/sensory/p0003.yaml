@@ -1,0 +1,27 @@
+id: p.na.sensory.0003
+type: calculation
+difficulty: 2
+level: ua
+concepts: [na.auditory-system]
+statement: |
+  頭を半径 8.75 cm の球、音速を 343 m/s とし、ウッドワースの式 $(a/c)(\theta + \sin\theta)$ で、正面から 30° の方向の音源の両耳時間差を µs で求めよ。
+answer:
+  kind: numeric
+  value: 261.1
+  tolerance: 0.2
+  unit: "µs"
+  accept: ["261", "0.0875/343*(pi/6 + 0.5)*1e6"]
+  reject: ["656", "133.6", "127.6"]
+solution: |
+  $\theta = \pi/6 = 0.524$、$\sin\theta = 0.5$ なので $0.0875/343\times 1.024 = 2.61\times 10^{-4}$ s $= 261$ µs。真横（656 µs）の約 4 割。脳幹はこれよりずっと小さな時間差も区別するとされる。
+lectures: [na.sensory.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

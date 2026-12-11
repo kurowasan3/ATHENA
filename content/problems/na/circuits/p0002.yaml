@@ -1,0 +1,33 @@
+id: p.na.circuits.0002
+type: calculation
+difficulty: 3
+level: gr
+concepts: [na.ei-balance]
+statement: |
+  線形の E-I 回路で $w_{EE} = 1.5$、$w_{EI} = 2$、$w_{IE} = 2$、$w_{II} = 1$、$\tau_E = 10$ ms、$\tau_I = 5$ ms とする。固定点のまわりの減衰振動の周波数を Hz で求めよ。
+answer:
+  kind: numeric
+  value: 27.28
+  tolerance: 0.05
+  unit: "Hz"
+  accept: ["27.3", "27.278"]
+  reject: ["171.4", "30.8", "350"]
+solution: |
+  ヤコビ行列は
+
+  $$
+  J = \begin{pmatrix}50 & -200\\ 400 & -400\end{pmatrix}\ \text{s}^{-1}
+  $$
+
+  で、トレース −350、行列式 60000。固有値は $-175 \pm 171.4i$ s⁻¹ なので、周波数は $171.4/(2\pi) = 27.3$ Hz。虚部をそのまま Hz とするのは誤り。
+lectures: [na.circuits.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

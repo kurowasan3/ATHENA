@@ -18,7 +18,7 @@ resume: |
   - 典型的な流れ：視床 → Ⅳ → Ⅱ/Ⅲ → Ⅴ → 皮質下、Ⅵ → 視床。
   - 錐体細胞（興奮性、約 8 割）と抑制性の介在ニューロン（約 2 割：PV・SST・VIP など）。
   - CSD = −σ ∂²φ/∂z²。100 µm 間隔で [0, −0.1, −0.3, −0.1, 0] mV、σ = 0.3 S/m なら内側 3 点で +3、−12、+3 µA/mm³（中央が吸い込み）。
-problems: []
+problems: [p.na.circuits.0001]
 papers: []
 simulations: []
 verification:

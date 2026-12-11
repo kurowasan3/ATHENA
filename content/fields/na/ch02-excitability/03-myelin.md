@@ -17,7 +17,7 @@ resume: |
   - 髄鞘：オリゴデンドロサイト（中枢）・シュワン細胞（末梢）が膜を何重にも巻いた絶縁層。ランビエ絞輪にだけ Na⁺ チャネルが集まる。
   - 膜抵抗が 50 倍になると λ は √50 倍：直径 10 µm で 2.24 mm → 15.8 mm。絞輪の間隔 1 mm での受動的な減衰（直流）は 0.94 倍。
   - 跳躍伝導の速さ ≈ 絞輪の間隔 / 1 絞輪あたりの遅れ：1 mm / 20 µs = 50 m/s。有髄線維の速さは直径にほぼ比例（Rushton、1951）。
-problems: []
+problems: [p.na.excitability.0004]
 papers:
   - doi: "10.1113/jphysiol.1951.sp004655"
     citation: "Rushton WAH. A theory of the effects of fibre size in medullated nerve. Journal of Physiology 115: 101–122 (1951)."

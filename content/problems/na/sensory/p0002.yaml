@@ -1,0 +1,27 @@
+id: p.na.sensory.0002
+type: calculation
+difficulty: 2
+level: ua
+concepts: [na.auditory-system]
+statement: |
+  グリーンウッド関数 $f = 165.4(10^{2.1x} - 0.88)$（$x$ は蝸牛頂からの相対位置）で、$x = 0.75$ の位置の特徴周波数を Hz で求めよ。
+answer:
+  kind: numeric
+  value: 6070.8
+  tolerance: 1
+  unit: "Hz"
+  accept: ["6071", "165.4*(10^(2.1*0.75) - 0.88)"]
+  reject: ["6216", "1710", "20677"]
+solution: |
+  $10^{1.575} = 37.58$、$165.4\times(37.58 - 0.88) = 6071$ Hz。0.88 を引き忘れると 6216 Hz。蝸牛の基部に近いほど高い周波数に対応する。
+lectures: [na.sensory.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

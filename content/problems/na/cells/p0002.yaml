@@ -1,0 +1,27 @@
+id: p.na.cells.0002
+type: calculation
+difficulty: 2
+level: ub
+concepts: [na.neuron-morphology]
+statement: |
+  膜の総面積 $3\times 10^4$ µm² の細胞全体が等電位だとすると、比膜抵抗 30 kΩ·cm² のときの入力抵抗は何 MΩ か。
+answer:
+  kind: numeric
+  value: 100
+  tolerance: 0.2
+  unit: "MΩ"
+  accept: ["100.0", "30e3/3e-4/1e6"]
+  reject: ["0.1", "1000", "9"]
+solution: |
+  $3\times 10^4\ \mu\text{m}^2 = 3\times 10^{-4}$ cm² なので、$30\times 10^3/3\times 10^{-4} = 10^8$ Ω $= 100$ MΩ。面積の換算（1 cm² = $10^8$ µm²）を誤りやすい。
+lectures: [na.cells.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

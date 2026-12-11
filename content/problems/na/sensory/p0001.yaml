@@ -1,0 +1,27 @@
+id: p.na.sensory.0001
+type: calculation
+difficulty: 1
+level: ua
+concepts: [na.somatosensory]
+statement: |
+  ウェーバー比 5 % のとき、刺激の強さ 1 から 100 までのあいだに区別できる段階の数を求めよ。
+answer:
+  kind: numeric
+  value: 94.39
+  tolerance: 0.05
+  unit: "段階"
+  accept: ["94.4", "ln(100)/ln(1.05)"]
+  reject: ["1980", "20", "92.1"]
+solution: |
+  $\ln 100/\ln 1.05 = 4.605/0.0488 = 94.4$。段階は強さの対数で等間隔に並ぶ。$\ln 1.05$ を $0.05$ と近似すると 92.1。
+lectures: [na.sensory.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

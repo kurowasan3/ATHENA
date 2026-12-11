@@ -1,0 +1,27 @@
+id: p.na.spinal.0002
+type: calculation
+difficulty: 1
+level: ub
+concepts: [na.peripheral-nerve]
+statement: |
+  運動神経伝導検査で、肘と手首の 2 点の距離が 30 cm、2 点で刺激したときの潜時の差が 5.5 ms だった。伝導速度を m/s で求めよ。
+answer:
+  kind: numeric
+  value: 54.55
+  tolerance: 0.05
+  unit: "m/s"
+  accept: ["54.5", "0.30/5.5e-3"]
+  reject: ["5.45", "60", "0.0545"]
+solution: |
+  $0.30/0.0055 = 54.5$ m/s。2 点の潜時の差をとることで、神経筋接合部と筋の遅れが打ち消される。
+lectures: [na.spinal.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

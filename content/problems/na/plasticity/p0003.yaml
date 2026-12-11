@@ -1,0 +1,26 @@
+id: p.na.plasticity.0003
+type: calculation
+difficulty: 1
+level: gr
+concepts: [na.cortical-reorganization]
+statement: |
+  両眼の入力の相関行列が $\begin{pmatrix}1 & 0.3\\ 0.3 & 1\end{pmatrix}$ のとき、差のモード $(1, -1)/\sqrt2$ の固有値を求めよ。
+answer:
+  kind: numeric
+  value: 0.7
+  tolerance: 0.002
+  accept: ["0.70", "1 - 0.3"]
+  reject: ["1.3", "0.3", "1"]
+solution: |
+  $C(1, -1)^\top = (1 - 0.3, 0.3 - 1)^\top = 0.7(1, -1)^\top$ なので固有値 0.7。和のモードは 1.3。和を一定に保つ正規化のもとでは差のモードだけが育ち、片眼の優位が生じる。相関が小さいほど差のモードは速く育つ。
+lectures: [na.plasticity.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

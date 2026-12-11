@@ -1,0 +1,24 @@
+id: p.na.motor.0003
+type: calculation
+difficulty: 2
+level: ua
+concepts: [na.motor-cortex]
+statement: |
+  集団ベクトルを計算するとき、各ニューロンの発火率から基礎の発火率を引いてから好みの方向を重みづけて足す理由として正しいものを選べ。
+answer:
+  kind: choice
+  options: ["計算を速くするため", "好みの方向の分布に偏りがあっても、基礎の発火率による向きのずれが生じないようにするため", "発火率を正の値に保つため", "基礎の発火率は運動の方向をよく表すため"]
+  correct: 1
+solution: |
+  基礎の発火率は運動の方向によらないので、方向の情報をもたない。しかし好みの方向が偶然どちらかに偏っていると、基礎の発火率を足した分だけ集団ベクトルがその向きに引っ張られる。講義では、基礎を引かないと最大 21.4° の誤差、引くと 2.5° だった。
+lectures: [na.motor.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

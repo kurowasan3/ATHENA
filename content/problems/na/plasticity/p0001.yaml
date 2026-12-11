@@ -1,0 +1,26 @@
+id: p.na.plasticity.0001
+type: calculation
+difficulty: 1
+level: gr
+concepts: [na.ltp]
+statement: |
+  NMDA 受容体の Mg²⁺ ブロック $B(V) = 1/(1 + [\mathrm{Mg}]/3.57\cdot e^{-0.062V})$ で、[Mg] = 1 mM、$V = -30$ mV のときの開いている割合を求めよ。
+answer:
+  kind: numeric
+  value: 0.3572
+  tolerance: 0.001
+  accept: ["0.357", "1/(1 + exp(0.062*30)/3.57)"]
+  reject: ["0.6428", "0.044", "0.986"]
+solution: |
+  $e^{0.062\times 30} = e^{1.86} = 6.42$、$B = 1/(1 + 6.42/3.57) = 0.357$。−70 mV（0.044）から 8 倍。後膜の脱分極がこの程度あると、NMDA 受容体を通る Ca²⁺ が LTP を引き起こしうる。
+lectures: [na.plasticity.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

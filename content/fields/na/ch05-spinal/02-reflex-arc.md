@@ -18,7 +18,7 @@ resume: |
   - 伸張反射（膝蓋腱反射）：筋紡錘 → Ia 線維 → α 運動ニューロン（単シナプス） → 同じ筋。拮抗筋は Ia 抑制性介在ニューロンで抑制（相反抑制）。
   - 潜時の見積もり：0.5 m/70 m/s + 0.5 m/60 m/s + 2 ms ≈ 17.5 ms。
   - 遅れ τ の負帰還 x′ = −K x(t−τ) は Kτ = π/2 で持続振動（周期 4τ）。τ = 25 ms なら K = 62.8 s⁻¹、10 Hz。反射の利得が上がるとクローヌスの説明になる。
-problems: []
+problems: [p.na.spinal.0001, p.na.spinal.0003]
 papers: []
 simulations: []
 verification:

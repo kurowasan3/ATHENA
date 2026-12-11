@@ -1,0 +1,27 @@
+id: p.na.cells.0003
+type: calculation
+difficulty: 1
+level: ub
+concepts: [na.axonal-transport]
+statement: |
+  長さ 0.6 m の軸索の末端まで、速い軸索輸送（200 mm/日）で物質を運ぶには何日かかるか。
+answer:
+  kind: numeric
+  value: 3
+  tolerance: 0.01
+  unit: "日"
+  accept: ["3.0", "600/200"]
+  reject: ["0.003", "300", "1.2"]
+solution: |
+  $600\ \text{mm}/200\ \text{mm/日} = 3$ 日。拡散だけでは何百年もかかる距離を、モータータンパク質が微小管の上を歩いて運ぶ。
+lectures: [na.cells.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

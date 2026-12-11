@@ -1,0 +1,27 @@
+id: p.na.motor.0001
+type: calculation
+difficulty: 2
+level: ua
+concepts: [na.corticospinal]
+statement: |
+  手の筋で、MEP 潜時 22 ms、手首の刺激で M 波 4 ms、F 波 30 ms だった。末梢の伝導時間を $(F + M - 1)/2$ として、中枢運動伝導時間を ms で求めよ。
+answer:
+  kind: numeric
+  value: 5.5
+  tolerance: 0.02
+  unit: "ms"
+  accept: ["5.50", "22 - (30 + 4 - 1)/2"]
+  reject: ["16.5", "4", "6"]
+solution: |
+  末梢 $= (30 + 4 - 1)/2 = 16.5$ ms、中枢 $= 22 - 16.5 = 5.5$ ms。数値は計算のための例である。
+lectures: [na.motor.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -1,0 +1,27 @@
+id: p.na.synapse.0002
+type: calculation
+difficulty: 2
+level: ub
+concepts: [na.chemical-synapse]
+statement: |
+  問題 0001 のシナプスで、量子の大きさ $q = 0.4$ mV のとき、EPSP の振幅の標準偏差 $q\sqrt{np(1-p)}$ を mV で求めよ。
+answer:
+  kind: numeric
+  value: 0.4525
+  tolerance: 0.001
+  unit: "mV"
+  accept: ["0.453", "0.4*sqrt(8*0.2*0.8)"]
+  reject: ["0.64", "0.2048", "0.5657"]
+solution: |
+  $0.4\sqrt{8\times 0.2\times 0.8} = 0.4\times 1.131 = 0.453$ mV。平均は $npq = 0.64$ mV で、試行ごとのばらつきは平均の 7 割に達する。分散 $q^2np(1-p) = 0.205$ mV² と取り違えないこと。
+lectures: [na.synapse.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

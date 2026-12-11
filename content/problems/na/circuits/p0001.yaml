@@ -1,0 +1,36 @@
+id: p.na.circuits.0001
+type: calculation
+difficulty: 2
+level: gr
+concepts: [na.cortical-layers]
+statement: |
+  50 µm 間隔の 5 点で、電位が上から $[0, -0.2, -0.5, -0.2, 0]$ mV、導電率 0.3 S/m だった。中央の点の電流源密度 $-\sigma\,\partial^2\phi/\partial z^2$ を µA/mm³ で求めよ。
+answer:
+  kind: numeric
+  value: -72
+  tolerance: 0.1
+  unit: "µA/mm³"
+  accept: ["-72.0", "-0.3*(-0.2 + 1.0 - 0.2)*1e-3/(50e-6)^2/1000"]
+  reject: ["72", "-18", "-0.072"]
+solution: |
+  2 階差分の分子は $-0.2 - 2\times(-0.5) - 0.2 = 0.6$ mV、分母は $(50\ \mu\text{m})^2 = 2.5\times 10^{-9}$ m² で、
+
+  $$
+  \begin{aligned}
+  \mathrm{CSD} &= -0.3\times\frac{0.6\times 10^{-3}}{2.5\times 10^{-9}}\\
+  &= -7.2\times 10^4\ \text{A/m}^3,
+  \end{aligned}
+  $$
+
+  $-72$ µA/mm³（吸い込み）。1 mm³ = $10^{-9}$ m³ の換算に注意。
+lectures: [na.circuits.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

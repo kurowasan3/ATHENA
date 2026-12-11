@@ -17,7 +17,7 @@ resume: |
   - 活動電位が終末に届く → 電位依存性 Ca²⁺ チャネルが開く → Ca²⁺ が小胞の膜融合を引き起こす → 伝達物質が間隙に放出 → 後膜の受容体に結合。
   - 量子仮説：伝達物質は小胞 1 個分（量子）ずつ放出される。n = 10、p = 0.3、q = 0.5 mV の二項モデルで、平均 1.5 mV、標準偏差 0.72 mV、失敗 2.8 %。
   - 放出は Ca²⁺ 濃度のおよそ 4 乗に比例するとされ、Ca²⁺ が半分で 1/16。
-problems: []
+problems: [p.na.synapse.0001, p.na.synapse.0002, p.na.synapse.0003]
 papers:
   - doi: "10.1113/jphysiol.1954.sp005129"
     citation: "del Castillo J, Katz B. Quantal components of the end-plate potential. Journal of Physiology 124: 560–573 (1954)."

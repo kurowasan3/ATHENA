@@ -19,7 +19,7 @@ resume: |
   - 分類：Aα（Ia, Ib）最も速い、Aβ（II）触覚、Aδ（III）鋭い痛み、C（IV）無髄・遅い（約 1 m/s 前後）。
   - 神経伝導検査：2 点で刺激し、距離÷潜時の差＝伝導速度。25 cm/4.2 ms = 59.5 m/s。神経筋接合部の遅れは差で消える。
   - 時間的分散：30 cm 先で 70 m/s と 40 m/s の線維は 4.3 ms と 7.5 ms に到着し、3.2 ms ずれる。
-problems: []
+problems: [p.na.spinal.0002]
 papers: []
 simulations: []
 verification:

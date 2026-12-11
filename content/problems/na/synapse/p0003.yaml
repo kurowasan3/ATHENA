@@ -1,0 +1,26 @@
+id: p.na.synapse.0003
+type: calculation
+difficulty: 1
+level: ub
+concepts: [na.chemical-synapse]
+statement: |
+  伝達物質の放出が Ca²⁺ 濃度の 4 乗に比例するとき、細胞外の Ca²⁺ を 70 % に下げると、放出は何倍になるか。
+answer:
+  kind: numeric
+  value: 0.2401
+  tolerance: 0.0005
+  accept: ["0.240", "0.7^4"]
+  reject: ["0.7", "0.49", "0.343"]
+solution: |
+  $0.7^4 = 0.240$。Ca²⁺ の小さな変化が放出を大きく変える。この強い非線形性は、放出に複数の Ca²⁺ の結合が協同的に必要なことを反映している。
+lectures: [na.synapse.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

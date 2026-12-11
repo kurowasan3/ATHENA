@@ -1,0 +1,27 @@
+id: p.na.cells.0001
+type: calculation
+difficulty: 1
+level: ub
+concepts: [na.neuron-morphology]
+statement: |
+  直径 2 µm、総延長 4 mm の樹状突起を円柱とみなすと、その側面の膜面積は何 µm² か。
+answer:
+  kind: numeric
+  value: 25132.7
+  tolerance: 1
+  unit: "µm²"
+  accept: ["25132.7", "pi*2*4000"]
+  reject: ["12566", "50265", "8000"]
+solution: |
+  $\pi dL = \pi\times 2\times 4000 = 2.51\times 10^4$ µm²。直径 20 µm の細胞体（約 1257 µm²）の 20 倍で、膜の大部分は樹状突起にある。
+lectures: [na.cells.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -18,7 +18,7 @@ resume: |
   - 基底核：皮質 → 線条体 → 淡蒼球内節 → 視床 → 皮質 のループ。出力（淡蒼球内節）は視床を常に抑えていて、それを外す（脱抑制）ことで運動を通す。
   - 符号の積：直接路 (+)(−)(−)(+) = + で運動を促す。間接路 (+)(−)(−)(+)(−)(+) = − で抑える。
   - ドーパミン：D1（直接路）を興奮、D2（間接路）を抑制 → どちらも運動を促す方向。ドーパミンの不足（パーキンソン病）で運動が減る。
-problems: []
+problems: [p.na.brain.0002]
 papers:
   - doi: "10.1016/0166-2236(89)90074-X"
     citation: "Albin RL, Young AB, Penney JB. The functional anatomy of basal ganglia disorders. Trends in Neurosciences 12: 366–375 (1989)."

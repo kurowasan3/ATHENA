@@ -18,7 +18,7 @@ resume: |
   - 速い輸送（例 400 mm/日）なら 2.5 日、遅い輸送（例 1 mm/日）なら 2.7 年。
   - 微小管の上をモータータンパク質（キネシン：順行性、ダイニン：逆行性）が歩く。8 nm の歩幅で毎秒 100 歩なら 0.8 µm/s（69 mm/日）。
   - 逆行性輸送は、末端の情報（成長因子、損傷の信号）を細胞体に伝え、ウイルスや毒素の侵入経路にもなる。
-problems: []
+problems: [p.na.cells.0003, p.na.cells.0004]
 papers:
   - doi: "10.1038/nrm2774"
     citation: "Hirokawa N, Noda Y, Tanaka Y, Niwa S. Kinesin superfamily motor proteins and intracellular transport. Nature Reviews Molecular Cell Biology 10: 682–696 (2009)."

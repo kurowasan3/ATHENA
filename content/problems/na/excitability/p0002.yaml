@@ -1,0 +1,34 @@
+id: p.na.excitability.0002
+type: calculation
+difficulty: 3
+level: ub
+concepts: [na.resting-potential-channels]
+statement: |
+  講義と同じ濃度（外/内：K⁺ 5/140、Na⁺ 145/12、Cl⁻ 110/10 mM、37 ℃）で、透過性の比を $P_K : P_{Na} : P_{Cl} = 1 : 0.04 : 0.45$ とする。GHK の式で静止膜電位を mV で求めよ。
+answer:
+  kind: numeric
+  value: -67.33
+  tolerance: 0.05
+  unit: "mV"
+  accept: ["-67.3", "26.727*ln((5 + 0.04*145 + 0.45*10)/(140 + 0.04*12 + 0.45*110))"]
+  reject: ["-64.9", "-89.1", "-58.2"]
+solution: |
+  $$
+  \begin{aligned}
+  V &= 26.73\ln\frac{5 + 0.04\times 145 + 0.45\times 10}{140 + 0.04\times 12 + 0.45\times 110}\\
+  &= 26.73\ln\frac{15.3}{189.98} = -67.3\ \text{mV}.
+  \end{aligned}
+  $$
+
+  Cl⁻ は陰イオンなので、内と外を入れ替えて書く。Na⁺ の透過性を 0.05 から 0.04 に下げると、静止膜電位は −64.9 から −67.3 mV へ、K⁺ の平衡電位の側に動く。
+lectures: [na.excitability.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

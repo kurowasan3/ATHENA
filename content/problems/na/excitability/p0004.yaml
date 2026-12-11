@@ -1,0 +1,27 @@
+id: p.na.excitability.0004
+type: calculation
+difficulty: 1
+level: ub
+concepts: [na.myelin-saltatory]
+statement: |
+  絞輪の間隔 1.5 mm、1 つの絞輪あたりの遅れ 25 µs の有髄線維の伝導速度を m/s で求めよ。
+answer:
+  kind: numeric
+  value: 60
+  tolerance: 0.1
+  unit: "m/s"
+  accept: ["60.0", "1.5e-3/25e-6"]
+  reject: ["0.06", "37.5", "6"]
+solution: |
+  $1.5\times 10^{-3}/25\times 10^{-6} = 60$ m/s。無髄でこの速さを出すには直径が数 mm 必要になる。
+lectures: [na.excitability.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

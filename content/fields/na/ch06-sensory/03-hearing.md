@@ -21,7 +21,7 @@ resume: |
   - グリーンウッド関数 f = 165.4(10^{2.1x} − 0.88)：f(0) = 19.8 Hz、f(1) = 20.7 kHz、1 kHz は頂から 40 %（35 mm 中 14 mm）。
   - 両耳時間差（ウッドワース）：半径 8.75 cm で真横 656 µs、10° で 88.8 µs。低い音は時間差、高い音は強さの差で定位。
   - 経路：蝸牛神経核 → 上オリーブ核（両耳の比較）→ 下丘 → 内側膝状体 → 一次聴覚野。
-problems: []
+problems: [p.na.sensory.0002, p.na.sensory.0003]
 papers: []
 simulations: []
 verification:

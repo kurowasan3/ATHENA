@@ -1,0 +1,26 @@
+id: p.na.synapse.0004
+type: calculation
+difficulty: 1
+level: ub
+concepts: [na.electrical-synapse-receptors]
+statement: |
+  入力抵抗 200 MΩ の 2 つの細胞が、抵抗 800 MΩ のギャップ結合でつながっている。直流の結合係数（一方の細胞の電位の変化に対するもう一方の変化の比）をおよそ $R_\mathrm{in}/(R_\mathrm{in} + R_j)$ として求めよ。
+answer:
+  kind: numeric
+  value: 0.2
+  tolerance: 0.002
+  accept: ["0.20", "200/1000"]
+  reject: ["0.25", "4", "0.8"]
+solution: |
+  $200/(200 + 800) = 0.2$。結合係数は、結合の抵抗が細胞の入力抵抗に比べて小さいほど 1 に近づく。高い周波数では細胞膜の容量のため結合係数は小さくなる（低域通過）。
+lectures: [na.synapse.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

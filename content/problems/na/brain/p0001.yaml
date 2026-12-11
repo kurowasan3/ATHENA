@@ -1,0 +1,26 @@
+id: p.na.brain.0001
+type: calculation
+difficulty: 3
+level: ub
+concepts: [na.cerebellum-brainstem]
+statement: |
+  コーバーの定理によれば、一般の位置にある $P$ 個の点（$N$ 次元）にランダムなラベルを付けたとき、原点を通る超平面で分けられる確率は $2^{1-P}\sum_{k=0}^{N-1}\binom{P-1}{k}$ である。$N = 10$、$P = 15$ のときの確率を求めよ。
+answer:
+  kind: numeric
+  value: 0.9102
+  tolerance: 0.0005
+  accept: ["0.910", "0.91022"]
+  reject: ["0.5", "1", "0.6"]
+solution: |
+  $\sum_{k=0}^{9}\binom{14}{k} = 14913$、$2^{1-15}\times 14913 = 14913/16384 = 0.910$。$P = 2N = 20$ でちょうど 0.5 になり、それを超えると急に下がる。プルキンエ細胞をパーセプトロンとみなすと、記憶できるパターンの数の目安になる。
+lectures: [na.brain.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

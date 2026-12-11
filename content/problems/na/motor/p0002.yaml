@@ -1,0 +1,26 @@
+id: p.na.motor.0002
+type: calculation
+difficulty: 1
+level: ua
+concepts: [na.motor-learning-loops]
+statement: |
+  誤差に比例して修正する適応 $x \leftarrow x + \eta(p - x)$ で、$\eta = 0.15$ のとき、10 試行後に残る誤差は最初の何倍か。
+answer:
+  kind: numeric
+  value: 0.1969
+  tolerance: 0.0005
+  accept: ["0.197", "0.85^10"]
+  reject: ["0.15", "0.8031", "0.5"]
+solution: |
+  誤差は 1 試行ごとに $1 - \eta = 0.85$ 倍になるので、$0.85^{10} = 0.197$。学習率が大きいほど速く適応するが、雑音の多い誤差の信号に振り回されやすい。
+lectures: [na.motor.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

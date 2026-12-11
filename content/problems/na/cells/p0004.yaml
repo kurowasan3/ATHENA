@@ -1,0 +1,24 @@
+id: p.na.cells.0004
+type: calculation
+difficulty: 1
+level: ub
+concepts: [na.axonal-transport]
+statement: |
+  軸索輸送で、細胞体から末端の向き（順行性）に物質を運ぶ主なモータータンパク質を選べ。
+answer:
+  kind: choice
+  options: ["ダイニン", "キネシン", "ミオシン", "アクチン"]
+  correct: 1
+solution: |
+  微小管の上を、キネシンは主に順行性（細胞体 → 末端）、ダイニンは逆行性（末端 → 細胞体）に動く。ミオシンはアクチン繊維の上を動くモーターで、アクチンは繊維そのもの。逆行性の輸送は、成長因子や損傷の信号を細胞体へ伝え、ウイルスや毒素の侵入経路にもなる。
+lectures: [na.cells.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

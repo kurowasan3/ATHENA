@@ -1,0 +1,27 @@
+id: p.na.excitability.0001
+type: calculation
+difficulty: 1
+level: ub
+concepts: [na.resting-potential-channels]
+statement: |
+  37 ℃（$RT/F = 26.73$ mV）で、細胞外 K⁺ 4 mM・細胞内 150 mM のときの K⁺ の平衡電位を mV で求めよ。
+answer:
+  kind: numeric
+  value: -96.87
+  tolerance: 0.05
+  unit: "mV"
+  accept: ["-96.9", "26.727*ln(4/150)"]
+  reject: ["96.87", "-42.1", "-89.1"]
+solution: |
+  $26.73\ln(4/150) = 26.73\times(-3.624) = -96.9$ mV。細胞外の K⁺ が 5 mM（講義）より低いと、平衡電位はより負になる。符号は「外/内」の順を守れば自然に負になる。
+lectures: [na.excitability.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

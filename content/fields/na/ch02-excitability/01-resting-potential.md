@@ -19,7 +19,7 @@ resume: |
   - 37 ℃、K⁺ 5/140、Na⁺ 145/12、Cl⁻ 110/10 mM（外/内）で、E_K = −89.1、E_Na = +66.6、E_Cl = −64.1 mV。
   - 静止時は K⁺ の透過性が最大で、GHK の式（1 : 0.05 : 0.45）で −64.9 mV。Na⁺ の透過性が 0.01・0.1 なら −76.2・−55.4 mV。
   - イオンチャネル：電位依存性、リガンド依存性、機械刺激感受性など。単一チャネル 20 pS・駆動力 100 mV で 2 pA。
-problems: []
+problems: [p.na.excitability.0001, p.na.excitability.0002]
 papers: []
 simulations: []
 verification:

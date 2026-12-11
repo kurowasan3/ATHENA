@@ -1,0 +1,26 @@
+id: p.na.synapse.0001
+type: calculation
+difficulty: 1
+level: ub
+concepts: [na.chemical-synapse]
+statement: |
+  二項モデルで、放出部位 $n = 8$、放出確率 $p = 0.2$ のシナプスが、1 回の活動電位で 1 つも小胞を放出しない（伝達の失敗）確率を求めよ。
+answer:
+  kind: numeric
+  value: 0.1678
+  tolerance: 0.0005
+  accept: ["0.168", "0.8^8"]
+  reject: ["0.2", "0.8", "0.0000026"]
+solution: |
+  $(1 - p)^n = 0.8^8 = 0.168$。$p^n$（すべての部位が放出する確率）と取り違えないこと。失敗の割合から $n$ や $p$ を推定するのが、量子解析の基本の 1 つである。
+lectures: [na.synapse.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。
