@@ -18,7 +18,7 @@ resume: |
   - 状態フィードバック $\mathbf u = -K\mathbf x$ で閉ループは $A - BK$。2 重積分器で極を −2 ± 2j に置くには K = [8, 4]。
   - LQR：$\int(\mathbf x^\top Q\mathbf x + \mathbf u^\top R\mathbf u)\,dt$ を最小にする K をリカッチ方程式から求める。2 重積分器、Q = I、R = 1 で K = [1, √3]、極 −0.866 ± 0.5j。
   - 状態が直接測れないときは、観測器（カルマンフィルタ）で推定し、その推定値でフィードバックする。
-problems: []
+problems: [p.ec.control.0003]
 papers: []
 simulations: []
 verification:

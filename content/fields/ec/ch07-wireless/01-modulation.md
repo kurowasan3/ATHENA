@@ -16,7 +16,7 @@ resume: |
   - 変調：搬送波の振幅（ASK、オン・オフなら OOK）、周波数（FSK）、位相（PSK）をデータで変える。
   - BPSK の誤り率 $Q(\sqrt{2E_b/N_0})$：4・6・8 dB で 1.25×10⁻²・2.39×10⁻³・1.91×10⁻⁴（シミュレーションと一致）。10⁻³ には 6.8 dB。
   - OOK（同期検波）は $Q(\sqrt{E_b/N_0})$ で、同じ誤り率に 3 dB 多くのエネルギーが要る。ただし受信機が簡単で、埋植デバイスの上り通信によく使われる。
-problems: []
+problems: [p.ec.wireless.0001]
 papers: []
 simulations: []
 verification:

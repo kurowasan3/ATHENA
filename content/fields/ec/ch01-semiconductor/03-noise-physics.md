@@ -17,7 +17,7 @@ resume: |
   - 熱雑音 $4kTR$（白色）：1 kΩ で 4.07 nV/√Hz（300 K）。ショット雑音 $2qI$（白色）：1 µA で 0.566 pA/√Hz。
   - kT/C 雑音：熱雑音 4kTR を RC の帯域で積分すると R によらず kT/C。1 pF で 64.4 µV、10 fF で 644 µV。
   - 1/f 雑音：低い周波数ほど大きい。白色雑音との折れ点より下で支配的。1/f と白色（折れ点 20 Hz）の合成では、傾きは 1 Hz 付近で −0.92（理論 −0.95）、300 Hz 付近で −0.05（−0.06）。
-problems: []
+problems: [p.ec.semiconductor.0004]
 papers: []
 simulations: []
 verification:

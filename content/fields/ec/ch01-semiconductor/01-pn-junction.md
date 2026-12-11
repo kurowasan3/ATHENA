@@ -18,7 +18,7 @@ resume: |
   - 内蔵電位 $V_{bi} = U_T\ln(N_AN_D/n_i^2)$：N_A = N_D = 10¹⁶ cm⁻³ で 0.714 V。
   - 空乏層の幅 $W = \sqrt{2\varepsilon V_{bi}(1/N_A + 1/N_D)/q}$：0.43 µm。不純物が薄い側に広がる（10¹⁷/10¹⁵ で 0.97 µm）。
   - ダイオード $I = I_s(e^{V/U_T} - 1)$：順方向で指数関数的に流れ、逆方向でほぼ流れない。
-problems: []
+problems: [p.ec.semiconductor.0001, p.ec.semiconductor.0002]
 papers: []
 simulations: []
 verification:

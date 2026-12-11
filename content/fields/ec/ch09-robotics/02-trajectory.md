@@ -17,7 +17,7 @@ resume: |
   - 最小躍度（加速度の微分の 2 乗の積分を最小）の軌道：$x(\tau) = 10\tau^3 - 15\tau^4 + 6\tau^5$（τ = t/T）。両端で速度・加速度 0、6 階微分が 0。
   - 速度は鐘形で、最大は中央で平均の 1.875 倍。ヒトの到達運動の速度の形とよく合う（Flash と Hogan、1985）。
   - 関節角を直線的に補間すると、手先は直線から外れる（(0.40, 0.20) → (0.20, 0.40) で最大 2.3 cm）。手先を直線で動かすには作業空間で補間し、逆運動学で関節角に直す。
-problems: []
+problems: [p.ec.robotics.0003]
 papers:
   - doi: "10.1523/JNEUROSCI.05-07-01688.1985"
     citation: "Flash T, Hogan N. The coordination of arm movements: an experimentally confirmed mathematical model. Journal of Neuroscience 5: 1688–1703 (1985)."

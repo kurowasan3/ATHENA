@@ -1,0 +1,27 @@
+id: p.ec.semiconductor.0004
+type: calculation
+difficulty: 2
+level: ub
+concepts: [ec.noise-physics]
+statement: |
+  5 pF のコンデンサに抵抗を通して電圧を標本化する。300 K での kT/C 雑音の rms 電圧を µV で求めよ（$k_B = 1.381\times 10^{-23}$ J/K、$q = 1.602\times 10^{-19}$ C）。
+answer:
+  kind: numeric
+  value: 28.78
+  tolerance: 0.05
+  unit: "µV"
+  accept: ["28.8", "sqrt(1.380649e-23*300/5e-12)*1e6"]
+  reject: ["828.4", "64.4", "12.87"]
+solution: |
+  $\sqrt{k_BT/C} = \sqrt{4.14\times 10^{-21}/5\times 10^{-12}} = 28.8$ µV。抵抗の値によらない（抵抗が大きいと雑音の密度は増えるが帯域が狭まり、打ち消し合う）。1 pF の 64.4 µV の $1/\sqrt5$ 倍。平方根をとらないと 2 乗の値になる。
+lectures: [ec.semiconductor.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -1,0 +1,27 @@
+id: p.ec.digital.0001
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ec.logic-circuits]
+statement: |
+  CMOS の動的電力 $P = \alpha CV^2f$ で、活性化率 $\alpha = 0.2$、容量 200 pF、電源電圧 0.8 V、クロック 50 MHz のときの電力を mW で求めよ。
+answer:
+  kind: numeric
+  value: 1.28
+  tolerance: 0.005
+  unit: "mW"
+  accept: ["1.280", "0.2*200e-12*0.8^2*50e6*1000"]
+  reject: ["1.6", "6.4", "0.32"]
+solution: |
+  $0.2\times 200\times 10^{-12}\times 0.64\times 50\times 10^6 = 1.28$ mW。電圧の 2 乗に比例するので、電源電圧を下げることが電力の削減に最も効く。電圧を 2 乗し忘れると 1.6 mW。
+lectures: [ec.digital.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

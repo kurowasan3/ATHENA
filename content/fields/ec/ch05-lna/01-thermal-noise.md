@@ -18,7 +18,7 @@ resume: |
   - 入力換算雑音：出力の雑音を利得で割り、入力に加わった雑音とみなす。初段の雑音が支配的になる。
   - 差動対はトランジスタ 2 個で、雑音電力は 1 個の 2 倍。能動負荷の雑音も g_m,負荷/g_m,入力 の割合で加わる（同じ g_m なら計 4 倍）→ 負荷の g_m を小さく。
   - NEF = v_rms √(2I/(πU_T·4kT·BW))：理想的なバイポーラトランジスタ 1 個で 1。2 µV・10 kHz・8 µA で 2.18。
-problems: []
+problems: [p.ec.lna.0001]
 papers:
   - doi: "10.1109/JSSC.1987.1052869"
     citation: "Steyaert MSJ, Sansen WMC. A micropower low-noise monolithic instrumentation amplifier for medical purposes. IEEE Journal of Solid-State Circuits 22: 1163–1168 (1987)."

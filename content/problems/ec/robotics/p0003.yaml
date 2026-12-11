@@ -1,0 +1,27 @@
+id: p.ec.robotics.0003
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ec.trajectory]
+statement: |
+  最小躍度の軌道で、0.3 m を 0.6 秒で動く。速度の最大値を m/s で求めよ（最大は平均の 1.875 倍）。
+answer:
+  kind: numeric
+  value: 0.9375
+  tolerance: 0.001
+  unit: "m/s"
+  accept: ["0.938", "1.875*0.3/0.6"]
+  reject: ["0.5", "0.75", "1.875"]
+solution: |
+  平均の速度 $0.3/0.6 = 0.5$ m/s の 1.875 倍で 0.9375 m/s。速度は鐘形で、中央で最大になる。
+lectures: [ec.robotics.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

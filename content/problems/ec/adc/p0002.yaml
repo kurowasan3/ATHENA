@@ -1,0 +1,27 @@
+id: p.ec.adc.0002
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ec.quantization]
+statement: |
+  ある 16 bit の ADC の SINAD（信号対雑音＋ひずみ比）が 68 dB だった。有効ビット数 ENOB を求めよ。
+answer:
+  kind: numeric
+  value: 11.003
+  tolerance: 0.01
+  unit: "bit"
+  accept: ["11", "(68 - 1.76)/6.02"]
+  reject: ["16", "11.30", "10.7"]
+solution: |
+  $(68 - 1.76)/6.02 = 11.0$ bit。16 bit の出力でも、雑音とひずみのため実際の分解能は 11 bit 相当しかない。1.76 を引き忘れると 11.3 bit。
+lectures: [ec.adc.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

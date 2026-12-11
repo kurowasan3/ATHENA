@@ -16,7 +16,7 @@ resume: |
   - 論理ゲート（NOT・AND・OR・XOR など）は MOSFET のスイッチの組み合わせでつくる。NAND だけで NOT・AND・OR・XOR をつくれる（万能）。
   - 全加算器：和 a ⊕ b ⊕ c、桁上げ ab + c(a ⊕ b)。リプルキャリー加算器は桁上げが順に伝わり、1 段 0.1 ns なら 32 bit で 3.2 ns。
   - CMOS の動的電力 P = αCV²f：1 nF・100 MHz・α = 0.1 で、1.0 V なら 10 mW、0.5 V なら 2.5 mW。
-problems: []
+problems: [p.ec.digital.0001, p.ec.digital.0004]
 papers: []
 simulations: []
 verification:

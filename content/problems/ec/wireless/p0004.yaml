@@ -1,0 +1,33 @@
+id: p.ec.wireless.0004
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ec.link-budget]
+statement: |
+  室温の熱雑音電力 kTB（1 Hz あたり −174 dBm）を、帯域 200 kHz について dBm で求めよ。
+answer:
+  kind: numeric
+  value: -120.99
+  tolerance: 0.02
+  unit: "dBm"
+  accept: ["-121.0", "-174 + 10*log10(2e5)"]
+  reject: ["-174", "-227", "-68.0"]
+solution: |
+  
+
+  $$
+  -174 + 10\log_{10}(2\times 10^5) = -121.0\ \text{dBm}.
+  $$
+
+  受信電力がこれに必要な SNR を足した値より大きくなければ通信できない。
+lectures: [ec.wireless.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -1,0 +1,27 @@
+id: p.ec.adc.0003
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ec.sar-adc]
+statement: |
+  消費電力 2 µW、ENOB 10 bit、標本化 20 kS/s の ADC のワルデンの性能指数 $P/(2^{\mathrm{ENOB}}f_s)$ を fJ/変換段階 で求めよ。
+answer:
+  kind: numeric
+  value: 97.66
+  tolerance: 0.05
+  unit: "fJ"
+  accept: ["97.7", "2e-6/(1024*2e4)*1e15"]
+  reject: ["100", "0.098", "195.3"]
+solution: |
+  $2\times 10^{-6}/(1024\times 2\times 10^4) = 9.77\times 10^{-14}$ J $= 97.7$ fJ。講義の例（46 fJ）より効率が悪い。小さいほど良い指標である。
+lectures: [ec.adc.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

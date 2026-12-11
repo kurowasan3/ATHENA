@@ -1,0 +1,26 @@
+id: p.ec.lna.0001
+type: calculation
+difficulty: 3
+level: ub
+concepts: [ec.amplifier-thermal-noise]
+statement: |
+  入力換算雑音 3 µV rms、帯域 7 kHz、全電流 4 µA の増幅器の NEF $= v_\mathrm{rms}\sqrt{2I/(\pi U_T\cdot 4k_BT\cdot\mathrm{BW})}$ を求めよ（300 K、$U_T = 25.85$ mV）。
+answer:
+  kind: numeric
+  value: 2.765
+  tolerance: 0.005
+  accept: ["2.76", "2.7648"]
+  reject: ["1.955", "3.91", "7.64"]
+solution: |
+  $4k_BT = 1.657\times 10^{-20}$、$\pi U_T\cdot 4k_BT\cdot\mathrm{BW} = 9.42\times 10^{-18}$、$2I/(\cdots) = 8.49\times 10^{11}$、平方根 $9.22\times 10^5$。これに 3 µV を掛けて NEF = 2.76。理想的なバイポーラトランジスタ 1 個（NEF = 1）の約 2.8 倍の電流を使っていることになる。
+lectures: [ec.lna.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

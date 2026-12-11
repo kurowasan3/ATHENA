@@ -1,0 +1,33 @@
+id: p.ec.semiconductor.0002
+type: calculation
+difficulty: 2
+level: ub
+concepts: [ec.pn-junction]
+statement: |
+  $N_A = 10^{17}$ cm⁻³、$N_D = 10^{16}$ cm⁻³、$n_i = 10^{10}$ cm⁻³、300 K（$U_T = 25.85$ mV）の pn 接合の内蔵電位 $V_{bi} = U_T\ln(N_AN_D/n_i^2)$ を V で求めよ。
+answer:
+  kind: numeric
+  value: 0.7738
+  tolerance: 0.001
+  unit: "V"
+  accept: ["0.774", "0.025852*ln(1e13)"]
+  reject: ["0.714", "0.3361", "1.548"]
+solution: |
+  $N_AN_D/n_i^2 = 10^{33}/10^{20} = 10^{13}$ なので
+
+  $$
+  V_{bi} = 0.02585\times\ln 10^{13} = 0.774\ \text{V}.
+  $$
+
+  講義の $10^{16}$ ずつ（0.714 V）より積が 10 倍で、$U_T\ln 10 = 59.5$ mV だけ大きい。常用対数で計算すると 0.336 V と誤る。
+lectures: [ec.semiconductor.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

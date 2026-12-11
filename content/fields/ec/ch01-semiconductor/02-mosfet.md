@@ -18,7 +18,7 @@ resume: |
   - 強反転（飽和）：$I_D = \tfrac{k}{2}(V_{GS} - V_T)^2$、$g_m = 2I_D/V_{ov}$。V_ov = 0.2 V で g_m/I_D = 10 V⁻¹。
   - 弱反転：$I_D \propto e^{V_{GS}/(nU_T)}$、$g_m/I_D = 1/(nU_T)$ = 25.8 V⁻¹（n = 1.5、300 K）。同じ電流で 2.6 倍の g_m。
   - 弱反転は電力あたりの利得が大きいが、速さ（帯域）が小さい → 神経信号のような遅い信号に向く。
-problems: []
+problems: [p.ec.semiconductor.0003]
 papers: []
 simulations: []
 verification:

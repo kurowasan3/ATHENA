@@ -1,0 +1,27 @@
+id: p.ec.lowpower.0001
+type: calculation
+difficulty: 2
+level: ub
+concepts: [ec.weak-inversion-design]
+statement: |
+  EKV の補間式 $g_m/I_D = \frac{1}{nU_T}\cdot\frac{2}{1 + \sqrt{1 + 4\,\mathrm{IC}}}$ で、$n = 1.4$、$U_T = 25.85$ mV、反転係数 IC = 4 のときの $g_m/I_D$ を V⁻¹ で求めよ。
+answer:
+  kind: numeric
+  value: 10.79
+  tolerance: 0.02
+  unit: "V⁻¹"
+  accept: ["10.8", "1/(1.4*0.02585)*2/(1 + sqrt(17))"]
+  reject: ["27.6", "5.39", "13.8"]
+solution: |
+  $1/(nU_T) = 27.63$ V⁻¹、$2/(1 + \sqrt{17}) = 0.390$ なので 10.8 V⁻¹。中間の反転（IC ≈ 1〜10）では、弱反転の値から大きく下がる。
+lectures: [ec.lowpower.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

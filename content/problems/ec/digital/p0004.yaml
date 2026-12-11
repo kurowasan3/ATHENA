@@ -1,0 +1,24 @@
+id: p.ec.digital.0004
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ec.logic-circuits]
+statement: |
+  NAND ゲートだけで NOT ゲートを作る方法として正しいものを選べ。
+answer:
+  kind: choice
+  options: ["NAND の 2 つの入力を両方とも 0 に固定する", "NAND の 2 つの入力に同じ信号をつなぐ", "NAND を 2 つ直列にする", "NAND だけでは NOT は作れない"]
+  correct: 1
+solution: |
+  NAND(a, a) = NOT(a AND a) = NOT a。入力を 0 に固定すると出力は常に 1 になる。NAND の出力をもう一度 NAND で反転すれば AND が作れ、ド・モルガンの法則で OR も作れるので、NAND は万能なゲートである。
+lectures: [ec.digital.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

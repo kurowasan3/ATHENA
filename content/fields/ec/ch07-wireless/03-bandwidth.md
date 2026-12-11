@@ -17,7 +17,7 @@ resume: |
   - シャノン：$C = B\log_2(1 + \mathrm{SNR})$。SNR 10 dB で、46 Mbit/s（生データ）に 13.3 MHz、38.4 kbit/s（スパイク数）に 11.1 kHz が最低限要る。
   - 回線の予算：受信電力 ＝ 送信電力 − 伝搬損失 − 組織の損失 ＋ アンテナ利得。雑音 kTB（1 MHz で −114 dBm）と必要な SNR を引いた余裕を確かめる。
   - 403 MHz（波長 0.744 m）の自由空間の損失は 1 m で 24.5 dB。組織の中では、これに加えて吸収による大きな損失がある。
-problems: []
+problems: [p.ec.wireless.0003, p.ec.wireless.0004]
 papers: []
 simulations: []
 verification:

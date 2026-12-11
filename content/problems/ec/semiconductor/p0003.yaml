@@ -1,0 +1,27 @@
+id: p.ec.semiconductor.0003
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ec.mosfet]
+statement: |
+  弱反転の MOSFET で $g_m/I_D = 1/(nU_T)$ とする。$n = 1.3$、310 K（$U_T = 26.71$ mV）のとき、$g_m/I_D$ を V⁻¹ で求めよ。
+answer:
+  kind: numeric
+  value: 28.8
+  tolerance: 0.05
+  unit: "V⁻¹"
+  accept: ["28.8", "1/(1.3*0.026714)"]
+  reject: ["37.4", "25.8", "10"]
+solution: |
+  $1/(1.3\times 0.02671) = 28.8$ V⁻¹。強反転（$V_{ov} = 0.2$ V で 10 V⁻¹）の約 3 倍で、同じ電流でより大きな $g_m$ が得られる。$n$ を掛け忘れると 37.4 V⁻¹。
+lectures: [ec.semiconductor.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

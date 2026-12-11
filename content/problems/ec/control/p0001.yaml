@@ -1,0 +1,27 @@
+id: p.ec.control.0001
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ec.transfer-function]
+statement: |
+  減衰比 $\zeta = 0.4$ の 2 次系のステップ応答の行き過ぎ量 $e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$ を % で求めよ。
+answer:
+  kind: numeric
+  value: 25.38
+  tolerance: 0.05
+  unit: "%"
+  accept: ["25.4", "100*exp(-pi*0.4/sqrt(0.84))"]
+  reject: ["16.3", "37.2", "28.5"]
+solution: |
+  $\pi\times 0.4/\sqrt{0.84} = 1.371$、$e^{-1.371} = 0.254$ で 25.4 %。$\zeta$ が大きいほど行き過ぎは小さく、0.7 で約 5 %。
+lectures: [ec.control.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

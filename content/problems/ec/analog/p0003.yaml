@@ -1,0 +1,27 @@
+id: p.ec.analog.0003
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ec.frequency-response]
+statement: |
+  利得帯域幅積 2 MHz の 1 極の演算増幅器で、閉ループ利得 50 の非反転増幅器を作る。帯域を kHz で求めよ。
+answer:
+  kind: numeric
+  value: 40
+  tolerance: 0.05
+  unit: "kHz"
+  accept: ["40.0", "2e6/50/1000"]
+  reject: ["100", "4", "2000"]
+solution: |
+  $2\ \text{MHz}/50 = 40$ kHz。利得を上げるほど帯域は狭くなる。大きな利得が要るときは、2 段に分けると帯域を広くとれる。
+lectures: [ec.analog.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

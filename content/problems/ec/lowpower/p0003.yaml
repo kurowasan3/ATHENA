@@ -1,0 +1,27 @@
+id: p.ec.lowpower.0003
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ec.power-noise-tradeoff]
+statement: |
+  電極の雑音が 2.5 µV rms、増幅器の入力換算雑音が 1.5 µV rms で互いに独立なとき、全体の雑音を µV で求めよ。
+answer:
+  kind: numeric
+  value: 2.915
+  tolerance: 0.005
+  unit: "µV"
+  accept: ["2.92", "sqrt(2.5^2 + 1.5^2)"]
+  reject: ["4", "1", "8.5"]
+solution: |
+  独立な雑音は 2 乗で足すので $\sqrt{2.5^2 + 1.5^2} = 2.92$ µV。増幅器の雑音を電極より小さくしても全体はあまり下がらないので、電力をかけて増幅器の雑音を下げすぎるのは得策でない。
+lectures: [ec.lowpower.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

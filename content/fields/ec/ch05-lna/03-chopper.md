@@ -17,7 +17,7 @@ resume: |
   - 入力を ±1 の方形波（周波数 f_ch）でかけて高い周波数に移し、増幅し、同じ方形波で戻す。信号は元に戻り、増幅器のオフセットと 1/f 雑音は f_ch のまわりに移って、後の低域通過で除かれる。
   - シミュレーション（20 Hz・10 µV の信号、オフセット 1 mV、折れ点 2 kHz の 1/f 雑音、200 Hz の低域通過）：チョッパなしで誤差の平均 1000.6 µV・揺らぎ 2.14 µV、f_ch = 20 kHz のチョッパありで 0.14 µV・0.27 µV（白色雑音だけの下限 0.28 µV と同程度）。
   - 副作用：f_ch のリップル、入力のスイッチによる入力インピーダンスの低下 → 帰還による除去、入力の緩衝などで対策。
-problems: []
+problems: [p.ec.lna.0003]
 papers:
   - doi: "10.1109/5.542410"
     citation: "Enz CC, Temes GC. Circuit techniques for reducing the effects of op-amp imperfections: autozeroing, correlated double sampling, and chopper stabilization. Proceedings of the IEEE 84: 1584–1614 (1996)."

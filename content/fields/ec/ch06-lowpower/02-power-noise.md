@@ -17,7 +17,7 @@ resume: |
   - $I = \mathrm{NEF}^2\cdot\pi U_T\cdot 4kT\cdot\mathrm{BW}/(2v^2)$：NEF 2.2・10 kHz で 1・2・3・4 µV に 32.6・8.14・3.62・2.04 µA。雑音を半分にするには電流 4 倍。
   - 電極の雑音 2.66 µV と 2 乗和すると、増幅器 1・2・3・4 µV で全体 2.84・3.33・4.01・4.80 µV。2 → 1 µV で電力 4 倍、全体は 15 % しか下がらない。
   - PEF = NEF²·V_DD：電源電圧を下げると効率が上がる（NEF 2.2 で 1.0 V なら 4.84、0.5 V なら 2.42）。
-problems: []
+problems: [p.ec.lowpower.0002, p.ec.lowpower.0003, p.ec.lowpower.0004]
 papers:
   - doi: "10.1109/JSSC.2011.2163552"
     citation: "Muller R, Gambini S, Rabaey JM. A 0.013 mm², 5 µW, DC-coupled neural signal acquisition IC with 0.5 V supply. IEEE Journal of Solid-State Circuits 47: 232–243 (2012)."

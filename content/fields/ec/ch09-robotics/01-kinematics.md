@@ -17,7 +17,7 @@ resume: |
   - 順運動学：$x = l_1\cos q_1 + l_2\cos(q_1 + q_2)$、$y = l_1\sin q_1 + l_2\sin(q_1 + q_2)$。
   - 逆運動学：余弦定理で $q_2$、次に $q_1$。肘を上げる解と下げる解の 2 つ。0.30 m・0.25 m の腕で (0.40, 0.20) なら (−5.46°, 71.54°) と (58.59°, −71.54°)。
   - ヤコビ行列 $J$ で $\dot{\mathbf x} = J\dot{\mathbf q}$。$\det J = l_1l_2\sin q_2$ で、腕が伸びきる（q₂ = 0）と特異。手先 1 m/s に要る関節速度は q₂ = 90°・10°・1° で 3.0・42.6・440 rad/s。
-problems: []
+problems: [p.ec.robotics.0001, p.ec.robotics.0002]
 papers:
   - doi: "10.1016/S0140-6736(12)61816-9"
     citation: "Collinger JL, et al. High-performance neuroprosthetic control by an individual with tetraplegia. The Lancet 381: 557–564 (2013)."

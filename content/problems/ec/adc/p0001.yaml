@@ -1,0 +1,27 @@
+id: p.ec.adc.0001
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ec.quantization]
+statement: |
+  理想的な 14 bit の ADC に全範囲の正弦波を入れたときの SQNR を dB で求めよ。
+answer:
+  kind: numeric
+  value: 86.04
+  tolerance: 0.05
+  unit: "dB"
+  accept: ["86.0", "6.02*14 + 1.76"]
+  reject: ["84.28", "42.1", "98.1"]
+solution: |
+  $6.02\times 14 + 1.76 = 86.0$ dB。1 bit 増えるごとに約 6 dB（量子化雑音の振幅が半分）。1.76 を忘れると 84.3 dB。
+lectures: [ec.adc.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

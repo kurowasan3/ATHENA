@@ -16,7 +16,7 @@ resume: |
   - PID：$u = K_pe + K_i\int e\,dt + K_d\dot e$。P は誤差に比例、I は定常誤差を消す、D は振動を抑える。
   - 関節（J = 0.01、b = 0.1）を 1 rad へ、途中から外乱 −0.05 N·m：
     P（K_p = 2）は行き過ぎ 30.5 %・0.77 s・外乱で誤差 0.025 rad。PD（K_d = 0.2）は行き過ぎ 0・0.46 s・誤差 0.025 rad。PID（K_i = 2）は行き過ぎ 11.1 %・2.13 s・誤差は 0 に向かう（3 s 後 0.0008 rad）。
-problems: []
+problems: [p.ec.control.0004]
 papers: []
 simulations: []
 verification:

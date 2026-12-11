@@ -1,0 +1,26 @@
+id: p.ec.lowpower.0004
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ec.power-noise-tradeoff]
+statement: |
+  NEF 2.5 の増幅器を電源電圧 0.6 V で動かす。電力効率の指標 PEF = NEF²·V_DD を求めよ。
+answer:
+  kind: numeric
+  value: 3.75
+  tolerance: 0.005
+  accept: ["3.750", "2.5^2*0.6"]
+  reject: ["1.5", "6.25", "1.875"]
+solution: |
+  $2.5^2\times 0.6 = 3.75$。NEF は電流だけを評価するが、電力は電流と電源電圧の積なので、電源電圧の低さも効率に効く。
+lectures: [ec.lowpower.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -1,0 +1,27 @@
+id: p.ec.digital.0003
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ec.microcontroller]
+statement: |
+  64 MHz のマイコンで、16 チャネル × 20 kS/s の信号を処理する。1 サンプルあたりに使えるクロック数を求めよ。
+answer:
+  kind: numeric
+  value: 200
+  tolerance: 0.1
+  unit: "クロック"
+  accept: ["200.0", "64e6/(16*20e3)"]
+  reject: ["3200", "4000", "12.5"]
+solution: |
+  1 秒あたりのサンプル数は $16\times 20000 = 3.2\times 10^5$ なので、$6.4\times 10^7/3.2\times 10^5 = 200$ クロック。割り込みの出入りや ADC の読み出しにも数十クロックかかるので、フィルタなどの処理に使える分はさらに少ない。
+lectures: [ec.digital.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

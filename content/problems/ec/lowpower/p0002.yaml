@@ -1,0 +1,27 @@
+id: p.ec.lowpower.0002
+type: calculation
+difficulty: 2
+level: ub
+concepts: [ec.power-noise-tradeoff]
+statement: |
+  NEF 2.5、帯域 5 kHz の増幅器で、入力換算雑音を 2 µV にするのに必要な電流 $I = \mathrm{NEF}^2\pi U_T\cdot 4k_BT\cdot\mathrm{BW}/(2v^2)$ を µA で求めよ（300 K、$U_T = 25.85$ mV）。
+answer:
+  kind: numeric
+  value: 5.256
+  tolerance: 0.01
+  unit: "µA"
+  accept: ["5.26", "5.256"]
+  reject: ["21.0", "2.10", "1.31"]
+solution: |
+  $\mathrm{NEF}^2 = 6.25$、$\pi U_T\cdot 4k_BT\cdot\mathrm{BW} = 6.73\times 10^{-18}$、$2v^2 = 8\times 10^{-12}$ なので $I = 5.26$ µA。雑音を 1 µV に半減させるには 4 倍の 21 µA が要る。
+lectures: [ec.lowpower.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

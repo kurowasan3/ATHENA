@@ -1,0 +1,37 @@
+id: p.ec.robotics.0001
+type: calculation
+difficulty: 2
+level: ub
+concepts: [ec.kinematics]
+statement: |
+  リンク長 $l_1 = 0.30$ m、$l_2 = 0.25$ m の 2 関節の腕で、$q_1 = 30^\circ$、$q_2 = 45^\circ$ のときの手先の $x$ 座標を m で求めよ。
+answer:
+  kind: numeric
+  value: 0.3245
+  tolerance: 0.0005
+  unit: "m"
+  accept: ["0.3245", "0.3*cos(pi/6) + 0.25*cos(5*pi/12)"]
+  reject: ["0.4366", "0.2598", "0.0647"]
+solution: |
+  
+
+  $$
+  \begin{aligned}
+  x &= l_1\cos q_1 + l_2\cos(q_1 + q_2)\\
+  &= 0.30\cos 30^\circ + 0.25\cos 75^\circ\\
+  &= 0.2598 + 0.0647 = 0.3245\ \text{m}.
+  \end{aligned}
+  $$
+
+  2 本目のリンクの角度は $q_2$ ではなく $q_1 + q_2$（絶対角）である。$\cos 45^\circ$ を使うと 0.437 m と誤る。
+lectures: [ec.robotics.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

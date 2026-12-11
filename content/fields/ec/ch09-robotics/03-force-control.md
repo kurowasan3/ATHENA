@@ -18,7 +18,7 @@ resume: |
   - インピーダンス制御：手先が目標の位置のまわりで、ばね K_d・ダンパ B_d としてふるまうようにする。
   - 剛性 200 N/m、目標が壁の 1 cm 奥、壁の剛性 10⁴ N/m：定常の接触力は 200·10⁴/(200 + 10⁴) × 0.01 = 1.96 N。
   - 減衰 28.3 N·s/m（自由空間で臨界減衰）では最大 10.4 N で 1 度跳ね返る。100 N·s/m では最大 2.58 N で跳ね返らない。
-problems: []
+problems: [p.ec.robotics.0004]
 papers:
   - doi: "10.1115/1.3140702"
     citation: "Hogan N. Impedance control: an approach to manipulation. Journal of Dynamic Systems, Measurement, and Control 107: 1–24 (1985)."

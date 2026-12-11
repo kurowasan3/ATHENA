@@ -17,7 +17,7 @@ resume: |
   - 2 つのコイルを同じ周波数で共振させ、2 次側の電流が 1 次側に反射する抵抗 (ωM)²/(R₂ + R_L) で電力を受け渡す。
   - 効率 $\eta = \frac{x}{1 + a + x}\cdot\frac{a}{1 + a}$（$x = k^2Q_1Q_2$、$a = R_L/R_2$）。$a = \sqrt{1 + x}$ で最大 $x/(1 + \sqrt{1 + x})^2$。
   - x = 100 で 0.819、x = 0.04 で 0.0098。x ≫ 1 で約 $1 - 2/\sqrt x$、x ≪ 1 で約 $x/4$。
-problems: []
+problems: [p.ec.wireless.0002]
 papers:
   - doi: "10.1109/TBCAS.2007.913130"
     citation: "Jow U-M, Ghovanloo M. Design and optimization of printed spiral coils for efficient transcutaneous inductive power transmission. IEEE Transactions on Biomedical Circuits and Systems 1: 193–203 (2007)."

@@ -16,7 +16,7 @@ resume: |
   - 伝達関数：ラプラス変換した出力 ÷ 入力。極（分母の根）の実部がすべて負なら安定。
   - 2 次系 $\omega_n^2/(s^2 + 2\zeta\omega_ns + \omega_n^2)$ の行き過ぎ $e^{-\pi\zeta/\sqrt{1-\zeta^2}}$：ζ = 0.3・0.5・0.7 で 37.2・16.3・4.6 %。
   - 開ループ K/(s(s+1)(s+2)) に単位帰還：特性方程式 s³ + 3s² + 2s + K = 0。ラウスの判定で 0 < K < 6 が安定。
-problems: []
+problems: [p.ec.control.0001, p.ec.control.0002]
 papers: []
 simulations: []
 verification:

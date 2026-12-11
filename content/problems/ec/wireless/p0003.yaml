@@ -1,0 +1,27 @@
+id: p.ec.wireless.0003
+type: calculation
+difficulty: 2
+level: ub
+concepts: [ec.link-budget]
+statement: |
+  SNR 15 dB の通信路で 100 kbit/s を送るのに、シャノンの式から最低限必要な帯域を kHz で求めよ。
+answer:
+  kind: numeric
+  value: 19.89
+  tolerance: 0.02
+  unit: "kHz"
+  accept: ["19.9", "100/log2(1 + 10^1.5)"]
+  reject: ["25.1", "6.67", "100"]
+solution: |
+  SNR = $10^{1.5} = 31.6$、$\log_2 32.6 = 5.03$ bit/s/Hz なので $100/5.03 = 19.9$ kHz。dB をそのまま 15 として $\log_2 16 = 4$ とすると 25 kHz。
+lectures: [ec.wireless.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

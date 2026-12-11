@@ -1,0 +1,24 @@
+id: p.ec.lna.0003
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ec.chopper]
+statement: |
+  チョッパ増幅器について正しいものを選べ。
+answer:
+  kind: choice
+  options: ["信号の周波数を下げて増幅する", "信号を高い周波数に移して増幅し、もとに戻すことで、増幅器のオフセットと 1/f 雑音を高い周波数に移して除ける", "熱雑音を 0 にできる", "入力インピーダンスが高くなる"]
+  correct: 1
+solution: |
+  入力を方形波で変調すると、信号はチョッパの周波数のまわりに移る。増幅したあと同じ方形波で復調すると信号は元に戻り、増幅器自身のオフセットと 1/f 雑音はチョッパの周波数に移って、後段の低域通過で除かれる。熱雑音（白色）は除けない。入力のスイッチのため、入力インピーダンスはむしろ下がる。
+lectures: [ec.lna.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

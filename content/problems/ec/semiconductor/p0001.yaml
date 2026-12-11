@@ -1,0 +1,27 @@
+id: p.ec.semiconductor.0001
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ec.pn-junction]
+statement: |
+  体温 310 K での熱電圧 $U_T = k_BT/q$ を mV で求めよ（$k_B = 1.381\times 10^{-23}$ J/K、$q = 1.602\times 10^{-19}$ C）。
+answer:
+  kind: numeric
+  value: 26.71
+  tolerance: 0.02
+  unit: "mV"
+  accept: ["26.7", "1.380649e-23*310/1.602176634e-19*1000"]
+  reject: ["25.85", "0.02671", "8.01"]
+solution: |
+  $1.381\times 10^{-23}\times 310/1.602\times 10^{-19} = 0.02671$ V $= 26.7$ mV。300 K の 25.9 mV より少し大きく、ダイオードの電流が 10 倍になる電圧 $U_T\ln 10$ も 61.5 mV になる。体内の回路の設計では 310 K を使う。
+lectures: [ec.semiconductor.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

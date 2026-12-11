@@ -17,7 +17,7 @@ resume: |
   - 小信号モデル：動作点のまわりで線形化し、MOSFET を電流源 g_m v_gs と出力抵抗 r_o で表す。
   - ソース接地の利得 $-g_m(r_o \parallel R_D)$。負荷を電流源にすれば最大で $-g_m r_o$（固有利得）。
   - 固有利得 $g_mr_o = (g_m/I)/\lambda$：弱反転・1 µA・λ = 0.1 V⁻¹ で 258（48 dB）。電流によらない。
-problems: []
+problems: [p.ec.analog.0001]
 papers: []
 simulations: []
 verification:

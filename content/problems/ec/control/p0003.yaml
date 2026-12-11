@@ -1,0 +1,26 @@
+id: p.ec.control.0003
+type: calculation
+difficulty: 2
+level: ub
+concepts: [ec.state-space-control]
+statement: |
+  2 重積分器 $\ddot x = u$ に状態フィードバック $u = -k_1x - k_2\dot x$ をかけ、閉ループの極を $-3 \pm 3j$ に置きたい。$k_1$ を求めよ。
+answer:
+  kind: numeric
+  value: 18
+  tolerance: 0.05
+  accept: ["18.0", "3^2 + 3^2"]
+  reject: ["6", "9", "3"]
+solution: |
+  閉ループの特性方程式は $s^2 + k_2s + k_1 = 0$。目標の極から $(s + 3)^2 + 9 = s^2 + 6s + 18$ なので $k_1 = 18$、$k_2 = 6$。
+lectures: [ec.control.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

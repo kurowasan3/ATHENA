@@ -1,0 +1,26 @@
+id: p.ec.control.0002
+type: calculation
+difficulty: 2
+level: ub
+concepts: [ec.transfer-function]
+statement: |
+  開ループ伝達関数 $K/(s(s + 2)(s + 3))$ に単位帰還をかける。閉ループが安定になる $K$ の上限をラウスの判定法で求めよ。
+answer:
+  kind: numeric
+  value: 30
+  tolerance: 0.05
+  accept: ["30.0", "5*6"]
+  reject: ["6", "5", "11"]
+solution: |
+  特性方程式は $s^3 + 5s^2 + 6s + K = 0$。ラウスの表の 1 列目は $1, 5, (5\times 6 - K)/5, K$ なので、$0 < K < 30$ で安定。$K = 30$ で虚軸上に極が来て、$\omega = \sqrt6$ rad/s で持続振動する。
+lectures: [ec.control.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

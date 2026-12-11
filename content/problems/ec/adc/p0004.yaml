@@ -1,0 +1,27 @@
+id: p.ec.adc.0004
+type: calculation
+difficulty: 2
+level: ub
+concepts: [ec.delta-sigma]
+statement: |
+  2 次のデルタシグマ変調器で、オーバーサンプリング比を 64 から 256 に上げると、帯域内の SQNR はおよそ何 dB 改善するか（$L$ 次で、比 2 倍ごとに $(2L + 1)\times 3$ dB）。
+answer:
+  kind: numeric
+  value: 30
+  tolerance: 0.1
+  unit: "dB"
+  accept: ["30.0", "2*15"]
+  reject: ["15", "18", "12"]
+solution: |
+  2 次では比 2 倍ごとに $5\times 3 = 15$ dB、64 → 256 は 2 倍が 2 回なので 30 dB。講義のシミュレーションでは 69.0 → 100.0 dB（31 dB）だった。1 次なら 18 dB にとどまる。
+lectures: [ec.adc.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

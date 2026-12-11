@@ -17,7 +17,7 @@ resume: |
   - 反転係数 IC：電流を、弱反転と強反転の境目の電流で割ったもの。IC ≪ 1 が弱反転、IC ≫ 1 が強反転。
   - EKV の補間式 $g_m/I_D = \frac{1}{nU_T}\cdot\frac{2}{1 + \sqrt{1 + 4\,\mathrm{IC}}}$：IC = 0.01・0.1・1・10・100 で 25.5・23.6・15.9・6.97・2.45 V⁻¹。
   - 速さ（帯域）は g_m/C で決まる。1 pF を 10 kHz で動かすのに要る電流は弱反転で 2.4 nA。神経信号の回路では、電流は速さではなく雑音で決まる。
-problems: []
+problems: [p.ec.lowpower.0001]
 papers:
   - doi: "10.1007/BF01239381"
     citation: "Enz CC, Krummenacher F, Vittoz EA. An analytical MOS transistor model valid in all regions of operation and dedicated to low-voltage and low-current applications. Analog Integrated Circuits and Signal Processing 8: 83–114 (1995)."

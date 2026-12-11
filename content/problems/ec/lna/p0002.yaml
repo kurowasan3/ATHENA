@@ -1,0 +1,34 @@
+id: p.ec.lna.0002
+type: calculation
+difficulty: 2
+level: ub
+concepts: [ec.flicker-noise-design]
+statement: |
+  白色雑音 20 nV/√Hz、1/f 雑音の折れ点 500 Hz の増幅器で、1〜100 Hz の帯域の入力換算雑音の rms を µV で求めよ（密度 $S_w(1 + f_c/f)$ を積分する）。
+answer:
+  kind: numeric
+  value: 0.9801
+  tolerance: 0.002
+  unit: "µV"
+  accept: ["0.980", "sqrt(400e-18*(99 + 500*ln(100)))*1e6"]
+  reject: ["0.199", "0.4472", "0.96"]
+solution: |
+  $$
+  \begin{aligned}
+  v^2 &= S_w\left[(100 - 1) + 500\ln 100\right]\\
+  &= 4\times 10^{-16}\times 2402 = 9.61\times 10^{-13},
+  \end{aligned}
+  $$
+
+  $v = 0.980$ µV。白色雑音だけなら $20\ \text{nV}\times\sqrt{99} = 0.199$ µV で、この帯域では 1/f 雑音が 5 倍近い。脳波や LFP の帯域ではこの影響が大きい。
+lectures: [ec.lna.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

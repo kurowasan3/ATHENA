@@ -1,0 +1,24 @@
+id: p.ec.control.0004
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ec.pid]
+statement: |
+  関節の位置制御で、一定の外乱トルクがかかっても最終的に誤差を 0 にしたい。PID の 3 つの項のうち、その役割を担うものを選べ。
+answer:
+  kind: choice
+  options: ["比例項（P）", "積分項（I）", "微分項（D）", "どの項でも定常誤差は 0 にできない"]
+  correct: 1
+solution: |
+  一定の外乱に対して、比例制御だけでは外乱と釣り合う分の誤差が残る（講義では 0.025 rad）。積分項は誤差が残っている限り操作量を増やし続けるので、定常誤差を 0 にできる。微分項は振動を抑える。積分を加えると行き過ぎや整定時間が増えることがある。
+lectures: [ec.control.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

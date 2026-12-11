@@ -17,7 +17,7 @@ resume: |
   - 逐次比較型：上の桁から 1 を仮に立て、DAC の出力と入力を比較して残すか戻すかを決める（二分探索）。N bit で N 回の比較。
   - 容量 DAC：2 進の重みのコンデンサで電圧をつくる。単位容量のばらつき σ = 0・0.5・2 % で、10 bit の DNL の最大は 0・0.060・0.239 LSB。
   - ワルデンの FOM P/(2^ENOB f_s)：ENOB 9.5、30 kS/s、1 µW で 46 fJ。中程度の速さ・分解能で効率がよく、神経記録に多く使われる。
-problems: []
+problems: [p.ec.adc.0003]
 papers:
   - doi: "10.1109/49.761034"
     citation: "Walden RH. Analog-to-digital converter survey and analysis. IEEE Journal on Selected Areas in Communications 17: 539–550 (1999)."

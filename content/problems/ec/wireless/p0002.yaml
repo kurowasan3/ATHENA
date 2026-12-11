@@ -1,0 +1,26 @@
+id: p.ec.wireless.0002
+type: calculation
+difficulty: 2
+level: ub
+concepts: [ec.wireless-power]
+statement: |
+  共振結合の電力伝送で $x = k^2Q_1Q_2 = 25$ のとき、負荷を最適にしたときの最大効率 $x/(1 + \sqrt{1 + x})^2$ を求めよ。
+answer:
+  kind: numeric
+  value: 0.6721
+  tolerance: 0.001
+  accept: ["0.672", "25/(1 + sqrt(26))^2"]
+  reject: ["0.6", "0.9615", "0.8"]
+solution: |
+  $\sqrt{26} = 5.099$ なので $25/6.099^2 = 0.672$。近似 $1 - 2/\sqrt x = 0.6$ は $x \gg 1$ の場合の目安で、$x = 25$ ではまだ少しずれる。
+lectures: [ec.wireless.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

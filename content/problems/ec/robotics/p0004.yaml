@@ -1,0 +1,27 @@
+id: p.ec.robotics.0004
+type: calculation
+difficulty: 2
+level: ub
+concepts: [ec.force-control]
+statement: |
+  インピーダンス制御で手先の剛性を 300 N/m とし、目標の位置を剛性 $2\times 10^4$ N/m の壁の 2 cm 奥に置いた。定常の接触力を N で求めよ。
+answer:
+  kind: numeric
+  value: 5.911
+  tolerance: 0.005
+  unit: "N"
+  accept: ["5.91", "300*2e4/(300 + 2e4)*0.02"]
+  reject: ["6", "400", "5.85"]
+solution: |
+  手先のばねと壁のばねの直列なので、合成の剛性 $300\times 2\times 10^4/(300 + 2\times 10^4) = 295.6$ N/m に 0.02 m を掛けて 5.91 N。壁がずっと硬いので、ほぼ手先の剛性 × 押し込み量（6 N）で決まる。位置制御（剛性が非常に大きい）なら、わずかなずれで大きな力になる。
+lectures: [ec.robotics.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -1,0 +1,27 @@
+id: p.ec.robotics.0002
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ec.kinematics]
+statement: |
+  問題 0001 の腕で、$q_2 = 45^\circ$ のときのヤコビ行列の行列式 $\det J = l_1l_2\sin q_2$ を求めよ（m²）。
+answer:
+  kind: numeric
+  value: 0.05303
+  tolerance: 0.0001
+  unit: "m²"
+  accept: ["0.0530", "0.075*sin(pi/4)"]
+  reject: ["0.075", "0.0375", "0.0530*2"]
+solution: |
+  $0.30\times 0.25\times\sin 45^\circ = 0.0530$ m²。$q_2 \to 0$（腕が伸びきる）で 0 になり、特定の向きに手先を動かすのに無限の関節速度が要る（特異姿勢）。
+lectures: [ec.robotics.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。
