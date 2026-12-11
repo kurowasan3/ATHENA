@@ -18,7 +18,7 @@ resume: |
   - インパルスの広がり（n = 7）：10 Hz で 78.8 ms、40 Hz で 19.7 ms。
   - 10 Hz と 12 Hz を分けるには n = 12 程度が必要（n = 7 では 1 つの山）。
   - 係数の絶対値の和で割ると、振幅 1 の正弦波のパワーは 0.25。
-problems: []
+problems: [p.sp.wavelet.0001, p.sp.wavelet.0004]
 papers: []
 simulations: []
 verification:

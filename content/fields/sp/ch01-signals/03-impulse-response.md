@@ -19,7 +19,7 @@ resume: |
   - 因果的：$t < 0$ で $h = 0$。BIBO 安定：$\sum |h[n]| < \infty$。$a^n u[n]$ は $|a| < 1$ で安定（和 $1/(1 - |a|)$）。
   - $e^{i\omega t}$ を入れると $H(\omega) e^{i\omega t}$ が出る。受動膜では $H = 1/(1 + i\omega\tau)$（$R = 1$）。
   - $\tau = 10$ ms：遮断周波数 15.9 Hz で $|H| = 0.707$・位相 −45°。50 Hz で 0.303、100 Hz で 0.157。受動膜は低域通過フィルタ。
-problems: []
+problems: [p.sp.signals.0003, p.sp.signals.0004]
 papers: []
 simulations: [sim.lif]
 verification:

@@ -1,0 +1,27 @@
+id: p.sp.wavelet.0001
+type: calculation
+difficulty: 1
+level: ua
+concepts: [sp.wavelet-transform]
+statement: |
+  サイクル数 $n = 5$ の複素 Morlet ウェーブレットを 20 Hz で使う。時間の標準偏差 $\sigma_t = n/(2\pi f)$ を ms で求めよ。
+answer:
+  kind: numeric
+  value: 39.79
+  tolerance: 0.05
+  unit: ms
+  accept: ["39.8", "5/(2*pi*20)*1000"]
+  reject: ["250", "4", "0.0398"]
+solution: |
+  $\sigma_t = 5/(2\pi\times 20) = 0.0398$ s $= 39.8$ ms。周波数の標準偏差は $\sigma_f = f/n = 4$ Hz。サイクル数を固定すると、周波数が高いほど時間の幅は短くなり、周波数の幅は広くなる。
+lectures: [sp.wavelet.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

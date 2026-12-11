@@ -1,0 +1,36 @@
+id: p.sp.info.0004
+type: calculation
+difficulty: 2
+level: ua
+concepts: [sp.channel-capacity]
+statement: |
+  2 択の BCI で、正答率 85 %、1 試行に 3 秒かかる。Wolpaw の情報伝達率を bit/分 で求めよ。
+answer:
+  kind: numeric
+  value: 7.80
+  tolerance: 0.02
+  unit: bit/分
+  accept: ["7.8", "20*(1 + 0.85*log2(0.85) + 0.15*log2(0.15))"]
+  reject: ["20", "17", "0.39"]
+solution: |
+  1 試行あたり
+
+  $$
+  \begin{aligned}
+  B &= \log_2 2 + 0.85\log_2 0.85 + 0.15\log_2 0.15\\
+  &= 1 - 0.199 - 0.411 = 0.390\ \text{bit}.
+  \end{aligned}
+  $$
+
+  1 分に 20 試行なので 7.80 bit/分。正答率 85 % という印象に比べて小さい。2 択で $N - 1 = 1$ なので、誤りの項は $0.15\log_2 0.15$ になる。
+lectures: [sp.info.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

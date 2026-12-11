@@ -1,0 +1,31 @@
+id: p.sp.filters.0004
+type: design
+difficulty: 3
+level: ub
+concepts: [sp.filter-phase]
+statement: |
+  次の 2 つの用途で、IIR フィルタを filtfilt（前向き・後ろ向き）で使うべきか、因果的に 1 回だけ使うべきかを、理由とともに答えよ。
+  (1) 記録済みの LFP で、刺激の時刻に対するスパイクと LFP のピークの時間差を解析する。
+  (2) 運動野の信号を実時間で処理してカーソルを動かす BCI。
+answer:
+  kind: self-graded
+rubric:
+  - (1) filtfilt を選び、位相が 0 でピークの時刻がずれないことを理由にしている
+  - (1) 振幅特性が 2 乗になる（遮断周波数での減衰が 2 倍の dB になる）ことに触れている
+  - (2) 因果的なフィルタを選び、filtfilt は未来のデータを使うので実時間では使えないことを理由にしている
+  - (2) 因果的な IIR は周波数によって遅れが違う（非線形位相）ことや、遅延が制御の遅れになることに触れている
+solution: |
+  (1) 記録済みのデータでは未来の標本も使えるので、filtfilt が適している。前向きと後ろ向きの位相の遅れが打ち消し合い、位相が 0 になるので、LFP のピークの時刻が動かない。時刻の差を測る解析では、因果的な IIR の周波数ごとに違う遅れ（講義では 1 Hz で 10.3 ms、40 Hz で 14.9 ms）が誤差になる。ただし振幅特性は 2 乗になり、遮断周波数での減衰は −6 dB になる。
+
+  (2) 実時間の BCI では未来の標本がないので、filtfilt は使えない。因果的なフィルタを 1 回かけ、その遅れを制御の遅れとして見込む。遅れが小さく、遅れの周波数による違いが問題にならない設計（次数を抑える、必要なら FIR で一定の遅れにする）を選ぶ。
+lectures: [sp.filters.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_self_graded_have_rubric
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

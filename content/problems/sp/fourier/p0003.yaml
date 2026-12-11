@@ -1,0 +1,29 @@
+id: p.sp.fourier.0003
+type: calculation
+difficulty: 1
+level: ub
+concepts: [sp.fourier-transform]
+statement: |
+  時間の標準偏差 $\sigma_t = 5$ ms のガウス形のパルスのフーリエ変換もガウス関数になる。その周波数の標準偏差 $\sigma_f = 1/(2\pi\sigma_t)$ を Hz で求めよ。
+answer:
+  kind: numeric
+  value: 31.83
+  tolerance: 0.05
+  unit: Hz
+  accept: ["31.8", "1/(2*pi*0.005)"]
+  reject: ["200", "15.92", "0.0318"]
+solution: |
+  $\sigma_f = 1/(2\pi\times 0.005) = 31.8$ Hz。
+
+  講義の $\sigma_t = 10$ ms（15.9 Hz）の半分の幅なので、周波数の幅は 2 倍になる。$\sigma_t\sigma_f = 1/(2\pi)$ は一定で、時間で鋭いほど周波数で広がる（不確定性の関係）。$\sigma_t$ を ms のまま入れると 0.0318 になる。
+lectures: [sp.fourier.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

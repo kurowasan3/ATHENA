@@ -1,0 +1,39 @@
+id: p.sp.timeseries.0001
+type: calculation
+difficulty: 2
+level: ua
+concepts: [sp.ar-model]
+statement: |
+  標本化周波数 200 Hz の AR(2) モデル $x_t = a_1x_{t-1} + a_2x_{t-2} + e_t$ で、極を半径 0.9、周波数 20 Hz の位置（とその共役）に置きたい。$a_1$ を求めよ。
+answer:
+  kind: numeric
+  value: 1.4562
+  tolerance: 0.001
+  accept: ["1.456", "2*0.9*cos(2*pi*20/200)"]
+  reject: ["-0.81", "1.8", "1.6180"]
+hints:
+  - 極 $re^{\pm i\theta}$ の 2 次式は $z^2 - 2r\cos\theta\,z + r^2$。$a_1 = 2r\cos\theta$、$a_2 = -r^2$。
+solution: |
+  $\theta = 2\pi\times 20/200 = 0.2\pi$ なので
+
+  $$
+  \begin{aligned}
+  a_1 &= 2\times 0.9\times\cos(0.2\pi) = 1.456,\\
+  a_2 &= -0.9^2 = -0.81.
+  \end{aligned}
+  $$
+
+  
+
+  極の半径が 1 に近いほど PSD の山は鋭くなる。山の位置は極の角度から決まるが、正確な山の周波数は少しずれる（講義の例で 10 Hz に置いて山は 9.79 Hz）。
+lectures: [sp.timeseries.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

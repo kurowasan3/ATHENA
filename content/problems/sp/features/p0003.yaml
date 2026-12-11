@@ -1,0 +1,29 @@
+id: p.sp.features.0003
+type: calculation
+difficulty: 2
+level: ua
+concepts: [sp.spike-sorting]
+statement: |
+  帯域通過した細胞外記録で、絶対値の中央値が 12 µV だった。雑音の標準偏差を $\mathrm{median}(|x|)/0.6745$ で推定し、検出の閾値を $-4\sigma$ にする。閾値の大きさ（µV）を求めよ。
+answer:
+  kind: numeric
+  value: 71.16
+  tolerance: 0.05
+  unit: µV
+  accept: ["71.2", "4*12/0.6745"]
+  reject: ["48", "32.4", "17.79"]
+solution: |
+  $\sigma = 12/0.6745 = 17.79$ µV、閾値 $4\sigma = 71.2$ µV（負の向き）。
+
+  標準偏差をそのまま計算すると、スパイクそのものが分散を膨らませて閾値が高くなりすぎる。中央値はスパイクの影響を受けにくい。中央値に直接 4 を掛けた 48 µV は誤り。
+lectures: [sp.features.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

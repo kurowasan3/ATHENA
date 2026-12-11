@@ -19,7 +19,7 @@ resume: |
   - 10 Hz の律動の振幅が半分になると、8〜12 Hz の帯域パワーは 49.9 → 12.2、ERD = −75.5 %（Hilbert 包絡では −74.2 %）。
   - 帯域内に雑音 N があると ERD は (α² − 1)S/(S + N) に薄まる（N = S なら −75 % が −37.5 %）。
   - 試行ごとのパワーは右に裾を引く（歪度 0.75）。対数で −0.27 と対称に近づく。
-problems: []
+problems: [p.sp.features.0001, p.sp.features.0002]
 papers: []
 simulations: []
 verification:

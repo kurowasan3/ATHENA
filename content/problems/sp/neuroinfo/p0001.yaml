@@ -1,0 +1,27 @@
+id: p.sp.neuroinfo.0001
+type: calculation
+difficulty: 1
+level: gr
+concepts: [sp.bias-correction]
+statement: |
+  Miller–Madow の補正で、観測された応答の種類が $m = 8$、試行数 $N = 50$ のとき、エントロピーに加える補正量 $(m - 1)/(2N\ln 2)$ を bit で求めよ。
+answer:
+  kind: numeric
+  value: 0.1010
+  tolerance: 0.0005
+  unit: bit
+  accept: ["0.101", "7/(100*ln(2))"]
+  reject: ["0.07", "0.0700", "0.1154"]
+solution: |
+  $(8 - 1)/(2\times 50\times 0.6931) = 7/69.31 = 0.101$ bit。$\ln 2$ を忘れると 0.070（nat の補正）。プラグインのエントロピーは真の値より小さく出るので、補正を足す。相互情報量では、全エントロピーと雑音のエントロピーのそれぞれに補正を加える。
+lectures: [sp.neuroinfo.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

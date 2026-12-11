@@ -18,7 +18,7 @@ resume: |
   - PSD：$S(f) = \dfrac{\sigma^2\,(2/f_s)}{|1 - \sum_k a_k e^{-2\pi i k f/f_s}|^2}$。
   - AR(2)、極の半径 0.95・10 Hz（f_s = 250 Hz）：$a_1 = 1.8403$、$a_2 = -0.9025$。PSD の山は 9.79 Hz、半値全幅 4.27 Hz。
   - Yule–Walker（120 s）：a ≈ (1.837, −0.900)、雑音の分散 1.006。BIC で次数 2 を選ぶ。
-problems: []
+problems: [p.sp.timeseries.0001]
 papers: []
 simulations: []
 verification:

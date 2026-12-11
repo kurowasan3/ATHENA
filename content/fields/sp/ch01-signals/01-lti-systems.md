@@ -19,7 +19,7 @@ resume: |
   - 線形：$S\{a x_1 + b x_2\} = a S\{x_1\} + b S\{x_2\}$。特に $S\{0\} = 0$。
   - 時不変：入力を $k$ 遅らせると、出力もそのまま $k$ 遅れる。
   - $2x[n]$、移動平均、差分は LTI。$x^2$ と $x + 1$ は非線形、$n\,x[n]$ は線形だが時変。
-problems: []
+problems: [p.sp.signals.0001]
 papers: []
 simulations: []
 verification:

@@ -18,7 +18,7 @@ resume: |
   - $\sigma_t \sigma_f \ge 1/(4\pi) \approx 0.0796$。等号はガウス関数のとき。
   - 窓関数での値：ガウス 0.0796、Hann 0.0817。矩形は周波数のすそが重く、σ_f が発散する。
   - STFT もウェーブレットも、この限界の中で時間と周波数の分解能を配分しているだけ。図の「ぼけ」は信号の性質ではなく解析の性質でありうる。
-problems: []
+problems: [p.sp.wavelet.0002]
 papers: []
 simulations: []
 verification:

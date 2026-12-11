@@ -64,7 +64,8 @@ const TYPES = { knowledge: '知識', calculation: '計算', derivation: '導出'
   .practice-setup legend { margin-bottom: 0.3rem; }
   .practice-setup label { font-size: 0.93rem; }
   .setup-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; margin: 0.4rem 0; font-size: 0.93rem; }
-  .setup-row select { font: inherit; padding: 0.2rem 0.4rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); margin-left: 0.3rem; max-width: 100%; }
+  .setup-row label { display: flex; align-items: center; min-width: 0; max-width: 100%; }
+  .setup-row select { font: inherit; padding: 0.2rem 0.4rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); margin-left: 0.3rem; max-width: 100%; min-width: 0; flex: 0 1 auto; }
   .problem-card { margin-top: 0.6rem; }
   :global(.answer-part) { margin: 0.9rem 0; }
   :global(.answer-part label) { display: block; font-size: 0.88rem; color: var(--ink-2); margin-bottom: 0.2rem; }

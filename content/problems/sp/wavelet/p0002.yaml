@@ -1,0 +1,27 @@
+id: p.sp.wavelet.0002
+type: calculation
+difficulty: 1
+level: ua
+concepts: [sp.uncertainty]
+statement: |
+  時間の標準偏差 $\sigma_t = 20$ ms の窓で、周波数の標準偏差 $\sigma_f$ が取りうる最小の値を Hz で求めよ（$\sigma_t\sigma_f \ge 1/(4\pi)$）。
+answer:
+  kind: numeric
+  value: 3.979
+  tolerance: 0.005
+  unit: Hz
+  accept: ["3.98", "1/(4*pi*0.02)"]
+  reject: ["7.958", "12.5", "50"]
+solution: |
+  $\sigma_f \ge 1/(4\pi\times 0.02) = 3.98$ Hz。等号はガウス形の窓のときに成り立つ。$1/(2\pi\sigma_t)$ の 7.96 Hz は、振幅 $|x|$ ではなく、ガウス関数そのものの幅どうしの関係（2 章）で、$|x|^2$ を分布とみた幅の定義とは $\sqrt2$ ずつ違う。
+lectures: [sp.wavelet.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -1,0 +1,38 @@
+id: p.sp.denoise.0004
+type: derivation
+difficulty: 2
+level: ub
+concepts: [sp.referencing]
+statement: |
+  すべてのチャネルを、頭頂の電極 Cz を参照として記録した。Cz の近くの局所的な活動 $r(t)$ が、どのチャネルにどのように現れるかを説明せよ。また、共通平均参照に変換すると、その結果がもとの参照の選び方によらなくなる理由を式で示せ。
+answer:
+  kind: self-graded
+rubric:
+  - 記録される値は V_i − V_ref であり、参照の位置の信号 r(t) がすべてのチャネルに −r(t) として現れることを述べている
+  - CAR は V_i − V_ref から、全チャネルの平均 (1/N)Σ(V_j − V_ref) を引くことを式で書いている
+  - 引き算で V_ref が打ち消され、結果が V_i − (1/N)ΣV_j となって参照によらないことを示している
+solution: |
+  記録される値は $x_i = V_i - V_\mathrm{ref}$ なので、参照の位置（Cz）の活動 $r(t)$ はすべてのチャネルに $-r(t)$ として現れる。Cz の近くの活動が、頭全体に広がっているように見えてしまう。
+
+  共通平均参照では、各時刻に
+
+  $$
+  \begin{aligned}
+  x_i^\mathrm{CAR} &= x_i - \frac{1}{N}\sum_j x_j\\
+  &= (V_i - V_\mathrm{ref}) - \frac{1}{N}\sum_j (V_j - V_\mathrm{ref})\\
+  &= V_i - \frac{1}{N}\sum_j V_j
+  \end{aligned}
+  $$
+
+  となり、$V_\mathrm{ref}$ が消える。したがって、もとの参照をどこにしても同じ結果になる。ただし、チャネルが頭の一部しか覆っていないと、平均そのものが偏ることに注意が要る。
+lectures: [sp.denoise.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_self_graded_have_rubric
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

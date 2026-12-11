@@ -18,7 +18,7 @@ resume: |
   - 振幅 ±1 の方形波：$x = \sum_{k\,\text{奇数}} \frac{4}{\pi k}\sin(2\pi k t/T_0)$。
   - Parseval：平均パワー = 各成分のパワーの和。方形波では基本波だけで 81.1 %。
   - Gibbs 現象：部分和の山は項数を増やしても約 1.179（飛びの約 9 %）の行き過ぎが残る。
-problems: []
+problems: [p.sp.fourier.0001]
 papers: []
 simulations: []
 verification:

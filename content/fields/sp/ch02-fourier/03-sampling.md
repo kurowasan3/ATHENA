@@ -19,7 +19,7 @@ resume: |
   - それより高い成分は、$|f - k f_s|$ の低い周波数に化ける（エイリアシング）。100 Hz 標本化で 60 Hz → 40 Hz。250 Hz で 300 Hz → 50 Hz。
   - 化けた成分は標本からは区別できない（60 Hz と 40 Hz の余弦波の標本は完全に一致）。標本化の前のアナログのフィルタで落とすしかない。
   - 復元は sinc 補間。2 s の記録で、端から離れた区間の誤差は約 0.006、端の近くでは約 0.20。
-problems: []
+problems: [p.sp.fourier.0002, p.sp.fourier.0004]
 papers: []
 simulations: []
 verification:

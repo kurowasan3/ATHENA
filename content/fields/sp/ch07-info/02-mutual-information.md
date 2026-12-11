@@ -17,7 +17,7 @@ resume: |
   - $I(X;Y) = H(X) + H(Y) - H(X,Y) = H(Y) - H(Y\mid X) = D_\mathrm{KL}(p(x,y)\,\|\,p(x)p(y)) \ge 0$。独立なら 0。
   - 2 値対称通信路（誤り ε、等確率の入力）：$I = 1 - H_b(\varepsilon)$。ε = 0.1 で 0.531 bit、0.01 で 0.919、0.25 で 0.189。
   - データ処理不等式：$S \to R \to Z$ なら $I(S;Z) \le I(S;R)$。ε = 0.1 を 2 段つなぐと 0.531 → 0.320 bit。
-problems: []
+problems: [p.sp.info.0002]
 papers: []
 simulations: []
 verification:

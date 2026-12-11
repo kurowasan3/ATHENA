@@ -19,7 +19,7 @@ resume: |
   - 分散 1 の白色雑音（$f_s = 250$ Hz）の片側 PSD は $2/f_s = 0.008$ /Hz。
   - ピリオドグラム（60 s、刻み 0.0167 Hz）の値の CV は 1.00。記録を長くすると刻みが細かくなるだけで、各点のばらつきは減らない。
   - Welch 法（Hann 窓、50 % の重なり）：区間 1 s（刻み 1 Hz、119 区間）で CV 0.099、4 s（0.25 Hz、29 区間）で 0.200。
-problems: []
+problems: [p.sp.dft.0003]
 papers: []
 simulations: []
 verification:

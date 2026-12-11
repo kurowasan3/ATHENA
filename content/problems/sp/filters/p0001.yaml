@@ -1,0 +1,27 @@
+id: p.sp.filters.0001
+type: calculation
+difficulty: 1
+level: ub
+concepts: [sp.fir]
+statement: |
+  係数が対称な 151 タップの FIR フィルタを、標本化周波数 2000 Hz で使う。群遅延を ms で求めよ。
+answer:
+  kind: numeric
+  value: 37.5
+  tolerance: 0.05
+  unit: ms
+  accept: ["37.50", "75/2000*1000"]
+  reject: ["75", "75.5", "37.75"]
+solution: |
+  対称な係数の FIR は線形位相で、群遅延は $(N - 1)/2 = 75$ サンプル、$75/2000$ s $= 37.5$ ms。すべての周波数で同じだけ遅れるので、波形の形は保たれ、遅れは時刻をずらせば補正できる。$N/2$ とすると 37.75 ms になる。
+lectures: [sp.filters.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

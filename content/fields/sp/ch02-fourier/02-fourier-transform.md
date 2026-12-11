@@ -19,7 +19,7 @@ resume: |
   - 幅 $T$ の矩形 → $\sin(\pi f T)/(\pi f)$。最初の零点は $\pm 1/T$（100 ms で 10 Hz）。
   - 畳み込み定理：$x * h \leftrightarrow X(f)\,H(f)$。LTI システムは周波数ごとの掛け算。
   - 受動膜（τ = 10 ms）の $|H|^2$：15.9 Hz で 0.5（−3 dB）、50 Hz で 0.092。
-problems: []
+problems: [p.sp.fourier.0003]
 papers: []
 simulations: []
 verification:

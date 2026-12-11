@@ -18,7 +18,7 @@ resume: |
   - Miller–Madow：各エントロピーに (m − 1)/(2N ln 2) を足す（m は観測された種類の数）。m = 5、N = 20 で 0.144 bit。
   - 例（真の値 0.288 bit）、n = 10・20・50・200：プラグイン 0.418・0.357・0.317・0.296、Miller–Madow 0.369・0.321・0.299・0.290、シャッフルを引く方法 0.230・0.254・0.271・0.283。
   - Miller–Madow は補正が足りず、シャッフルを引く方法は補正しすぎる。n = 10 ではばらつき（標準偏差 0.177）も大きい。
-problems: []
+problems: [p.sp.neuroinfo.0001, p.sp.neuroinfo.0004]
 papers: []
 simulations: []
 verification:

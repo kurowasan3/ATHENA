@@ -1,0 +1,24 @@
+id: p.sp.neuroinfo.0003
+type: knowledge
+difficulty: 2
+level: gr
+concepts: [sp.decoding-information]
+statement: |
+  刺激 S、集団の応答 R、R から復号した推定 Ŝ について、必ず成り立つ関係を選べ。
+answer:
+  kind: choice
+  options: ["I(S; Ŝ) ≥ I(S; R)", "I(S; Ŝ) ≤ I(S; R)", "I(S; Ŝ) = I(S; R)", "大小関係は復号の方法によって決まり、一般には言えない"]
+  correct: 1
+solution: |
+  S → R → Ŝ はマルコフ連鎖（Ŝ は R だけから計算される）なので、データ処理不等式により $I(S;\hat S) \le I(S;R)$。どんな復号でも、応答がもつ以上の情報は取り出せない。講義の 4 方向の例では、真の情報量 1.81 bit に対し、最尤の復号は 1.66 bit、集団ベクトルは 1.61 bit だった。
+lectures: [sp.neuroinfo.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

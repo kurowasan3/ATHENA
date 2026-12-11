@@ -1,0 +1,24 @@
+id: p.sp.dft.0002
+type: knowledge
+difficulty: 2
+level: ub
+concepts: [sp.dft-fft]
+statement: |
+  1 秒の記録の末尾にゼロを詰めて 4 秒分の長さにしてから DFT をとった。これについて正しいものを選べ。
+answer:
+  kind: choice
+  options: ["周波数の分解能が 4 倍になり、近い 2 つの周波数を分けられるようになる", "周波数の刻みは細かくなるが、近い 2 つの周波数を分ける力は 1 秒の記録のまま変わらない", "雑音のばらつきが 4 分の 1 になる", "エイリアシングがなくなる"]
+  correct: 1
+solution: |
+  ゼロを詰めると、同じスペクトルをより細かい刻みで標本化する（補間する）ことになる。しかし、もとの情報は 1 秒分しかないので、窓のスペクトルの幅（約 1 Hz）は変わらず、それより近い 2 つの周波数は分けられない。講義では、10 Hz と 10.6 Hz は 1 秒では誤った位置に山が出て、2 秒の記録で正しく分かれた。
+lectures: [sp.dft.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

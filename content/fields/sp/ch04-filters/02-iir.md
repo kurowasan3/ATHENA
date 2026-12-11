@@ -18,7 +18,7 @@ resume: |
   - 4 次 Butterworth（f_s = 1000 Hz、40 Hz）：40 Hz で −3 dB、60 Hz で −14.5 dB、100 Hz で −32.8 dB。係数はわずか 10 個。
   - 群遅延は 1 Hz で 10.3 ms、40 Hz で 14.9 ms と周波数で変わる（非線形位相）。
   - 1〜4 Hz の帯域通過を b, a の係数で表すと、丸め誤差で極が単位円の外に出る（8 次で発散）。2 次区間の縦続（sos）を使う。
-problems: []
+problems: [p.sp.filters.0002]
 papers: []
 simulations: []
 verification:

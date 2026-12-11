@@ -1,0 +1,33 @@
+id: p.sp.features.0002
+type: calculation
+difficulty: 2
+level: ua
+concepts: [sp.band-power]
+statement: |
+  問題 0001 と同じ変化（振幅 70 %）だが、帯域内に律動と同じ大きさのパワーの雑音（$N = S$、課題で変わらない）がある。観測される ERD（%）を求めよ。
+answer:
+  kind: numeric
+  value: -25.5
+  tolerance: 0.1
+  unit: "%"
+  accept: ["-25.50", "(0.49 - 1)*0.5*100"]
+  reject: ["-51", "-15", "-12.75"]
+solution: |
+  基準のパワーは $S + N = 2S$、課題中は $0.49S + S = 1.49S$。
+
+  $$
+  \mathrm{ERD} = \frac{1.49S - 2S}{2S}\times 100 = -25.5\,\%.
+  $$
+
+  律動の変化そのものは同じでも、雑音で半分に薄まる。一般に $(\alpha^2 - 1)S/(S + N)$ になる。ERD の大きさを電極や人の間で比べるときは、帯域内の雑音の大きさが違うことに注意が要る。
+lectures: [sp.features.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

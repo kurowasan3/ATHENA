@@ -1,0 +1,27 @@
+id: p.sp.signals.0001
+type: knowledge
+difficulty: 1
+level: ub
+concepts: [sp.lti]
+statement: |
+  次の離散時間のシステムのうち、線形かつ時不変（LTI）であるものを選べ。
+answer:
+  kind: choice
+  options: ["y[n] = x[n]²", "y[n] = x[n] + 1", "y[n] = n·x[n]", "y[n] = x[n] − x[n−1]"]
+  correct: 3
+solution: |
+  - $x^2$ は重ね合わせが成り立たない（$2x$ を入れると出力は 4 倍）ので非線形。
+  - $x + 1$ は $x = 0$ で出力が 1 になり、$S\{0\} = 0$ を満たさないので非線形。
+  - $n\,x[n]$ は線形だが、入力を遅らせると掛ける係数 $n$ が変わるので時変。
+  - 差分 $x[n] - x[n-1]$ は線形で、入力を $k$ 遅らせると出力もそのまま $k$ 遅れるので LTI。
+lectures: [sp.signals.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

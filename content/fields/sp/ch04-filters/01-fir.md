@@ -19,7 +19,7 @@ resume: |
   - 窓関数法：理想低域通過の sinc を有限の長さで切り、窓を掛ける。
   - f_s = 1000 Hz、遮断 40 Hz（Hamming 窓）：タップ数 51・101・201 で、60 Hz の減衰 −22・−51・−61 dB、遅延 25・50・100 ms。
   - 対称な係数 → 線形位相、群遅延は一定で (N − 1)/2 サンプル。波形の形は保たれ、全体が遅れるだけ。
-problems: []
+problems: [p.sp.filters.0001]
 papers: []
 simulations: []
 verification:

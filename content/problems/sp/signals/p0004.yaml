@@ -1,0 +1,26 @@
+id: p.sp.signals.0004
+type: calculation
+difficulty: 1
+level: ub
+concepts: [sp.impulse-response]
+statement: |
+  インパルス応答 $h[n] = 0.8^n$（$n \ge 0$）のシステムが BIBO 安定であることを確かめるため、$\sum_{n=0}^{\infty}|h[n]|$ を求めよ。
+answer:
+  kind: numeric
+  value: 5
+  tolerance: 0.01
+  accept: ["5.0", "1/(1 - 0.8)"]
+  reject: ["4", "0.2", "1.25"]
+solution: |
+  等比級数の和で $\sum 0.8^n = 1/(1 - 0.8) = 5$。有限なので BIBO 安定。大きさ 1 以下の入力に対して、出力の大きさは 5 を超えない。$|a| \ge 1$ なら和は発散し、不安定になる。
+lectures: [sp.signals.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

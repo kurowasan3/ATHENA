@@ -1,0 +1,38 @@
+id: p.sp.signals.0002
+type: calculation
+difficulty: 1
+level: ub
+concepts: [sp.convolution]
+statement: |
+  $x = [1, 1, 1]$、$h = [1, 2, 3]$（どちらも $n = 0$ から始まる）の畳み込み $y = x * h$ の $y[2]$ を求めよ。
+answer:
+  kind: numeric
+  value: 6
+  tolerance: 0.01
+  accept: ["6.0", "1*3 + 1*2 + 1*1"]
+  reject: ["3", "5", "14"]
+solution: |
+  
+
+  $$
+  \begin{aligned}
+  y[2] &= \sum_k x[k]h[2-k]\\
+  &= x[0]h[2] + x[1]h[1] + x[2]h[0]\\
+  &= 3 + 2 + 1 = 6.
+  \end{aligned}
+  $$
+
+  
+
+  全体は $y = [1, 3, 6, 5, 3]$ で、長さは $3 + 3 - 1 = 5$。$h$ を反転させずに掛けると $1 + 2 + 3$ の部分和などと取り違えやすい。14 は内積 $1\cdot 1 + 2\cdot 2 + 3\cdot 3$ で、畳み込みではない。
+lectures: [sp.signals.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -18,7 +18,7 @@ resume: |
   - 雑音の推定：スパイクが 100 Hz あると標準偏差は 1.331 に膨らむが、median(|x|)/0.6745 は 1.097 にとどまる。
   - 閾値 −kσ を下回る標本の数（30 kHz の白色雑音）：k = 3 で 40.5 /s、4 で 0.95 /s、5 で 0.0086 /s。
   - 2 種類の細胞：PCA 2 成分＋k-means で 100 %（雑音 2 倍で 99 %）。谷の深さだけでは 72 %（雑音 2 倍で 51 %）。
-problems: []
+problems: [p.sp.features.0003]
 papers: []
 simulations: []
 verification:

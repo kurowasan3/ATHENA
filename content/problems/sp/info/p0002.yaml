@@ -1,0 +1,39 @@
+id: p.sp.info.0002
+type: calculation
+difficulty: 2
+level: ua
+concepts: [sp.mutual-information]
+statement: |
+  誤りの確率 $\varepsilon = 0.05$ の 2 値対称通信路に、0 と 1 を等確率で入力する。入力と出力の相互情報量を bit で求めよ。
+answer:
+  kind: numeric
+  value: 0.7136
+  tolerance: 0.001
+  unit: bit
+  accept: ["0.714", "1 + 0.05*log2(0.05) + 0.95*log2(0.95)"]
+  reject: ["0.95", "0.2864", "0.05"]
+solution: |
+  $I = 1 - H_b(0.05)$ で、
+
+  $$
+  \begin{aligned}
+  H_b(0.05) &= -0.05\log_2 0.05\\
+  &\quad - 0.95\log_2 0.95\\
+  &= 0.286
+  \end{aligned}
+  $$
+
+  なので $I = 0.714$ bit。
+
+  正答率 95 % でも、1 回あたりに伝わる情報は 0.71 bit で、「0.95 bit」ではない。誤りがあると、受け手は出力のどれが誤りかわからないからである。
+lectures: [sp.info.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

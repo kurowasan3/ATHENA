@@ -1,0 +1,27 @@
+id: p.sp.dft.0003
+type: calculation
+difficulty: 2
+level: ub
+concepts: [sp.psd]
+statement: |
+  分散 4 の白色雑音を 500 Hz で標本化した。片側パワースペクトル密度の値を /Hz で求めよ（単位は信号の単位の 2 乗/Hz）。
+answer:
+  kind: numeric
+  value: 0.016
+  tolerance: 0.0002
+  unit: /Hz
+  accept: ["2*4/500", "1.6e-2"]
+  reject: ["0.008", "0.032", "4"]
+solution: |
+  白色雑音の分散は 0〜$f_s/2$ に一様に分布する。片側 PSD を $S$ とすると $S\times f_s/2 = 4$ なので、$S = 2\times 4/500 = 0.016$ /Hz。両側 PSD（$-f_s/2$〜$f_s/2$）なら半分の 0.008。片側か両側かで 2 倍違うので、値を比べるときは必ず確かめる。
+lectures: [sp.dft.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

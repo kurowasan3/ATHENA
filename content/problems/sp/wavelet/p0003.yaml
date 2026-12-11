@@ -1,0 +1,29 @@
+id: p.sp.wavelet.0003
+type: calculation
+difficulty: 2
+level: ua
+concepts: [sp.stft]
+statement: |
+  STFT で、9 Hz と 10.5 Hz の 2 つの成分を周波数の上で分けたい。周波数の刻み（窓の長さの逆数）が 2 成分の間隔の半分以下になるようにするには、窓を少なくとも何秒にすればよいか。
+answer:
+  kind: numeric
+  value: 1.333
+  tolerance: 0.005
+  unit: s
+  accept: ["1.33", "4/3", "1/0.75"]
+  reject: ["0.667", "1.5", "0.75"]
+solution: |
+  2 成分の間隔は 1.5 Hz なので、刻みを 0.75 Hz 以下にする。刻みは窓の長さの逆数なので、窓は $1/0.75 = 1.33$ 秒以上。
+
+  これは目安で、窓の種類によっては主ローブが 2 ビン以上の幅をもつ（Hann 窓など）ので、実際に分けるにはさらに長い窓が要る。講義の 10 Hz と 12 Hz（間隔 2 Hz）では、Hann 窓 1 秒で山の位置がまだずれ、2 秒で正しく分かれた。
+lectures: [sp.wavelet.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

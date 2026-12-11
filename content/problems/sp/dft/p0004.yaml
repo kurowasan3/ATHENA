@@ -1,0 +1,27 @@
+id: p.sp.dft.0004
+type: calculation
+difficulty: 1
+level: ub
+concepts: [sp.dft-fft]
+statement: |
+  標本化周波数 1000 Hz で 4096 点の DFT をとったときの周波数の刻みを Hz で求めよ。
+answer:
+  kind: numeric
+  value: 0.2441
+  tolerance: 0.0005
+  unit: Hz
+  accept: ["0.244", "1000/4096"]
+  reject: ["4.096", "2.441", "0.5"]
+solution: |
+  刻みは $f_s/N = 1000/4096 = 0.244$ Hz で、記録の長さ 4.096 秒の逆数に等しい。
+lectures: [sp.dft.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

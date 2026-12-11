@@ -18,7 +18,7 @@ resume: |
   - Shannon–Hartley：$C = B\log_2(1 + \mathrm{SNR})$ bit/s。100 Hz・SNR 15 で 400 bit/s。
   - Wolpaw の情報伝達率：$\log_2 N + P\log_2 P + (1-P)\log_2\frac{1-P}{N-1}$ bit/試行。4 択 90 % で 1.373、36 択 90 % で 4.188。4 択 90 %・4 s/試行で 20.6 bit/分。
   - 誤りが他の選択肢に一様に起きるという前提の下での値。
-problems: []
+problems: [p.sp.info.0003, p.sp.info.0004]
 papers: []
 simulations: []
 verification:

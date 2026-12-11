@@ -19,7 +19,7 @@ resume: |
   - 例：$[1, 2, 3, 4] * [1, 2, 1]/4 = [0.25, 1, 2, 3, 2.75, 1]$。長さ $N$ と $M$ の畳み込みは長さ $N + M - 1$。
   - 矩形 * 矩形 = 三角形。$e^{-t/\tau}u(t) * u(t) = \tau(1 - e^{-t/\tau})$。
   - 交換則・結合則・分配則：直列につないだ LTI システムは順番を入れ替えてよい。
-problems: []
+problems: [p.sp.signals.0002]
 papers: []
 simulations: []
 verification:

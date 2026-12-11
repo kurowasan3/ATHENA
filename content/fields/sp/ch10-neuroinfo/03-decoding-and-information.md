@@ -18,7 +18,7 @@ resume: |
   - 4 方向・10 細胞（200 ms）：真の情報量 1.81 bit（モンテカルロ、上限 2 bit）。
   - 最尤の復号 95.2 %・1.66 bit、集団ベクトル 94.1 %・1.61 bit。総スパイク数だけ（方向によらず期待値 22.34 本）では 25 %・ほぼ 0 bit。
   - 正答率は同じでも、どの刺激を取り違えるかで情報量は違う。
-problems: []
+problems: [p.sp.neuroinfo.0003]
 papers: []
 simulations: []
 verification:

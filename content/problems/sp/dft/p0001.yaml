@@ -1,0 +1,27 @@
+id: p.sp.dft.0001
+type: calculation
+difficulty: 1
+level: ub
+concepts: [sp.dft-fft]
+statement: |
+  標本化周波数 256 Hz で 512 点の DFT をとった。$k = 37$ 番目の成分の周波数は何 Hz か。
+answer:
+  kind: numeric
+  value: 18.5
+  tolerance: 0.01
+  unit: Hz
+  accept: ["18.50", "37*256/512"]
+  reject: ["37", "74", "0.5"]
+solution: |
+  $k$ 番目の周波数は $kf_s/N = 37\times 256/512 = 18.5$ Hz。周波数の刻みは $f_s/N = 0.5$ Hz（記録の長さ 2 秒の逆数）。
+lectures: [sp.dft.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

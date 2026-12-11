@@ -1,0 +1,29 @@
+id: p.sp.neuroinfo.0002
+type: calculation
+difficulty: 2
+level: gr
+concepts: [sp.direct-method]
+statement: |
+  1 ms の区間ごとに確率 0.02 で独立に発火する（20 Hz のポアソンに近い）スパイク列の、1 秒あたりのエントロピーを bit/s で求めよ。
+answer:
+  kind: numeric
+  value: 141.44
+  tolerance: 0.2
+  unit: bit/s
+  accept: ["141.4", "1000*(-(0.02*log2(0.02) + 0.98*log2(0.98)))"]
+  reject: ["20", "112.9", "0.1414"]
+solution: |
+  1 区間のエントロピーは $H_b(0.02) = 0.1129 + 0.0286 = 0.1414$ bit、1 秒に 1000 区間なので 141.4 bit/s。
+
+  これは応答のばらつきの大きさで、刺激について伝わる情報ではない。刺激の情報量は、ここから同じ刺激での試行間のばらつき（雑音のエントロピー）を引いたもので、講義の例では全エントロピーのごく一部だった。
+lectures: [sp.neuroinfo.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

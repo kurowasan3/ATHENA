@@ -18,7 +18,7 @@ resume: |
   - 2 値：$H(0.5) = 1$ bit、$H(0.1) = 0.469$、$H(0.04) = 0.242$。
   - 1 ms の区間で発火の確率 0.04（40 Hz）：242 bit/s、スパイク 1 本あたり 6.06 bit。これは「応答のばらつきの大きさ」で、刺激についての情報ではない。
   - 微分エントロピー：ガウス分布で $\tfrac12\log_2(2\pi e\sigma^2)$（σ = 1 で 2.047 bit）。負にもなり、単位の取り方で値が変わる。
-problems: []
+problems: [p.sp.info.0001]
 papers: []
 simulations: []
 verification:

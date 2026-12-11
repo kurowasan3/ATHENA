@@ -17,7 +17,7 @@ resume: |
   - CSP：$\mathbf w^\top C_A \mathbf w / \mathbf w^\top (C_A + C_B)\mathbf w$ を最大・最小にする $\mathbf w$。一般化固有値問題 $C_A \mathbf w = \lambda (C_A + C_B)\mathbf w$ の両端の固有ベクトル。
   - 16 チャネル、2 つの源の標準偏差が条件で 1.3 倍入れ替わる（60 試行ずつ）：CSP＋LDA は 100 %、最良の 1 チャネルは 62.5 %。両端の固有値 0.368、0.638。
   - 違いのないデータでも、CSP を全データで求めてから交差検証すると 80 %（16 チャネル）、88 %（32 チャネル）。各分割の学習データだけで求めれば 42 %、58 %。
-problems: []
+problems: [p.sp.features.0004]
 papers: []
 simulations: []
 verification:

@@ -1,0 +1,26 @@
+id: p.sp.timeseries.0003
+type: calculation
+difficulty: 2
+level: ua
+concepts: [sp.coherence]
+statement: |
+  互いに独立な 2 つの雑音について、40 区間を平均してコヒーレンスを推定した。真の値は 0 だが、推定値の平均はおよそいくらになるか。
+answer:
+  kind: numeric
+  value: 0.025
+  tolerance: 0.0005
+  accept: ["1/40", "0.0250"]
+  reject: ["0", "0.1581", "0.05"]
+solution: |
+  独立な信号でも、有限の区間の平均ではクロススペクトルが完全には打ち消し合わず、コヒーレンスの推定値の平均はおよそ $1/K = 1/40 = 0.025$ になる。この偏りより小さいコヒーレンスは、結合の証拠にならない。$1/\sqrt{40} = 0.158$ はコヒーレンシーの絶対値の目安で、2 乗したコヒーレンスとは違う。
+lectures: [sp.timeseries.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -1,0 +1,32 @@
+id: p.sp.signals.0003
+type: calculation
+difficulty: 2
+level: ub
+concepts: [sp.impulse-response]
+statement: |
+  時定数 $\tau = 20$ ms の受動膜（$H(f) = 1/(1 + 2\pi i f\tau)$）で、50 Hz の正弦波入力に対する振幅の比 $|H|$ を求めよ。
+answer:
+  kind: numeric
+  value: 0.1572
+  tolerance: 0.001
+  accept: ["0.157", "1/sqrt(1 + (2*pi*50*0.02)^2)"]
+  reject: ["0.303", "0.0247", "0.707"]
+solution: |
+  $2\pi f\tau = 2\pi\times 50\times 0.02 = 6.283$ なので
+
+  $$
+  |H| = \frac{1}{\sqrt{1 + 6.283^2}} = 0.157.
+  $$
+
+  講義の $\tau = 10$ ms では 0.303。時定数が 2 倍になると遮断周波数は半分（7.96 Hz）になり、50 Hz はより強く減衰する。$|H|^2 = 0.0247$ はパワーの比。
+lectures: [sp.signals.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

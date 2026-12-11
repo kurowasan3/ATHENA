@@ -19,7 +19,7 @@ resume: |
   - filtfilt（前向き・後ろ向きに 1 回ずつ）：位相 0、ピークは動かない。振幅特性は 2 乗（40 Hz で −6 dB）。因果的でないので実時間では使えない。
   - 双一次変換：$f = (f_s/\pi)\arctan(\Omega/2f_s)$。f_s = 250 Hz でアナログ 100 Hz に設計すると、デジタルでは 71.5 Hz になる。
   - 事前補正：アナログを $(f_s/\pi)\tan(\pi f_c/f_s)$（この例で 244.9 Hz）で設計する。
-problems: []
+problems: [p.sp.filters.0003, p.sp.filters.0004]
 papers: []
 simulations: []
 verification:

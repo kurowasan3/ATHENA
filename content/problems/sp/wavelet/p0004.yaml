@@ -1,0 +1,29 @@
+id: p.sp.wavelet.0004
+type: design
+difficulty: 3
+level: ua
+concepts: [sp.stft, sp.wavelet-transform]
+statement: |
+  海馬の LFP で、4〜8 Hz の θ 波の振幅の変化と、その位相に合わせて起こる 60〜100 Hz の短い γ 波のバーストを、同じ時間周波数の図で見たい。固定長の窓の STFT とウェーブレット変換のどちらを使うか。理由と、パラメータ（窓の長さやサイクル数）の選び方を説明せよ。
+answer:
+  kind: self-graded
+rubric:
+  - θ（低い周波数）には長い時間窓、γ の短いバースト（高い周波数）には短い時間窓が必要であることを述べている
+  - STFT は窓の長さが全周波数で共通なので両方を同時に満たせず、周波数に応じて窓が伸び縮みするウェーブレット変換が適していることを述べている
+  - サイクル数 n を選ぶと σt = n/(2πf)、σf = f/n となり、n を大きくすると周波数の分解能が上がって時間の分解能が下がることを述べ、具体的な n（例：5〜7 程度）を選んでいる
+  - 図の時間方向・周波数方向のぼけは解析の分解能から来るもので、解釈のときに考慮すべきことに触れている
+solution: |
+  ウェーブレット変換を使う。θ 波を周波数の上で分けるには数百 ms 以上の窓が必要だが、γ 波のバーストは数十 ms しか続かないので、短い窓でないと時間の上でぼける。STFT は窓の長さが全周波数で共通なので、両方を同時に満たせない。
+
+  複素 Morlet でサイクル数 $n$ を固定すると、$\sigma_t = n/(2\pi f)$、$\sigma_f = f/n$ となり、低い周波数では長い窓、高い周波数では短い窓になる。たとえば $n = 6$ なら、6 Hz で $\sigma_t = 159$ ms・$\sigma_f = 1$ Hz、80 Hz で $\sigma_t = 12$ ms・$\sigma_f = 13$ Hz で、θ の周波数とγ のバーストの時刻をどちらもおおむね捉えられる。$n$ を大きくすると周波数の分解能は上がるが、γ のバーストの時刻はぼける。図の山の広がりは信号ではなく解析の分解能による部分があるので、解釈のときに $\sigma_t$、$\sigma_f$ を併記する。
+lectures: [sp.wavelet.01, sp.wavelet.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_self_graded_have_rubric
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

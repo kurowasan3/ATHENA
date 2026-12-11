@@ -1,0 +1,27 @@
+id: p.sp.features.0001
+type: calculation
+difficulty: 1
+level: ua
+concepts: [sp.band-power]
+statement: |
+  運動想像の課題中に、10 Hz の律動の振幅が基準の 70 % になった。帯域パワーの ERD（%）を求めよ（帯域内に雑音はないとする）。
+answer:
+  kind: numeric
+  value: -51
+  tolerance: 0.1
+  unit: "%"
+  accept: ["-51.0", "(0.49 - 1)*100"]
+  reject: ["-30", "51", "-49"]
+solution: |
+  パワーは振幅の 2 乗なので $0.7^2 = 0.49$ 倍。ERD $= (0.49 - 1)\times 100 = -51\,\%$。振幅の変化 −30 % をそのまま答えるのは誤り。
+lectures: [sp.features.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

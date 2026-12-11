@@ -1,0 +1,29 @@
+id: p.sp.fourier.0002
+type: calculation
+difficulty: 1
+level: ub
+concepts: [sp.sampling]
+statement: |
+  標本化周波数 500 Hz で、アンチエイリアシングのフィルタなしに 380 Hz の正弦波を標本化した。標本の上では何 Hz の正弦波に見えるか。
+answer:
+  kind: numeric
+  value: 120
+  tolerance: 0.1
+  unit: Hz
+  accept: ["120.0", "500 - 380"]
+  reject: ["380", "880", "130"]
+solution: |
+  ナイキスト周波数 250 Hz を超える成分は、$|f - kf_s|$ のうち 0〜250 Hz に入る値に化ける。$|380 - 500| = 120$ Hz。
+
+  標本だけからは、本物の 120 Hz の成分と区別できない。標本化の前にアナログのフィルタで 250 Hz より上を落とすしかない。
+lectures: [sp.fourier.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

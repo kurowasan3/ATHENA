@@ -1,0 +1,36 @@
+id: p.sp.info.0001
+type: calculation
+difficulty: 1
+level: ua
+concepts: [sp.entropy]
+statement: |
+  確率 0.2 で 1、0.8 で 0 をとる 2 値の変数のエントロピーを bit で求めよ。
+answer:
+  kind: numeric
+  value: 0.7219
+  tolerance: 0.001
+  unit: bit
+  accept: ["0.722", "-(0.2*log2(0.2) + 0.8*log2(0.8))"]
+  reject: ["0.5004", "1", "0.4644"]
+solution: |
+  
+
+  $$
+  \begin{aligned}
+  H &= -(0.2\log_2 0.2 + 0.8\log_2 0.8)\\
+  &= 0.4644 + 0.2575 = 0.722\ \text{bit}.
+  \end{aligned}
+  $$
+
+  等確率の 1 bit より小さい。0.4644 は片方の項だけで、自然対数で計算すると 0.500（nat）になる。
+lectures: [sp.info.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

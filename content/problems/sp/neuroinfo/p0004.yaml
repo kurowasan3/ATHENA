@@ -1,0 +1,31 @@
+id: p.sp.neuroinfo.0004
+type: derivation
+difficulty: 3
+level: gr
+concepts: [sp.direct-method, sp.bias-correction]
+statement: |
+  直接法で情報量を推定したところ、語の長さ $L$ を 1、2、4、8 と長くするにつれて推定値が増え続けた。これをそのまま「長い語ほど多くの情報を運ぶ」と解釈してはいけない理由を説明し、どう確かめればよいかを 2 つ述べよ。
+answer:
+  kind: self-graded
+rubric:
+  - L を長くすると語の種類が指数関数的に増え、同じ試行数では確率の推定が粗くなることを述べている
+  - プラグイン推定の偏りは（種類の数 − 1）/(2N ln 2) 程度で情報を過大にし、その偏りが L とともに大きくなることを述べている
+  - 確かめ方として、試行数を変えて推定値が収束するか（1/N に対して外挿するなど）を見ることを挙げている
+  - 確かめ方として、偏りの補正（Miller–Madow、シャッフルを引く方法など）や、真の値がわかるシミュレーションでの検証を挙げている
+solution: |
+  語の長さ $L$ を長くすると、語の種類は $2^L$ のように増える。試行数が同じなら、各語の確率の推定は粗くなり、特に同じ時刻の試行間のばらつき（雑音のエントロピー）が過小に推定される。プラグイン推定の偏りはおよそ（種類の数 − 1）/$(2N\ln 2)$ で、情報量を過大にする向きに働き、$L$ とともに大きくなる。講義では、真の値 7.98 bit/s 以下に対して、50 試行で 15〜25.8 bit/s と大きく出た。
+
+  確かめ方：
+  1. 試行数 $N$ を変えて推定し、$1/N$ に対してプロットして $N \to \infty$ に外挿する。偏りであれば $N$ を増やすと減る。
+  2. Miller–Madow やシャッフルを引く方法で偏りを補正する。あるいは、真の情報量がわかるシミュレーションで同じ解析をして、推定法の偏りを確かめる。
+lectures: [sp.neuroinfo.01, sp.neuroinfo.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_self_graded_have_rubric
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

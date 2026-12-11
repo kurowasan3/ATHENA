@@ -1,0 +1,27 @@
+id: p.sp.denoise.0001
+type: calculation
+difficulty: 1
+level: ub
+concepts: [sp.line-noise]
+statement: |
+  中心周波数 60 Hz、Q = 25 のノッチフィルタの帯域幅（$f_0/Q$）を Hz で求めよ。
+answer:
+  kind: numeric
+  value: 2.4
+  tolerance: 0.01
+  unit: Hz
+  accept: ["2.40", "60/25"]
+  reject: ["1500", "0.4167", "1.2"]
+solution: |
+  帯域幅は $f_0/Q = 60/25 = 2.4$ Hz。Q を大きくすると幅は狭くなり、近くの本物の成分を削りにくくなるが、急に始まる雑音に対して落ち着くまでの時間は長くなる。
+lectures: [sp.denoise.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

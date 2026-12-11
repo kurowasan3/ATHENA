@@ -18,7 +18,7 @@ resume: |
   - 例：平均 20.6 Hz の時間変化する発火。真の情報量の速さは 7.98 bit/s 以下。
   - 推定値（L = 1, 2, 4, 8）：1000 試行で 8.3・8.4・8.7・10.0、200 試行で 9.5〜15.1、50 試行で 15.0〜25.8 bit/s。L とともに増えるのは偏り。
   - 全エントロピーは約 123〜124 bit/s で、情報はそのごく一部。
-problems: []
+problems: [p.sp.neuroinfo.0002, p.sp.neuroinfo.0004]
 papers: []
 simulations: []
 verification:

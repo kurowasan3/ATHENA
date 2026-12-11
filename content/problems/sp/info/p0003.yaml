@@ -1,0 +1,27 @@
+id: p.sp.info.0003
+type: calculation
+difficulty: 1
+level: ua
+concepts: [sp.channel-capacity]
+statement: |
+  帯域幅 50 Hz、信号対雑音比 SNR = 3 のガウス通信路の容量を Shannon–Hartley の式で bit/s で求めよ。
+answer:
+  kind: numeric
+  value: 100
+  tolerance: 0.1
+  unit: bit/s
+  accept: ["100.0", "50*log2(4)"]
+  reject: ["150", "50", "75"]
+solution: |
+  $C = B\log_2(1 + \mathrm{SNR}) = 50\times\log_2 4 = 100$ bit/s。SNR を 2 倍（6）にしても $50\log_2 7 = 140$ bit/s にしかならないが、帯域を 2 倍にすれば 200 bit/s になる。
+lectures: [sp.info.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

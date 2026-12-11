@@ -1,0 +1,38 @@
+id: p.sp.filters.0002
+type: calculation
+difficulty: 2
+level: ub
+concepts: [sp.iir]
+statement: |
+  アナログの 4 次 Butterworth 低域通過フィルタ $|H(f)|^2 = 1/(1 + (f/f_c)^{2n})$（$n = 4$、$f_c = 40$ Hz）の、80 Hz での減衰を dB で求めよ。
+answer:
+  kind: numeric
+  value: -24.10
+  tolerance: 0.05
+  unit: dB
+  accept: ["-24.1", "-10*log10(257)"]
+  reject: ["24.1", "-12.04", "-48.2"]
+solution: |
+  $(80/40)^{8} = 256$ なので $|H|^2 = 1/257$、
+
+  $$
+  \begin{aligned}
+  20\log_{10}|H| &= 10\log_{10}|H|^2\\
+  &= -10\log_{10}257 = -24.1\ \text{dB}.
+  \end{aligned}
+  $$
+
+  
+
+  遮断周波数の 1 オクターブ上で、4 次では約 $6n = 24$ dB 下がる。$|H|^2$ に $20\log$ を使うと 2 倍の −48.2 dB になる。
+lectures: [sp.filters.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

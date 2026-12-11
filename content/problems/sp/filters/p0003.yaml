@@ -1,0 +1,36 @@
+id: p.sp.filters.0003
+type: calculation
+difficulty: 2
+level: ub
+concepts: [sp.filter-phase]
+statement: |
+  標本化周波数 500 Hz のデジタルフィルタを双一次変換で設計し、デジタルの遮断周波数を 100 Hz にしたい。事前補正として、アナログの原型を何 Hz で設計すればよいか。
+answer:
+  kind: numeric
+  value: 115.63
+  tolerance: 0.1
+  unit: Hz
+  accept: ["115.6", "500/pi*tan(pi*100/500)"]
+  reject: ["100", "89.3", "159.2"]
+solution: |
+  双一次変換は周波数軸をゆがめるので、アナログの原型を
+
+  $$
+  \begin{aligned}
+  f_a &= \frac{f_s}{\pi}\tan\frac{\pi f_c}{f_s}\\
+  &= \frac{500}{\pi}\tan(0.2\pi) = 115.6\ \text{Hz}
+  \end{aligned}
+  $$
+
+  で設計すると、デジタルでちょうど 100 Hz になる。補正せずにアナログを 100 Hz で設計すると、デジタルの遮断は $\frac{f_s}{\pi}\arctan\frac{\pi\cdot 100}{f_s} = 89.3$ Hz に下がってしまう。ナイキスト周波数に近いほどゆがみが大きい。
+lectures: [sp.filters.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

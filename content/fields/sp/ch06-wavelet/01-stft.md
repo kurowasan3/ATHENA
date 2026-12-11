@@ -18,7 +18,7 @@ resume: |
   - 10 Hz と 12 Hz（Hann 窓）：0.25 s・0.5 s の窓では 1 つの山、1 s では 10.31 Hz と 11.66 Hz（位置がずれる）、2 s で 10.01 Hz と 12.02 Hz。
   - インパルスの時間の広がり（40 Hz の成分）：0.25 s の窓で 35.1 ms、1 s で 141.4 ms。
   - 窓の長さは全周波数で共通。低い周波数には長い窓、高い周波数の短い変化には短い窓が欲しい → ウェーブレット（2 項）。
-problems: []
+problems: [p.sp.wavelet.0003, p.sp.wavelet.0004]
 papers: []
 simulations: []
 verification:

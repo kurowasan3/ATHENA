@@ -18,7 +18,7 @@ resume: |
   - ノッチ（50 Hz、Q = 30、f_s = 1000 Hz）：幅約 1.67 Hz。48 Hz で −0.67 dB、45 Hz で −0.11 dB。極 0.9948 で、急に始まる 50 Hz に対して 1 % まで落ち着くのに 0.88 s。
   - 前後 2 回かけると、48 Hz の本物の成分も 0.854 倍になる。
   - 正弦・余弦の当てはめは、振幅が一定なら 48 Hz の誤差 2.4 %。振幅が ±20 % 揺れると 56 % に悪化する。
-problems: []
+problems: [p.sp.denoise.0001]
 papers: []
 simulations: []
 verification:
