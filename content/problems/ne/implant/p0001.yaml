@@ -1,0 +1,36 @@
+id: p.ne.implant.0001
+type: calculation
+difficulty: 3
+level: ua
+concepts: [ne.encapsulation]
+statement: |
+  内部容積 0.05 cm³、漏れ率 $10^{-11}$ atm·cm³/s の気密容器を体内（水蒸気の分圧 0.062 atm）に入れる。内部の水蒸気が 5000 ppm（0.005 atm）に達するまでの年数を求めよ（1 年 = $3.156\times 10^7$ s）。
+answer:
+  kind: numeric
+  value: 13.32
+  tolerance: 0.02
+  unit: "年"
+  accept: ["13.3", "-(0.05/1e-11)*ln(1 - 0.005/0.062)/3.156e7"]
+  reject: ["1.27", "158.4", "266"]
+solution: |
+  時定数 $\tau = V/L = 5\times 10^9$ s。分圧は $0.062(1 - e^{-t/\tau})$ なので、
+
+  $$
+  \begin{aligned}
+  t &= -\tau\ln(1 - 0.005/0.062)\\
+  &= 5\times 10^9\times 0.0841 = 4.2\times 10^8\ \text{s},
+  \end{aligned}
+  $$
+
+  13.3 年。容積が小さい容器ほど同じ漏れ率でも早く湿る。
+lectures: [ne.implant.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -1,0 +1,27 @@
+id: p.ne.interface.0001
+type: calculation
+difficulty: 1
+level: ua
+concepts: [ne.electrode-equivalent-circuit]
+statement: |
+  半径 $a = 5$ µm の円板電極の広がり抵抗 $R_s = 1/(4\sigma a)$ を kΩ で求めよ（$\sigma = 0.3$ S/m）。
+answer:
+  kind: numeric
+  value: 166.7
+  tolerance: 0.2
+  unit: "kΩ"
+  accept: ["166.67", "1/(4*0.3*5e-6)/1000"]
+  reject: ["83.3", "333.3", "41.7"]
+solution: |
+  $1/(4\times 0.3\times 5\times 10^{-6}) = 1.667\times 10^5$ Ω $= 166.7$ kΩ。講義の半径 10 µm（83.3 kΩ）の 2 倍で、半径に反比例する。容量が支配的な帯域の $|Z|$（面積に反比例）ほどは増えない。
+lectures: [ne.interface.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

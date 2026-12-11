@@ -1,0 +1,27 @@
+id: p.ne.bci.0001
+type: calculation
+difficulty: 2
+level: ua
+concepts: [ne.closed-loop-bci]
+statement: |
+  カーソルの操作を $\dot x(t) = K(x^* - x(t - \tau))$ でモデル化する（$K$ は使用者の修正の強さ）。連続時間の近似で、閉ループが不安定になる遅れ $\tau = \pi/(2K)$ を、$K = 5$ s⁻¹ について ms で求めよ。
+answer:
+  kind: numeric
+  value: 314.16
+  tolerance: 0.2
+  unit: "ms"
+  accept: ["314.2", "pi/(2*5)*1000"]
+  reject: ["200", "628.3", "157.1"]
+solution: |
+  $\pi/(2\times 5) = 0.314$ s $= 314$ ms。修正を強くするほど（$K$ が大きいほど）、短い遅れで不安定になる。使用者は遅れが大きいと修正を弱めて対応するので、実際の BCI では遅れが性能の低下（遅い到達）として現れることが多い。
+lectures: [ne.bci.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

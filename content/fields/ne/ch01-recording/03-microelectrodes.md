@@ -17,7 +17,7 @@ resume: |
   - 微小電極：先端が数十 µm 以下。約 100 µm 以内の細胞のスパイク（数十〜数百 µV、約 1 ms）と、より広い範囲の LFP（数百 Hz 以下）を同時に記録する。
   - データ量：96 チャネル × 30 kHz × 16 bit = 46 Mbit/s、EEG 64 チャネル × 500 Hz × 24 bit = 0.77 Mbit/s、1024 チャネル × 30 kHz × 10 bit = 307 Mbit/s。
   - 侵襲性が高いほど、空間分解能・帯域・信号の大きさは有利になるが、手術・組織反応・長期安定性の問題が増える。
-problems: []
+problems: [p.ne.recording.0003]
 papers: []
 simulations: []
 verification:

@@ -1,0 +1,27 @@
+id: p.ne.electrode-design.0002
+type: calculation
+difficulty: 1
+level: ua
+concepts: [ne.multichannel-electrode]
+statement: |
+  幅・間隔がどちらも $w = 0.5$ µm の配線を 1 層で 384 本並べる。必要な幅を µm で求めよ。
+answer:
+  kind: numeric
+  value: 384
+  tolerance: 0.1
+  unit: "µm"
+  accept: ["384.0", "2*384*0.5"]
+  reject: ["192", "768", "96"]
+solution: |
+  1 本あたり幅 $w$ と間隔 $w$ で $2w$ なので、$2\times 384\times 0.5 = 384$ µm。皮質に刺すシャンクとしては太く、損傷が大きくなる。配線を細くする、多層にする、電極の上にスイッチを作り込んで読む点を選ぶ、といった方法でこの制約を回避する。
+lectures: [ne.electrode-design.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

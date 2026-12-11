@@ -18,7 +18,7 @@ resume: |
   - 64 チャネル × 30 kS/s を 1 つの ADC で読むと 1.92 MS/s。260 ns で 1/2 LSB（10 bit）まで整定するには時定数 34 ns、帯域 4.7 MHz。
   - 1 チャネル 5 µW でも 1024 チャネルで 5.12 mW。チャネル数とともに、電力・発熱・データ量が増える。
   - 対策：チップの上でのスパイク検出や特徴量の計算、必要なチャネルだけを選んで読む。
-problems: []
+problems: [p.ne.frontend.0005]
 papers: []
 simulations: []
 verification:

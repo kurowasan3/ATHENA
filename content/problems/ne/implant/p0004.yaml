@@ -1,0 +1,27 @@
+id: p.ne.implant.0004
+type: calculation
+difficulty: 1
+level: ua
+concepts: [ne.wireless-power-data]
+statement: |
+  10 Mbit/s のデータを、1 bit あたり 50 pJ の無線で送るときの消費電力を mW で求めよ。
+answer:
+  kind: numeric
+  value: 0.5
+  tolerance: 0.002
+  unit: "mW"
+  accept: ["0.50", "10e6*50e-12*1e3"]
+  reject: ["500", "5", "0.05"]
+solution: |
+  $10^7\times 50\times 10^{-12} = 5\times 10^{-4}$ W $= 0.5$ mW。生データ（数十 Mbit/s）をそのまま送ると数 mW になり、発熱の制約に近づくので、体内でスパイクを検出して量を減らすことが多い。
+lectures: [ne.implant.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

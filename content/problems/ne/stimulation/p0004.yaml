@@ -1,0 +1,27 @@
+id: p.ne.stimulation.0004
+type: calculation
+difficulty: 3
+level: ua
+concepts: [ne.stimulation-waveform]
+statement: |
+  二相性パルスの電荷の不均衡が 1 パルスあたり 0.05 nC あり、50 Hz で繰り返す。電極の容量 0.5 nF、自然に放電する時定数 50 ms のとき、電位のずれは定常でどこまで大きくなるか（各パルスの直後の値、V）。
+answer:
+  kind: numeric
+  value: 0.3033
+  tolerance: 0.001
+  unit: "V"
+  accept: ["0.303", "0.1/(1 - exp(-0.4))"]
+  reject: ["0.1", "0.4", "5"]
+solution: |
+  1 パルスで $0.05/0.5 = 0.1$ V ずれ、次のパルスまでの 20 ms に $e^{-20/50} = 0.670$ 倍に減る。定常では $V = 0.1 + 0.670V$ から $V = 0.1/(1 - 0.670) = 0.303$ V。小さな不均衡でも積み重なると、水の電気分解の電位の窓に近づく。
+lectures: [ne.stimulation.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

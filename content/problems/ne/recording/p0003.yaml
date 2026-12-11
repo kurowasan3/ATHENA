@@ -1,0 +1,27 @@
+id: p.ne.recording.0003
+type: calculation
+difficulty: 1
+level: ua
+concepts: [ne.recording-tradeoffs]
+statement: |
+  256 チャネルの微小電極の信号を、20 kHz、12 bit で記録する。生データの速さを Mbit/s で求めよ。
+answer:
+  kind: numeric
+  value: 61.44
+  tolerance: 0.05
+  unit: "Mbit/s"
+  accept: ["61.4", "256*20000*12/1e6"]
+  reject: ["7.68", "5.12", "491.52"]
+solution: |
+  $256\times 20000\times 12 = 6.144\times 10^7$ bit/s $= 61.4$ Mbit/s。バイトに直すと 7.68 MB/s。1 時間で約 28 GB になり、埋め込み型の機器から無線で送るには大きすぎる（6 章）。
+lectures: [ne.recording.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

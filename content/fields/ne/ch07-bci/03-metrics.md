@@ -19,7 +19,7 @@ resume: |
   - 前提：どの誤りも等確率、試行は独立、選択の後の修正の手間を含まない。
   - 連続的な操作：フィッツの難易度 $\log_2(D/W + 1)$ を到達時間で割る（距離 8・幅 1・1.5 s で 2.11 bit/s）。
   - 技術的な指標に加えて、使用者の負担・準備の手間・安定性・満足度を評価する。
-problems: []
+problems: [p.ne.bci.0002, p.ne.bci.0004]
 papers:
   - doi: "10.1037/h0055392"
     citation: "Fitts PM. The information capacity of the human motor system in controlling the amplitude of movement. Journal of Experimental Psychology 47: 381–391 (1954)."

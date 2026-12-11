@@ -1,0 +1,36 @@
+id: p.ne.frontend.0004
+type: calculation
+difficulty: 1
+level: ua
+concepts: [ne.band-design]
+statement: |
+  遮断周波数 0.5 Hz の 1 次の高域通過（交流結合）を、容量 20 pF で作るには何 GΩ の抵抗が必要か。
+answer:
+  kind: numeric
+  value: 15.915
+  tolerance: 0.02
+  unit: "GΩ"
+  accept: ["15.92", "1/(2*pi*0.5*20e-12)/1e9"]
+  reject: ["100", "0.0159", "31.8"]
+solution: |
+  
+
+  $$
+  \begin{aligned}
+  R &= \frac{1}{2\pi f_cC} = \frac{1}{2\pi\times 0.5\times 20\times 10^{-12}}\\
+  &= 1.59\times 10^{10}\ \Omega = 15.9\ \text{G}\Omega.
+  \end{aligned}
+  $$
+
+  チップの上でこれほど大きな抵抗は作れないので、MOS トランジスタの疑似抵抗を使う。
+lectures: [ne.frontend.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

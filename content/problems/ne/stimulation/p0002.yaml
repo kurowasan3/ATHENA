@@ -1,0 +1,27 @@
+id: p.ne.stimulation.0002
+type: calculation
+difficulty: 1
+level: ua
+concepts: [ne.stimulation-principle]
+statement: |
+  高さ $h = 100$ µm の点電流源の下を走る直線の軸索で、活性化関数の符号が反転する位置は、真下からどれだけ離れたところか（µm）。
+answer:
+  kind: numeric
+  value: 70.71
+  tolerance: 0.05
+  unit: "µm"
+  accept: ["70.7", "100/sqrt(2)"]
+  reject: ["100", "141.4", "50"]
+solution: |
+  活性化関数は $(2x^2 - h^2)/(x^2 + h^2)^{5/2}$ に比例するので、$2x^2 = h^2$ から $x = h/\sqrt2 = 70.7$ µm。この内側と外側で、膜を脱分極させる向きと過分極させる向きが逆になる。
+lectures: [ne.stimulation.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

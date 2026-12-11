@@ -1,0 +1,27 @@
+id: p.ne.stimulation.0001
+type: calculation
+difficulty: 2
+level: ua
+concepts: [ne.stimulation-principle]
+statement: |
+  ワイスの式 $I = I_{rh}(1 + \tau_{ch}/\mathrm{PW})$ で、$I_{rh} = 50$ µA、$\tau_{ch} = 200$ µs とする。パルス幅 100 µs の閾値のパルスの電荷を nC で求めよ。
+answer:
+  kind: numeric
+  value: 15
+  tolerance: 0.02
+  unit: "nC"
+  accept: ["15.0", "50*(1 + 200/100)*100/1000"]
+  reject: ["10", "150", "5"]
+solution: |
+  閾値の電流は $50\times(1 + 2) = 150$ µA、電荷は $150\ \mu\text{A}\times 100\ \mu\text{s} = 15$ nC。パルスを短くすると電流は増えるが電荷は減り、下限は $I_{rh}\tau_{ch} = 10$ nC。
+lectures: [ne.stimulation.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

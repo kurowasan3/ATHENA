@@ -17,7 +17,7 @@ resume: |
   - 経皮の配線（コネクタ）は感染の経路になり、日常の使用を妨げる → 無線化。
   - 誘導結合の最大効率 $\eta = x/(1 + \sqrt{1 + x})^2$、$x = k^2Q_1Q_2$。Q = 50 ずつで k = 0.02・0.05・0.1・0.2 なら 17・46・67・82 %。距離が離れたりずれたりすると k が下がり、効率が急に落ちる。
   - 46 Mbit/s を 1 bit 1 nJ・100 pJ・10 pJ で送ると 46・4.6・0.46 mW。生データをそのまま送るのは、発熱の点で難しい。
-problems: []
+problems: [p.ne.implant.0002, p.ne.implant.0004]
 papers: []
 simulations: []
 verification:

@@ -19,7 +19,7 @@ resume: |
   - 同相の 50 Hz 雑音 10 mV：同相除去比 80 dB で 1 µV。電極インピーダンスの差 100 kΩ と入力 1 GΩ でも約 1 µV の差動信号になる。
   - 20 nV/√Hz を 300〜5000 Hz で積分すると 1.37 µV rms。
   - 弱反転のトランジスタで、雑音 4・2・1 µV（10 kHz）に 0.32・1.29・5.15 µA。雑音を半分にするには電流 4 倍。
-problems: []
+problems: [p.ne.frontend.0001, p.ne.frontend.0002]
 papers:
   - doi: "10.1109/JSSC.2003.811979"
     citation: "Harrison RR, Charles C. A low-power low-noise CMOS amplifier for neural recording applications. IEEE Journal of Solid-State Circuits 38: 958–965 (2003)."

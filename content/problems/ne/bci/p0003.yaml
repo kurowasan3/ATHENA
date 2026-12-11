@@ -1,0 +1,27 @@
+id: p.ne.bci.0003
+type: calculation
+difficulty: 1
+level: ua
+concepts: [ne.bci-system-design]
+statement: |
+  スパイク数を 50 ms ごとに集計してデコードする BCI で、デコード 2 ms、無線 8 ms、画面の更新 16.7 ms がかかる。集計の窓の長さを含めた遅れの合計を ms で求めよ（講義と同じ数え方）。
+answer:
+  kind: numeric
+  value: 76.7
+  tolerance: 0.05
+  unit: "ms"
+  accept: ["76.70", "50 + 2 + 8 + 16.7"]
+  reject: ["26.7", "51.7", "60"]
+solution: |
+  $50 + 2 + 8 + 16.7 = 76.7$ ms。集計の窓が最も大きく、窓を短くすると遅れは減るが、数えるスパイクが減って推定のばらつきが増える。窓の中央の時刻で数えるなら、実効の遅れは窓の半分（25 ms）と考えることもできる。
+lectures: [ne.bci.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

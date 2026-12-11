@@ -1,0 +1,27 @@
+id: p.ne.implant.0003
+type: calculation
+difficulty: 1
+level: ua
+concepts: [ne.implant-heating]
+statement: |
+  半径 4 mm の球形の埋め込み機器が 20 mW を消費する。血流を無視し、組織の熱伝導率を 0.5 W/m/K として、表面の温度上昇 $P/(4\pi ka)$ を ℃ で求めよ。
+answer:
+  kind: numeric
+  value: 0.7958
+  tolerance: 0.001
+  unit: "℃"
+  accept: ["0.796", "0.02/(4*pi*0.5*0.004)"]
+  reject: ["3.18", "0.398", "1.59"]
+solution: |
+  $0.02/(4\pi\times 0.5\times 0.004) = 0.796$ ℃。目安の 1 ℃ の範囲には収まるが、余裕は小さい。半径を半分にすると 2 倍の 1.59 ℃ になる。血流があると実際の上昇は小さくなる（ペンズの式）。
+lectures: [ne.implant.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

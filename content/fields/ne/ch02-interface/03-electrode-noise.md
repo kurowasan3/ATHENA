@@ -17,7 +17,7 @@ resume: |
   - 熱雑音の電圧の密度は $4kT\,\mathrm{Re}\,Z(f)$（V²/Hz）。1 項の電極で 300〜5000 Hz を積分すると 2.66 µV rms。同じ帯域の 1 MΩ 抵抗なら 8.97 µV。|Z| ではなく Re Z が効く。
   - 分圧 $Z_{in}/(Z_{in} + Z_e)$：入力 100 MΩ・1 GΩ・10 GΩ で、10 Hz では 0.348・0.920・0.994。低い周波数ほど高い入力インピーダンスが要る。
   - 入力容量 10 pF は二重層容量 62.8 pF と容量分圧をつくり、周波数によらず 0.86 に減る（1 pF なら 0.98）。
-problems: []
+problems: [p.ne.interface.0003, p.ne.interface.0004]
 papers: []
 simulations: []
 verification:

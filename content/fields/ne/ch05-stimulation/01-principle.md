@@ -17,7 +17,7 @@ resume: |
   - 細胞外電位 φ_e が軸索に沿って曲がっているところで、膜を内向き・外向きの電流が流れる。駆動の強さは活性化関数 $\partial^2\phi_e/\partial x^2$。
   - 点電流源（高さ h）では $(2x^2 - h^2)/(x^2 + h^2)^{5/2}$：真下で $-1/h^3$、符号の反転は $x = \pm h/\sqrt2$、反対符号の山は中央の 0.202 倍。陰極（負の電流）なら真下が脱分極、両側が過分極。
   - ワイスの式 $I = I_{rh}(1 + \tau_{ch}/PW)$（τ_ch = 200 µs）：電荷はパルスが短いほど小さく（下限 $I_{rh}\tau_{ch}$）、エネルギーは PW = τ_ch で最小。
-problems: []
+problems: [p.ne.stimulation.0001, p.ne.stimulation.0002]
 papers:
   - doi: "10.1109/10.32099"
     citation: "Rattay F. Analysis of models for extracellular fiber stimulation. IEEE Transactions on Biomedical Engineering 36: 676–682 (1989)."

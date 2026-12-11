@@ -1,0 +1,36 @@
+id: p.ne.interface.0003
+type: calculation
+difficulty: 2
+level: ua
+concepts: [ne.electrode-noise]
+statement: |
+  1 MΩ の抵抗の熱雑音を、300〜5000 Hz の帯域で積分した rms 電圧を µV で求めよ（体温 310 K、$k_B = 1.38\times 10^{-23}$ J/K）。
+answer:
+  kind: numeric
+  value: 8.97
+  tolerance: 0.02
+  unit: "µV"
+  accept: ["8.970", "sqrt(4*1.380649e-23*310*1e6*4700)*1e6"]
+  reject: ["8.82", "0.1308", "80.5"]
+solution: |
+  $$
+  \begin{aligned}
+  v &= \sqrt{4k_BTRB}\\
+  &= \sqrt{4\times 1.38\times 10^{-23}\times 310}\\
+  &\qquad\times\sqrt{10^6\times 4700}\\
+  &= 8.97\ \mu\text{V}.
+  \end{aligned}
+  $$
+
+  講義の電極の雑音（2.66 µV）がこれより小さいのは、電極の $|Z|$ ではなく実部 $\mathrm{Re}\,Z$ が雑音を決めるためである。300 K で計算すると 8.82 µV。
+lectures: [ne.interface.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

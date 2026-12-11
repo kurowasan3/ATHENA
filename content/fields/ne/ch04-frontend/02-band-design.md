@@ -17,7 +17,7 @@ resume: |
   - 0.1 Hz の交流結合には RC = 1.59 s。10 pF なら 159 GΩ の抵抗 → MOS の疑似抵抗で実現する。
   - 遮断 7.5 kHz のバターワースの、ナイキスト周波数 15 kHz（30 kS/s）での減衰：1・2・4・8 次で −7.0・−12.3・−24.1・−48.2 dB。
   - 入力換算 10 mV の範囲を 10・12・16 bit で量子化すると、量子化雑音は 2.82・0.70・0.044 µV rms。電極・増幅器の雑音と比べて決める。
-problems: []
+problems: [p.ne.frontend.0003, p.ne.frontend.0004]
 papers: []
 simulations: []
 verification:

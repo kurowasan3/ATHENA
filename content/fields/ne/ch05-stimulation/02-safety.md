@@ -18,7 +18,7 @@ resume: |
   - 損傷の原因：電極での不可逆な電気化学反応（電極の溶出、水の電気分解など）と、組織の過剰な刺激。
   - 面積 2000 µm² の電極の二重層容量 0.4 nF に 10 nC を容量だけで注入すると、電位は 25 V 変わる。0.6 V の変化で注入できるのは 0.24 nC だけ → 可逆なファラデー反応をもつ材料（酸化イリジウムなど）が必要。
   - シャノンの式 $\log D = k - \log Q$（k = 1.85）：0.06 cm² で 2.06 µC/相、2×10⁻⁵ cm² で 0.038 µC/相（1880 µC/cm²）。もともと大きな電極のデータから作られた式で、微小電極への外挿には注意。
-problems: []
+problems: [p.ne.stimulation.0003]
 papers:
   - doi: "10.1109/10.126616"
     citation: "Shannon RV. A model of safe levels for electrical stimulation. IEEE Transactions on Biomedical Engineering 39: 424–426 (1992)."

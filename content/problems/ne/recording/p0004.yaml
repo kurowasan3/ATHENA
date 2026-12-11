@@ -1,0 +1,27 @@
+id: p.ne.recording.0004
+type: calculation
+difficulty: 1
+level: ua
+concepts: [ne.recording-modalities]
+statement: |
+  深さ $h$ の放射状の双極子が真上の面につくる電位の分布の半値全幅は $1.533h$ である。$h = 10$ mm の源なら、面の上の半値全幅は何 mm か。また、$h = 1$ mm の源と比べて振幅は何分の 1 か（解答は幅の mm だけ）。
+answer:
+  kind: numeric
+  value: 15.33
+  tolerance: 0.05
+  unit: "mm"
+  accept: ["15.3", "1.533*10"]
+  reject: ["1.533", "153.3", "100"]
+solution: |
+  幅は $1.533\times 10 = 15.3$ mm。振幅は $1/h^2$ に比例するので、$h = 1$ mm の源の 100 分の 1。源が深いほど、面の上の像は広く、弱くなる。EEG の空間分解能が低いのはこのためで、さらに導電率の低い頭蓋骨が電流を横に広げる。
+lectures: [ne.recording.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

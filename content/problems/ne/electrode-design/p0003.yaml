@@ -1,0 +1,30 @@
+id: p.ne.electrode-design.0003
+type: calculation
+difficulty: 2
+level: ua
+concepts: [ne.flexible-electrode]
+statement: |
+  幅の同じシリコン（ヤング率 170 GPa、厚さ 20 µm）とポリイミド（2.5 GPa、厚さ 8 µm）の電極の曲げ剛性 $EI = Ewt^3/12$ の比（シリコン/ポリイミド）を求めよ。
+answer:
+  kind: numeric
+  value: 1062.5
+  tolerance: 0.5
+  accept: ["1062", "68*(20/8)^3"]
+  reject: ["170", "68", "425"]
+solution: |
+  $$
+  \frac{170}{2.5}\times\left(\frac{20}{8}\right)^3 = 68\times 15.625 = 1062.5.
+  $$
+
+  剛性は厚さの 3 乗に比例するので、材料の違い（68 倍）より厚さの違いの方が効く。柔らかい電極は組織への負担が小さいが、座屈しやすく、そのままでは刺さらない。
+lectures: [ne.electrode-design.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

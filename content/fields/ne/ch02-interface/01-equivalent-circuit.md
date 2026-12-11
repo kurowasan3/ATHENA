@@ -19,7 +19,7 @@ resume: |
   - 等価回路：広がり抵抗 R_s と、二重層容量 C_dl ∥ 電荷移動抵抗 R_ct の直列。
   - 半径 10 µm の円板：R_s = 1/(4σa) = 83.3 kΩ、C_dl ≈ 62.8 pF（20 µF/cm² として）。1 kHz の |Z| は 2.53 MΩ（位相 −88°）。
   - 容量が支配的な帯域では |Z| は面積に反比例（半径 2 倍で約 1/4）。
-problems: []
+problems: [p.ne.interface.0001]
 papers:
   - doi: "10.1146/annurev.bioeng.10.061807.160518"
     citation: "Cogan SF. Neural stimulation and recording electrodes. Annual Review of Biomedical Engineering 10: 275–309 (2008)."

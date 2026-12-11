@@ -1,0 +1,35 @@
+id: p.ne.electrode-design.0001
+type: calculation
+difficulty: 2
+level: ua
+concepts: [ne.electrode-geometry]
+statement: |
+  点電流源から距離 $d = 20$ µm の面に、半径 $a = 15$ µm の円板電極を置く。電極が面で平均した電位は、点電極で測った電位（距離 $d$）の何倍か。平均の電位は $\bar\phi = \frac{I}{4\pi\sigma}\frac{2}{a^2}(\sqrt{a^2 + d^2} - d)$ とする。
+answer:
+  kind: numeric
+  value: 0.8889
+  tolerance: 0.001
+  accept: ["0.889", "8/9"]
+  reject: ["0.944", "1.125", "0.75"]
+solution: |
+  点電極の電位は $\frac{I}{4\pi\sigma d}$ なので、比は
+
+  $$
+  \begin{aligned}
+  &\frac{2d}{a^2}\left(\sqrt{a^2 + d^2} - d\right)\\
+  &= \frac{40}{225}(25 - 20) = 0.889.
+  \end{aligned}
+  $$
+
+  記録点が大きいほど、遠い部分の小さな電位も平均に入るので、近い細胞の信号が弱まる。
+lectures: [ne.electrode-design.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

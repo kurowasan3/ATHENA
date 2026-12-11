@@ -1,0 +1,27 @@
+id: p.ne.interface.0002
+type: calculation
+difficulty: 1
+level: ua
+concepts: [ne.impedance-spectroscopy]
+statement: |
+  定位相要素 $Z = 1/(Q(j\omega)^n)$ で $n = 0.8$ のとき、インピーダンスの位相は何度か。
+answer:
+  kind: numeric
+  value: -72
+  tolerance: 0.1
+  unit: "°"
+  accept: ["-72.0", "-90*0.8"]
+  reject: ["72", "-90", "-18"]
+solution: |
+  $(j\omega)^n = \omega^ne^{jn\pi/2}$ なので、$Z$ の位相は $-n\times 90^\circ = -72^\circ$。理想的なコンデンサ（$n = 1$）なら −90°、抵抗（$n = 0$）なら 0°。実際の電極は表面の粗さなどで $n$ が 1 より小さくなる。
+lectures: [ne.interface.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

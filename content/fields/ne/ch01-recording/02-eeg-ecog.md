@@ -19,7 +19,7 @@ resume: |
   - h = 1.5 mm（ECoG の目安）で幅 2.3 mm、h = 15 mm（EEG の目安）で 23 mm、振幅は 100 倍違う。
   - 実際の EEG では、導電率の低い頭蓋骨が電流を横に広げるので、さらにぼやける。
   - EEG：非侵襲・広い範囲・ぼやけた像。ECoG：開頭が必要・cm 程度の範囲・mm 程度の分解能・高い周波数まで見える。
-problems: []
+problems: [p.ne.recording.0004]
 papers: []
 simulations: []
 verification:

@@ -19,7 +19,7 @@ resume: |
   - 単純なモデル（v = K(目標 − 遅れた位置)、K = 4 s⁻¹）：遅れ 0・100・200・300 ms で行き過ぎ 0・1・34・74 %、収束まで 0.72・0.34・1.22・4.02 s。
   - 400 ms で不安定（離散の根が単位円の外、連続の近似で π/(2K) = 393 ms）。
   - 使用者は遅れや雑音に合わせて操作を変える。オフラインの R² だけではオンラインの使いやすさは決まらない。
-problems: []
+problems: [p.ne.bci.0001, p.ne.bci.0004]
 papers:
   - doi: "10.1038/nature04970"
     citation: "Hochberg LR, et al. Neuronal ensemble control of prosthetic devices by a human with tetraplegia. Nature 442: 164–171 (2006)."

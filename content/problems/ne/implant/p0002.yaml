@@ -1,0 +1,26 @@
+id: p.ne.implant.0002
+type: calculation
+difficulty: 2
+level: ua
+concepts: [ne.wireless-power-data]
+statement: |
+  誘導結合の最大効率 $\eta = x/(1 + \sqrt{1 + x})^2$、$x = k^2Q_1Q_2$ で、結合係数 $k = 0.1$、$Q_1 = Q_2 = 30$ のときの効率を求めよ。
+answer:
+  kind: numeric
+  value: 0.5195
+  tolerance: 0.001
+  accept: ["0.519", "9/(1 + sqrt(10))^2"]
+  reject: ["0.9", "0.75", "0.6667"]
+solution: |
+  $x = 0.01\times 900 = 9$、$\eta = 9/(1 + \sqrt{10})^2 = 9/17.32 = 0.519$。Q が 50 ずつ（講義）なら 67 % だった。コイルの Q を上げるか、結合を強める（近づける、位置をそろえる）ことで効率が上がる。
+lectures: [ne.implant.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

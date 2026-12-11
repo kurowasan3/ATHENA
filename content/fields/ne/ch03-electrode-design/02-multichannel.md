@@ -17,7 +17,7 @@ resume: |
   - 列から 20 µm 離れた細胞（10 nA）の電位が 50 µV を超える記録点：間隔 20 µm なら 5 点、50 µm なら 1〜2 点。複数の点で捉えるとスパイクソーティングがしやすい。
   - 配線（幅・間隔とも w）N 本に必要な幅は 2Nw：w = 1 µm で 64 本 128 µm、256 本 512 µm。
   - 解決策：配線の微細化、多層配線、電極の上にスイッチと増幅器を作り込んで、選んだ点だけを読み出す（高密度シリコンプローブ）。
-problems: []
+problems: [p.ne.electrode-design.0002]
 papers:
   - doi: "10.1038/nature24636"
     citation: "Jun JJ, et al. Fully integrated silicon probes for high-density recording of neural activity. Nature 551: 232–236 (2017)."

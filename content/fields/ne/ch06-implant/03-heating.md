@@ -18,7 +18,7 @@ resume: |
   - 1 ℃ に抑えるなら、a = 2・5 mm で 12.6・31.4 mW まで。小さいデバイスほど使える電力が少ない。
   - 血流（ペンズの式、特性長 3.88 mm）があると P/(4πk a(1 + a/L)) に下がり、10 mW で 0.53・0.14 ℃。
   - 組織の温度上昇は 1 ℃ 程度以下に抑えるのがよく使われる目安。
-problems: []
+problems: [p.ne.implant.0003]
 papers:
   - doi: "10.1109/TNSRE.2007.908429"
     citation: "Kim S, Tathireddy P, Normann RA, Solzbacher F. Thermal impact of an active 3-D microelectrode array implanted in the brain. IEEE Transactions on Neural Systems and Rehabilitation Engineering 15: 493–501 (2007)."

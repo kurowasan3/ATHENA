@@ -1,0 +1,27 @@
+id: p.ne.frontend.0002
+type: calculation
+difficulty: 1
+level: ua
+concepts: [ne.preamplifier]
+statement: |
+  入力換算の雑音密度 15 nV/√Hz（白色）の増幅器で、300〜6000 Hz の帯域の雑音の rms を µV で求めよ。
+answer:
+  kind: numeric
+  value: 1.1325
+  tolerance: 0.005
+  unit: "µV"
+  accept: ["1.13", "15e-9*sqrt(5700)*1e6"]
+  reject: ["0.0855", "85.5", "1.162"]
+solution: |
+  白色雑音は帯域幅の平方根に比例するので $15\ \text{nV}\times\sqrt{5700} = 1.13$ µV。上限の 6000 Hz だけを使うと 1.16 µV。電極の熱雑音（数 µV）と同じかそれ以下にするのが設計の目安になる。
+lectures: [ne.frontend.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

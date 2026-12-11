@@ -17,7 +17,7 @@ resume: |
   - 一様な導体の中の点電流源：$\phi = I/(4\pi\sigma r)$。σ = 0.3 S/m、I = 10 nA で r = 20・50・100 µm なら 133・53・27 µV。
   - 細胞から出る電流は必ずどこかで戻るので、遠くから見ると双極子。双極子の電位は $1/r^2$ で減る（2 倍離れると約 1/4）。
   - 細胞外記録・ECoG・EEG は同じ物理（体積導体の中の電流）を、違う距離と面積で見ている。
-problems: []
+problems: [p.ne.recording.0001, p.ne.recording.0002]
 papers: []
 simulations: []
 verification:
