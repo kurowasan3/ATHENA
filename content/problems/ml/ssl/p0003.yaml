@@ -1,0 +1,24 @@
+id: p.ml.ssl.0003
+type: knowledge
+difficulty: 2
+level: gr
+concepts: [ml.masked-prediction]
+statement: |
+  多チャネルの神経記録で、チャネルの一部を隠して残りから復元するように学習した。学習した表現に残りやすいものはどれか。
+answer:
+  kind: choice
+  options: ["各チャネルに独立な雑音", "チャネル間で共有された低次元の構造（共通の潜在変数）", "記録の時刻そのもの", "隠したチャネルの番号"]
+  correct: 1
+solution: |
+  隠したチャネルの値は、ほかのチャネルと共有された成分を通してしか予測できない。各チャネルに独立な雑音は予測できないので、表現に取り込んでも損失は下がらない。そのため、マスク予測は共有された低次元の構造を表現に取り出す。講義では、3 次元の潜在変数をもつ 30 チャネルのデータで、真の部分空間に近い表現が得られた。
+lectures: [ml.ssl.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

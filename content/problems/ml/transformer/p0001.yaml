@@ -1,0 +1,26 @@
+id: p.ml.transformer.0001
+type: calculation
+difficulty: 1
+level: ua
+concepts: [ml.attention]
+statement: |
+  ある問い合わせと 3 つのキーの（スケール済みの）内積が $(2, 1, 0)$ だった。softmax による 1 番目のキーへの注意の重みを求めよ。
+answer:
+  kind: numeric
+  value: 0.6652
+  tolerance: 0.001
+  accept: ["0.665", "exp(2)/(exp(2) + exp(1) + 1)"]
+  reject: ["0.6667", "0.3333", "0.2447"]
+solution: |
+  $e^2/(e^2 + e^1 + e^0) = 7.389/11.107 = 0.665$。内積をそのまま正規化した $2/3$ とは違う。内積の差が大きいほど、softmax は 1 つのキーに集中する（$\sqrt d$ で割る理由）。
+lectures: [ml.transformer.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

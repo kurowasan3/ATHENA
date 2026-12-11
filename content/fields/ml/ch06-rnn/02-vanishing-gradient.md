@@ -19,7 +19,7 @@ resume: |
   - 線形 RNN では $W^T$。スペクトル半径 0.9 で 100 ステップ後 6.9×10⁻⁵、1.1 で 3.6×10⁴。
   - tanh RNN（隠れ 64）：重みの尺度 g = 0.5・1・1.5・3 で、100 ステップ後のヤコビ行列のノルムは 2×10⁻⁴²・10⁻¹⁶・1.7×10⁻⁴・10¹²。
   - 勾配クリッピング（ノルムが上限を超えたら縮める）で爆発は抑えられるが、消失は直らない。
-problems: []
+problems: [p.ml.rnn.0002, p.ml.rnn.0004]
 papers:
   - doi: "10.1109/72.279181"
     citation: "Bengio Y, Simard P, Frasconi P. Learning long-term dependencies with gradient descent is difficult. IEEE Transactions on Neural Networks 5: 157–166 (1994)."

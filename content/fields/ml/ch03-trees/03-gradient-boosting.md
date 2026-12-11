@@ -17,7 +17,7 @@ resume: |
   - $F_m = F_{m-1} + \nu\, h_m$。$h_m$ は負の勾配 $-\partial L/\partial F$ に当てはめた浅い木、$\nu$ は学習率。2 乗損失では負の勾配＝残差。
   - Friedman 1（深さ 3 の木）：学習率 1 は 5 本で最小 6.23、その後悪化（1000 本で 8.28）。学習率 0.1 は 322 本で最小 1.72（ランダムフォレストの 3.7 の半分以下）。
   - 学習 400・検証 100 に分けて本数を選ぶと 197 本、テスト誤差 1.90（真の最小 1.88 とほぼ同じ）。
-problems: []
+problems: [p.ml.trees.0003, p.ml.trees.0004]
 papers:
   - doi: "10.1214/aos/1013203451"
     citation: "Friedman JH. Greedy function approximation: A gradient boosting machine. Annals of Statistics 29: 1189–1232 (2001)."

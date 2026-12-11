@@ -1,0 +1,26 @@
+id: p.ml.nn.0002
+type: calculation
+difficulty: 2
+level: ub
+concepts: [ml.backprop]
+statement: |
+  1 つのシグモイドのニューロン $\hat y = \sigma(wx + b)$ を、交差エントロピー損失 $L = -[y\log\hat y + (1 - y)\log(1 - \hat y)]$ で学習する。$w = 0.5$、$b = 0$、$x = 2$、$y = 1$ のときの $\partial L/\partial w$ を求めよ。
+answer:
+  kind: numeric
+  value: -0.5379
+  tolerance: 0.001
+  accept: ["-0.538", "(1/(1 + exp(-1)) - 1)*2"]
+  reject: ["0.5379", "-0.2689", "-0.1966"]
+solution: |
+  $z = 1$、$\hat y = \sigma(1) = 0.731$。交差エントロピーとシグモイドの組では $\partial L/\partial z = \hat y - y = -0.269$ となり、$\partial L/\partial w = (\hat y - y)x = -0.538$。負なので $w$ を増やすと損失が減る。$x$ を掛け忘れると −0.269、シグモイドの微分 $\hat y(1 - \hat y)$ を余分に掛けると −0.197 になる（2 乗損失のときの形）。
+lectures: [ml.nn.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

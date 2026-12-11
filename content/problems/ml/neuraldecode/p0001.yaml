@@ -1,0 +1,26 @@
+id: p.ml.neuraldecode.0001
+type: calculation
+difficulty: 1
+level: gr
+concepts: [ml.motor-decoder]
+statement: |
+  カーソルの速度の分散が 4（cm/s)² で、デコーダの予測の平均 2 乗誤差が 0.8（cm/s)² だった。決定係数 $R^2 = 1 - \mathrm{MSE}/\mathrm{Var}$ を求めよ。
+answer:
+  kind: numeric
+  value: 0.8
+  tolerance: 0.002
+  accept: ["0.80", "1 - 0.8/4"]
+  reject: ["0.2", "0.64", "0.9"]
+solution: |
+  $1 - 0.8/4 = 0.8$。相関係数 $r$ で報告している論文もあるが、$R^2$ と $r$（ここでは約 0.89）は違う量なので、比べるときは揃える。
+lectures: [ml.neuraldecode.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

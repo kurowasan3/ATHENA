@@ -1,0 +1,26 @@
+id: p.ml.trees.0001
+type: calculation
+difficulty: 2
+level: ub
+concepts: [ml.decision-tree]
+statement: |
+  クラス A が 6 個、B が 4 個のノードを、(A6, B1) と (A0, B3) に分けた。ジニ不純度の（子の個数で重みづけた）減少量を求めよ。
+answer:
+  kind: numeric
+  value: 0.3086
+  tolerance: 0.001
+  accept: ["0.309", "0.48 - 0.7*12/49"]
+  reject: ["0.48", "0.1714", "0.2449"]
+solution: |
+  親：$1 - 0.6^2 - 0.4^2 = 0.48$。左の子（7 個）：$1 - (6/7)^2 - (1/7)^2 = 12/49 = 0.245$、右の子（3 個）は純粋で 0。重みづけた平均は $0.7\times 0.245 = 0.171$ なので、減少量は $0.48 - 0.171 = 0.309$。左の子の不純度を重みなしで引くと誤る。
+lectures: [ml.trees.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

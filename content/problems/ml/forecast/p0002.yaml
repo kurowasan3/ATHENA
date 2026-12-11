@@ -1,0 +1,26 @@
+id: p.ml.forecast.0002
+type: calculation
+difficulty: 1
+level: ua
+concepts: [ml.forecast-evaluation]
+statement: |
+  あるモデルの予測の 2 乗誤差が 0.6、持続予測（直前の値をそのまま予測とする）の 2 乗誤差が 1.5 だった。持続予測に対するスキルスコアを求めよ。
+answer:
+  kind: numeric
+  value: 0.6
+  tolerance: 0.002
+  accept: ["0.60", "1 - 0.6/1.5"]
+  reject: ["0.4", "2.5", "-1.5"]
+solution: |
+  $1 - 0.6/1.5 = 0.6$。基準の誤差を 60 % 減らした。スキルが 0 なら基準と同じ、負なら基準より悪い。誤差の比 0.4 をそのまま答えるのは誤り。
+lectures: [ml.forecast.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

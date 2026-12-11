@@ -1,0 +1,26 @@
+id: p.ml.ssl.0002
+type: calculation
+difficulty: 2
+level: gr
+concepts: [ml.contrastive-learning]
+statement: |
+  3 次元のガウスの変数 $X, Y$ で、各成分の組の相関が 0.8、異なる成分どうしは独立とする。相互情報量 $-\tfrac{3}{2}\ln(1 - \rho^2)$ を nat で求めよ。
+answer:
+  kind: numeric
+  value: 1.5325
+  tolerance: 0.002
+  accept: ["1.532", "-1.5*ln(1 - 0.64)"]
+  reject: ["0.5108", "2.211", "0.6694"]
+solution: |
+  1 成分あたり $-\tfrac12\ln(1 - 0.64) = 0.511$ nat、3 成分で 1.532 nat。$\ln 16 = 2.77$ なので、$N = 16$ の InfoNCE でも原理的には推定できる大きさである。bit なら 2.21。
+lectures: [ml.ssl.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

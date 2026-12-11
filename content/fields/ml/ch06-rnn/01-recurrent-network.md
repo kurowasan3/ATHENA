@@ -19,7 +19,7 @@ resume: |
   - BPTT：時間方向に展開した深いネットワークとして逆伝播する。
   - 固定した RNN（隠れ 100、スペクトル半径 0.9）から過去の入力を読み出すと、10 ステップ前までは 99 % 以上、20 ステップ前で偶然と同じ。
   - パラメータ数（入力 64、隠れ 128）：RNN 24704、GRU 74112、LSTM 98816。
-problems: []
+problems: [p.ml.rnn.0001]
 papers: []
 simulations: []
 verification:

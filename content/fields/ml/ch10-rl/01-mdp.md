@@ -16,7 +16,7 @@ resume: |
   - マルコフ決定過程：状態 s、行動 a、遷移 P(s′|s, a)、報酬 r、割引率 γ。目的は割引した報酬の和の期待値を最大にする方策。
   - 価値関数 $V^\pi(s) = \mathbb E_\pi[\sum_k \gamma^k r_{t+k+1} \mid s_t = s]$。ベルマン方程式 $V^\pi = R_\pi + \gamma P_\pi V^\pi$ は連立一次方程式。
   - 例（5 状態の廊下、右端で報酬 1、確率 0.1 で滑る、γ = 0.9）：でたらめな方策の価値は 0.275・0.336・0.472・0.712。
-problems: []
+problems: [p.ml.rl.0001, p.ml.rl.0002]
 papers: []
 simulations: []
 verification:

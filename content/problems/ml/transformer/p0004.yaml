@@ -1,0 +1,24 @@
+id: p.ml.transformer.0004
+type: knowledge
+difficulty: 2
+level: ua
+concepts: [ml.positional-encoding]
+statement: |
+  位置符号化を加えない自己注意の層に、系列の順番を並べ替えた入力を入れた。出力はどうなるか。
+answer:
+  kind: choice
+  options: ["出力はまったく変わらない", "出力も同じように並べ替えられる（各位置の値は並べ替え前と同じ）", "出力はランダムに変わる", "最初の位置の出力だけが変わる"]
+  correct: 1
+solution: |
+  位置符号化がなければ、各位置の出力はすべてのキーと値の集合の関数で、集合の順番によらない。そのため、入力を並べ替えると出力も同じように並べ替えられる（並べ替えに同変）。順序の情報がないので、「先に来たか後に来たか」を区別できない。位置符号化を加えるとこの対称性が破れる。
+lectures: [ml.transformer.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

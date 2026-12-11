@@ -1,0 +1,26 @@
+id: p.ml.rnn.0001
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ml.gated-rnn]
+statement: |
+  入力 32 次元、隠れ状態 64 次元の LSTM 層（バイアスあり、ゲートごとにバイアス 1 組）のパラメータ数を求めよ。
+answer:
+  kind: numeric
+  value: 24832
+  tolerance: 0.5
+  accept: ["24832.0", "4*(64*(64 + 32) + 64)"]
+  reject: ["6208", "18624", "24576"]
+solution: |
+  LSTM は入力・忘却・出力ゲートと候補の 4 組の重みをもち、それぞれ $64\times(64 + 32)$ の重みと 64 のバイアスがある。$4\times(6144 + 64) = 24832$。単純な RNN なら 1 組で 6208、GRU は 3 組で 18624。
+lectures: [ml.rnn.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

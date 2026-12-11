@@ -1,0 +1,32 @@
+id: p.ml.transformer.0003
+type: calculation
+difficulty: 2
+level: ua
+concepts: [ml.transformer-sequence]
+statement: |
+  長さ $T$ の系列の中で、印のついた 1 つの位置のキーとだけ内積が $a$ になり、ほかの $T - 1$ 個とは 0 になる注意を考える。$a = 8$、$T = 500$ のとき、印の位置への重みを求めよ。
+answer:
+  kind: numeric
+  value: 0.8566
+  tolerance: 0.001
+  accept: ["0.857", "exp(8)/(exp(8) + 499)"]
+  reject: ["1", "0.9997", "0.002"]
+solution: |
+  重みは
+
+  $$
+  \frac{e^a}{e^a + T - 1} = \frac{2981}{2981 + 499} = 0.857.
+  $$
+
+  距離にはよらないが、系列が長くなると、ほかの位置の重みの合計が効いて薄まる。長い系列で取り出しを確実にするには $a$ を $\log T$ 程度より十分大きくする必要がある。
+lectures: [ml.transformer.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -18,7 +18,7 @@ resume: |
   - 構成：神経信号 →（RNN・Transformer など）音素の確率 →（言語モデル）単語・文。
   - シミュレーション：10 種の音素のマルコフ連鎖、20 次元の神経特徴量。区間ごとの判別 0.628（誤り 37.2 %）、遷移確率を使ったビタビ復号 0.757（誤り 24.4 %）。
   - 単語誤り率 ＝ 編集距離（置換・挿入・削除）÷ 正解の単語数。
-problems: []
+problems: [p.ml.neuraldecode.0002]
 papers:
   - doi: "10.1038/s41586-023-06377-x"
     citation: "Willett FR, Kunz EM, Fan C, et al. A high-performance speech neuroprosthesis. Nature 620: 1031–1036 (2023)."

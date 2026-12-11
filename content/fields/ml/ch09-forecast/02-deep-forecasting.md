@@ -18,7 +18,7 @@ resume: |
   - ロジスティック写像 $x_{t+1} = 3.8x_t(1 - x_t)$ ＋ 雑音：1 時刻先の 2 乗誤差は線形 AR 0.040（分散 0.067 とあまり変わらない）、MLP 0.00025（雑音の下限 0.0001）。
   - 予測を入力に戻す多段予測では、1・2・5・10 時刻先で 0.00029・0.0010・0.020・0.13。カオス的な系では誤差が指数関数的に増え（リャプノフ指数 約 0.39）、10 時刻先は平均で答えるより悪い。
   - 多段予測の方式：再帰的（1 段のモデルを繰り返す）と直接（h 時刻先を直接予測する）。
-problems: []
+problems: [p.ml.forecast.0003]
 papers:
   - doi: "10.48550/arXiv.2111.00396"
     citation: "Gu A, Goel K, Ré C. Efficiently modeling long sequences with structured state spaces. ICLR (2022). arXiv:2111.00396."

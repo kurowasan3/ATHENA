@@ -18,7 +18,7 @@ resume: |
   - 基準 b を引いた $(r - b)\nabla\log\pi$ も偏りのない推定量（$\mathbb E[\nabla\log\pi] = 0$）。
   - 3 本腕のバンディット（当たり確率 0.2・0.5・0.8）、一様な方策：真の勾配 (−0.1, 0, 0.1)。推定量の分散は b = 0 で 0.313、b = 0.5 で 0.147（厳密）。
   - 500 回の学習で最良の腕の確率が 0.9 を超えた割合：基準なし 94.5 %、基準あり 100 %。
-problems: []
+problems: [p.ml.rl.0004]
 papers:
   - doi: "10.1007/BF00992696"
     citation: "Williams RJ. Simple statistical gradient-following algorithms for connectionist reinforcement learning. Machine Learning 8: 229–256 (1992)."

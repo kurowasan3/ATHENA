@@ -19,7 +19,7 @@ resume: |
   - 3 点の例 (2,0)・(0,2) が +1、(0,0) が −1：w = (1, 1)、b = −1、幅 √2。3 点ともサポートベクター。
   - ソフトマージン：$\tfrac12\|\mathbf w\|^2 + C\sum_i \max(0, 1 - y_i f(\mathbf x_i))$。ヒンジ損失＋リッジと同じ形。
   - 重なる 2 つのガウス分布：C = 0.01・1・100 でサポートベクター 114・64・63 個、幅 3.25・1.64・1.61、テスト正答率はどれも約 0.878（ベイズ最適 0.881）。
-problems: []
+problems: [p.ml.svm.0001, p.ml.svm.0002]
 papers:
   - doi: "10.1007/BF00994018"
     citation: "Cortes C, Vapnik V. Support-vector networks. Machine Learning 20: 273–297 (1995)."

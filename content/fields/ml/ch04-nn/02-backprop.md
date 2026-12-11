@@ -18,7 +18,7 @@ resume: |
   - 交差エントロピー＋シグモイドでは出力の δ は $\sigma(z) - y$。tanh′ = 1 − tanh²。
   - 隠れ層 16・16 の MLP で、誤差逆伝播と中心差分の相対誤差は 10⁻⁹ 未満。
   - 勾配の計算量は順伝播の数倍で、パラメータ数によらない。
-problems: []
+problems: [p.ml.nn.0002]
 papers:
   - doi: "10.1038/323533a0"
     citation: "Rumelhart DE, Hinton GE, Williams RJ. Learning representations by back-propagating errors. Nature 323: 533–536 (1986)."

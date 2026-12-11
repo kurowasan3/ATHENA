@@ -1,0 +1,26 @@
+id: p.ml.cnn.0001
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ml.convolution-layer]
+statement: |
+  長さ 500 の 1 次元の入力に、幅 $K = 11$、パディング 0、ストライド 3 の畳み込みをかける。出力の長さを求めよ。
+answer:
+  kind: numeric
+  value: 164
+  tolerance: 0.1
+  accept: ["164.0", "floor((500 - 11)/3) + 1"]
+  reject: ["163", "490", "167"]
+solution: |
+  $\lfloor(500 - 11)/3\rfloor + 1 = \lfloor 163\rfloor + 1 = 164$。$+1$ を忘れると 163。
+lectures: [ml.cnn.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

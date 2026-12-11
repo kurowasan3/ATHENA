@@ -1,0 +1,24 @@
+id: p.ml.svm.0004
+type: knowledge
+difficulty: 2
+level: ub
+concepts: [ml.svm-dual]
+statement: |
+  ソフトマージン SVM の双対問題の解で、ある点の $\alpha_i$ が上限 $C$ に等しかった。KKT 条件からこの点について言えることを選べ。
+answer:
+  kind: choice
+  options: ["サポートベクターではない", "ちょうどマージンの境界上にある（y f = 1）", "マージンの内側か誤分類されている（y f ≤ 1）", "マージンの外側で正しく分類されている（y f > 1）"]
+  correct: 2
+solution: |
+  KKT 条件は、$\alpha = 0$ なら $yf \ge 1$、$0 < \alpha < C$ なら $yf = 1$、$\alpha = C$ なら $yf \le 1$。上限に張り付いた点は、マージンの内側に入り込んでいるか、境界の反対側（誤分類）にある。講義のガウスの例では、64 個のサポートベクターのうち 61 個がこの型だった。
+lectures: [ml.svm.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

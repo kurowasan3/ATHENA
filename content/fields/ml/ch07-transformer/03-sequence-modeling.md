@@ -18,7 +18,7 @@ resume: |
   - 印のついた位置の値の取り出し：重みは $e^a/(e^a + T - 1)$ で距離によらない。a = 10 で T = 10・100・1000 なら 1.000・0.996・0.957。
   - 計算量：注意は $O(T^2 d)$、RNN は $O(T d^2)$。T = 1000 で注意行列は 1 頭あたり 10⁶ 要素、T を 10 倍にすると 100 倍。
   - RNN は 1 時刻ずつ逐次、Transformer は全時刻を並列に計算できる。
-problems: []
+problems: [p.ml.transformer.0003]
 papers: []
 simulations: []
 verification:

@@ -1,0 +1,26 @@
+id: p.ml.linear.0002
+type: calculation
+difficulty: 2
+level: ub
+concepts: [ml.regularization]
+statement: |
+  切片のない 1 変数のリッジ回帰 $\min_w \sum_i (y_i - wx_i)^2 + \lambda w^2$ で、$\sum x_i^2 = 5$、$\sum x_iy_i = 10$、$\lambda = 5$ のとき、$w$ を求めよ。
+answer:
+  kind: numeric
+  value: 1.0
+  tolerance: 0.005
+  accept: ["1", "10/(5 + 5)"]
+  reject: ["2", "0.5", "1.5"]
+solution: |
+  $w$ で微分して 0 とおくと $w = \dfrac{\sum x_iy_i}{\sum x_i^2 + \lambda} = \dfrac{10}{5 + 5} = 1$。正則化なしの最小 2 乗の解 $10/5 = 2$ の半分に縮む。$\lambda$ をデータの $\sum x_i^2$ と同じ大きさにすると、係数はちょうど半分になる。
+lectures: [ml.linear.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

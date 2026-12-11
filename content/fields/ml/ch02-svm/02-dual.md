@@ -18,7 +18,7 @@ resume: |
   - 解から $\mathbf w = \sum_i \alpha_i y_i \mathbf x_i$。$\alpha_i > 0$ の点がサポートベクター。
   - 3 点の例：α = (1/2, 1/2, 1)、w = (1, 1)、双対の最大値 1 = ‖w‖²/2。
   - KKT：α = 0 なら y f ≥ 1、0 < α < C なら y f = 1、α = C なら y f ≤ 1。ガウスの例（C = 1）では 64 個のサポートベクターのうち 3 個が端、61 個が内側。
-problems: []
+problems: [p.ml.svm.0004]
 papers: []
 simulations: []
 verification:

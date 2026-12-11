@@ -19,7 +19,7 @@ resume: |
   - SGD：ミニバッチの勾配で更新。モーメンタム：勾配の指数移動平均。Adam：さらに勾配の 2 乗の移動平均で成分ごとに尺度をそろえる。
   - moons の MLP：200 エポック後の学習損失 SGD 0.078、モーメンタム 0.034、Adam 0.040。テスト正答率はどれも約 0.96。
   - ReLU 20 層：重みの標準偏差 √(1/n) では信号が 1 層ごとに 1/√2 倍（20 層で 0.001）。He 初期化 √(2/n) なら大きさが保たれる。
-problems: []
+problems: [p.ml.nn.0003, p.ml.nn.0004]
 papers:
   - doi: "10.48550/arXiv.1412.6980"
     citation: "Kingma DP, Ba J. Adam: A method for stochastic optimization. ICLR (2015). arXiv:1412.6980."

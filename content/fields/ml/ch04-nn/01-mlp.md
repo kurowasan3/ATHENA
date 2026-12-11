@@ -17,7 +17,7 @@ resume: |
   - 多層パーセプトロン：$\mathbf h^{(l)} = \phi(W^{(l)}\mathbf h^{(l-1)} + \mathbf b^{(l)})$ を重ね、最後に線形の出力。非線形の $\phi$ がないと全体が 1 つの線形写像になる。
   - XOR は線形分離できない。ReLU の隠れ層 2 個（$h_1 = \mathrm{relu}(x_1 + x_2)$、$h_2 = \mathrm{relu}(x_1 + x_2 - 1)$、出力 $h_1 - 2h_2$）で正確に表せる。
   - moons：ロジスティック回帰 0.870、隠れ層 16・16 の MLP 0.958。
-problems: []
+problems: [p.ml.nn.0001]
 papers: []
 simulations: []
 verification:

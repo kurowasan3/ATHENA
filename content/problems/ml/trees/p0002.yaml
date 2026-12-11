@@ -1,0 +1,26 @@
+id: p.ml.trees.0002
+type: calculation
+difficulty: 2
+level: ub
+concepts: [ml.random-forest]
+statement: |
+  分散 $\sigma^2 = 4$、互いの相関 $\rho = 0.3$ の予測器を $B = 50$ 個平均した予測の分散を求めよ。
+answer:
+  kind: numeric
+  value: 1.256
+  tolerance: 0.002
+  accept: ["1.2560", "0.3*4 + 0.7*4/50"]
+  reject: ["0.08", "1.2", "4"]
+solution: |
+  $\rho\sigma^2 + (1 - \rho)\sigma^2/B = 1.2 + 0.056 = 1.256$。$B$ を無限に増やしても $\rho\sigma^2 = 1.2$ より小さくならない。ランダムフォレストが変数を部分抽出するのは、この $\rho$ を下げるためである。独立（$\rho = 0$）とみなした $\sigma^2/B = 0.08$ は過小評価。
+lectures: [ml.trees.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -19,7 +19,7 @@ resume: |
   - セル状態の経路の微分は $\partial c_t/\partial c_{t-1} = f_t$。f = σ(5) = 0.9933 なら 100 ステップで 0.51 が残る（f = σ(1) なら 2.5×10⁻¹⁴）。
   - GRU：$\mathbf h_t = \mathbf z_t \odot \mathbf h_{t-1} + (1 - \mathbf z_t) \odot \tilde{\mathbf h}_t$。ゲート 2 つで LSTM より軽い。
   - 更新ゲートを手で設定した 1 ユニットの GRU は、合図の時刻の入力を 199 ステップ後まで 0.99 倍で保持できる。
-problems: []
+problems: [p.ml.rnn.0003]
 papers:
   - doi: "10.1162/neco.1997.9.8.1735"
     citation: "Hochreiter S, Schmidhuber J. Long short-term memory. Neural Computation 9: 1735–1780 (1997)."

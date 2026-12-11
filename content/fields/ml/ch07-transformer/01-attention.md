@@ -19,7 +19,7 @@ resume: |
   - 標準正規の成分の内積の分散は d。√d で割らないと d = 512 で重みがほぼ 1 点に集中する（エントロピー 0.139、割ると 2.358、上限 ln 16 = 2.773）。
   - 位置符号化のない自己注意は並べ替えに同変で、順序を区別できない。
   - Transformer ブロック（d = 512、中間 2048）のパラメータは 3152384 個。注意が 1/3、MLP が 2/3。
-problems: []
+problems: [p.ml.transformer.0001, p.ml.transformer.0002]
 papers:
   - doi: "10.48550/arXiv.1706.03762"
     citation: "Vaswani A, Shazeer N, Parmar N, et al. Attention is all you need. NeurIPS (2017). arXiv:1706.03762."

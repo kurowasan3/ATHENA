@@ -1,0 +1,26 @@
+id: p.ml.rl.0003
+type: calculation
+difficulty: 1
+level: ua
+concepts: [ml.value-learning]
+statement: |
+  Q 学習で、$Q(s, a) = 0.5$、学習率 $\alpha = 0.1$、得た報酬 $r = 1$、割引率 $\gamma = 0.9$、次の状態での $\max_{a'}Q(s', a') = 0.6$ のとき、更新後の $Q(s, a)$ を求めよ。
+answer:
+  kind: numeric
+  value: 0.604
+  tolerance: 0.0005
+  accept: ["0.6040", "0.5 + 0.1*(1 + 0.9*0.6 - 0.5)"]
+  reject: ["1.54", "0.554", "0.65"]
+solution: |
+  目標は $r + \gamma\max Q' = 1 + 0.54 = 1.54$、TD 誤差は $1.54 - 0.5 = 1.04$。更新後は $0.5 + 0.1\times 1.04 = 0.604$。目標そのもの（1.54）に置き換えるのは $\alpha = 1$ の場合。
+lectures: [ml.rl.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

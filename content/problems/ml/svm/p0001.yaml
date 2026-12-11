@@ -1,0 +1,26 @@
+id: p.ml.svm.0001
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ml.max-margin]
+statement: |
+  線形 SVM の解が $\mathbf w = (3, 4)$ だった。マージンの幅（2 つの境界 $f = \pm 1$ の距離）を求めよ。
+answer:
+  kind: numeric
+  value: 0.4
+  tolerance: 0.002
+  accept: ["0.40", "2/5"]
+  reject: ["0.2", "5", "2"]
+solution: |
+  $\|\mathbf w\| = 5$ なので、幅は $2/\|\mathbf w\| = 0.4$。境界 $f = 0$ から片側の境界までは $1/\|\mathbf w\| = 0.2$。
+lectures: [ml.svm.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

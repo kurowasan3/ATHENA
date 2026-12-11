@@ -1,0 +1,26 @@
+id: p.ml.nn.0003
+type: calculation
+difficulty: 2
+level: ub
+concepts: [ml.optimizers]
+statement: |
+  2 次関数 $f(\mathbf x) = \tfrac12\mathbf x^\top H\mathbf x$ で、$H$ の最大の固有値が 50 のとき、勾配降下 $\mathbf x \leftarrow \mathbf x - \eta\nabla f$ が発散しない学習率の上限を求めよ。
+answer:
+  kind: numeric
+  value: 0.04
+  tolerance: 0.0002
+  accept: ["0.040", "2/50"]
+  reject: ["0.02", "50", "0.4"]
+solution: |
+  固有ベクトルの方向では $x \leftarrow (1 - \eta\lambda)x$ なので、$|1 - \eta\lambda| < 1$ から $\eta < 2/\lambda_\mathrm{max} = 0.04$。$1/\lambda_\mathrm{max} = 0.02$ はその方向で 1 歩で最小に達する学習率で、上限ではない。小さい固有値の方向は、この学習率では遅くしか進まない（条件数の問題）。
+lectures: [ml.nn.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

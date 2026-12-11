@@ -1,0 +1,26 @@
+id: p.ml.neuraldecode.0002
+type: calculation
+difficulty: 1
+level: gr
+concepts: [ml.speech-decoder]
+statement: |
+  正解が 8 単語の文を発話 BCI で復号したところ、置換 1 つ、削除 1 つ、挿入 1 つの誤りがあった。単語誤り率を求めよ。
+answer:
+  kind: numeric
+  value: 0.375
+  tolerance: 0.001
+  accept: ["3/8", "0.3750"]
+  reject: ["0.25", "0.3333", "0.125"]
+solution: |
+  単語誤り率は（置換 + 削除 + 挿入）÷ 正解の単語数 $= 3/8 = 0.375$。分母は復号した単語数（ここでは 8）ではなく正解の単語数。挿入が多いと 1 を超えることもある。
+lectures: [ml.neuraldecode.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

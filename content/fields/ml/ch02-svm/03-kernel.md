@@ -19,7 +19,7 @@ resume: |
   - $(\mathbf x^\top\mathbf z)^2 = \phi(\mathbf x)^\top\phi(\mathbf z)$、$\phi = (x_1^2, \sqrt2 x_1x_2, x_2^2)$。
   - 同心円のデータ：線形 0.647、2 次多項式 0.971、RBF（γ = 1）0.974。
   - RBF の γ = 0.01〜100：テスト 0.674・0.967・0.974・0.968・0.864、学習は 1.000 まで上がる。5 分割交差検証は γ = 10 を選ぶ（0.955）が、0.1〜10 の差は推定のばらつき（標準誤差 1〜2 %）の範囲。
-problems: []
+problems: [p.ml.svm.0003]
 papers: []
 simulations: []
 verification:

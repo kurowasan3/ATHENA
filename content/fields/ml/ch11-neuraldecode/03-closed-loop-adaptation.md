@@ -19,7 +19,7 @@ resume: |
   - 初日に学習した固定のデコーダの R² は 0・5・10 日目で 0.808・0.704・0.645 と下がる。当日 30 秒だけで学習し直すと 0.681・0.732・0.733（データ不足）。
   - 前日までの統計を半分に減らして当日の 30 秒を足すと 0.808・0.779・0.794。過去のデータの量と新しさの兼ね合い。
   - 閉ループでは「使用者は目標に向かおうとしている」と仮定してラベルを作れる（ReFIT）。誤り関連電位を報酬として使う強化学習の研究もある。
-problems: []
+problems: [p.ml.neuraldecode.0003]
 papers:
   - doi: "10.1016/j.neuron.2014.04.048"
     citation: "Orsborn AL, Moorman HG, Overduin SA, et al. Closed-loop decoder adaptation shapes neural plasticity for skillful neuroprosthetic control. Neuron 82: 1380–1393 (2014)."

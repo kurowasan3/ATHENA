@@ -1,0 +1,26 @@
+id: p.ml.rl.0001
+type: calculation
+difficulty: 1
+level: ua
+concepts: [ml.mdp]
+statement: |
+  割引率 $\gamma = 0.9$ で、報酬が $r_{t+1} = 0, r_{t+2} = 0, r_{t+3} = 0, r_{t+4} = 1$ と来て終わった。時刻 $t$ からの割引した報酬の和 $G_t = \sum_k\gamma^k r_{t+k+1}$ を求めよ。
+answer:
+  kind: numeric
+  value: 0.729
+  tolerance: 0.001
+  accept: ["0.9^3", "0.7290"]
+  reject: ["0.6561", "1", "0.9"]
+solution: |
+  $r_{t+4}$ は $k = 3$ の項なので $\gamma^3 = 0.729$。$\gamma^4 = 0.656$ とするのは添字の取り違え。
+lectures: [ml.rl.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

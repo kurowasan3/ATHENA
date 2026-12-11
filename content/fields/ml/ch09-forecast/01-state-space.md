@@ -19,7 +19,7 @@ resume: |
   - カルマンフィルタ：予測 $\hat x^- = a\hat x$、$P^- = a^2P + Q$ → 更新 $K = P^-/(P^- + R)$、$\hat x = \hat x^- + K(y - \hat x^-)$、$P = (1-K)P^-$。
   - a = 0.95、Q = 0.1、R = 1：状態の推定誤差は観測そのもの 1.00、移動平均（最良 5 点）0.319、カルマンフィルタ 0.244（理論値 0.241）。ゲインは 0.241 に収束。
   - 1 時刻先の観測の予測誤差 1.318（理論値 1.317）、持続予測 2.115。
-problems: []
+problems: [p.ml.forecast.0001]
 papers:
   - doi: "10.1115/1.3662552"
     citation: "Kalman RE. A new approach to linear filtering and prediction problems. Journal of Basic Engineering 82: 35–45 (1960)."

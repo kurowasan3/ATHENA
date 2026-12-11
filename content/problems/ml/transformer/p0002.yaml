@@ -1,0 +1,30 @@
+id: p.ml.transformer.0002
+type: calculation
+difficulty: 2
+level: ua
+concepts: [ml.attention]
+statement: |
+  講義と同じ構成の Transformer ブロック（$Q, K, V$ と出力の 4 つの $d\times d$ の線形層、中間 $4d$ の 2 層の MLP、2 つの LayerNorm、すべてバイアスあり）で、$d = 256$ のときのパラメータ数を求めよ。
+answer:
+  kind: numeric
+  value: 789760
+  tolerance: 0.5
+  accept: ["789760.0", "4*(256^2 + 256) + (256*1024 + 1024 + 1024*256 + 256) + 4*256"]
+  reject: ["786432", "3152384", "263168"]
+solution: |
+  - 注意：$4(d^2 + d) = 4\times 65792 = 263168$
+  - MLP：$d\cdot 4d + 4d + 4d\cdot d + d = 525568$
+  - LayerNorm 2 つ：$2\times 2d = 1024$
+
+  合計 789760。$d = 512$ の講義の値 3152384 のおよそ 4 分の 1 で、パラメータ数は $d^2$ に比例する。バイアスと LayerNorm を無視すると $12d^2 = 786432$。
+lectures: [ml.transformer.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

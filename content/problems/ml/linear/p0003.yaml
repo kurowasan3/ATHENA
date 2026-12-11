@@ -1,0 +1,26 @@
+id: p.ml.linear.0003
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ml.logistic-regression]
+statement: |
+  ロジスティック回帰 $P(y = 1\mid\mathbf x) = \sigma(w_0 + w_1x_1)$ で、$w_0 = -1$、$w_1 = 2$ とする。$x_1 = 0.8$ のときの $P(y = 1)$ を求めよ。
+answer:
+  kind: numeric
+  value: 0.6457
+  tolerance: 0.001
+  accept: ["0.646", "1/(1 + exp(-0.6))"]
+  reject: ["0.6", "0.3543", "0.8320"]
+solution: |
+  $z = -1 + 2\times 0.8 = 0.6$、$\sigma(0.6) = 1/(1 + e^{-0.6}) = 0.646$。$z$ そのもの（0.6）は確率ではなく、対数オッズである。
+lectures: [ml.linear.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

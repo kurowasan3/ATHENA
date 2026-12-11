@@ -17,7 +17,7 @@ resume: |
   - ベルマン最適方程式 $V^*(s) = \max_a \sum_{s'} P(s'|s,a)[r + \gamma V^*(s')]$。最適方策は $Q^*$ を最大にする行動。
   - 価値反復は γ の縮小写像。廊下の例では 21 回で収束（一般的な上限の見積もりは約 131 回）、最適価値 0.674・0.757・0.860・0.977、最適方策は常に右。
   - Q 学習 $Q(s,a) \leftarrow Q + \alpha[r + \gamma\max_{a'}Q(s',a') - Q]$。最適な Q との差の最大は 10・100・500・2000 エピソード後に 0.794・0.327・0.026・0.021。
-problems: []
+problems: [p.ml.rl.0003]
 papers:
   - doi: "10.1007/BF00992698"
     citation: "Watkins CJCH, Dayan P. Q-learning. Machine Learning 8: 279–292 (1992)."

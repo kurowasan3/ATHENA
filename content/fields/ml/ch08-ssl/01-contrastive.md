@@ -18,7 +18,7 @@ resume: |
   - InfoNCE：正しい組 $(x, y^+)$ を、N − 1 個の偽の組の中から当てる N 択の交差エントロピー。$I(X; Y) \ge \log N - \mathcal L$。
   - 相関 0.9 の 5 次元ガウス（真の相互情報量 4.15 nat）：最適な評価関数でも推定は N = 4・16・64・256 で 1.31・2.46・3.28・3.76。log N を超えられない。
   - 正例の作り方（データ拡張、近い時刻の組）が、表現が何に不変になるかを決める。
-problems: []
+problems: [p.ml.ssl.0001, p.ml.ssl.0002]
 papers:
   - doi: "10.48550/arXiv.1807.03748"
     citation: "van den Oord A, Li Y, Vinyals O. Representation learning with contrastive predictive coding. arXiv:1807.03748 (2018)."

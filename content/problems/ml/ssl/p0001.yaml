@@ -1,0 +1,26 @@
+id: p.ml.ssl.0001
+type: calculation
+difficulty: 1
+level: gr
+concepts: [ml.contrastive-learning]
+statement: |
+  InfoNCE で負例を含めて $N = 128$ 個の候補から正例を当てる。損失がどれだけ小さくなっても、相互情報量の推定値 $\log N - \mathcal L$ が超えられない値を nat で求めよ。
+answer:
+  kind: numeric
+  value: 4.852
+  tolerance: 0.002
+  accept: ["4.85", "ln(128)"]
+  reject: ["7", "128", "2.107"]
+solution: |
+  損失 $\mathcal L \ge 0$ なので、推定値は $\log N = \ln 128 = 4.85$ nat を超えられない。真の相互情報量がこれより大きいと、必ず過小評価になる（講義の 4.15 nat の例では、$N = 64$ で 3.28）。$\log_2 128 = 7$ は bit の値。
+lectures: [ml.ssl.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

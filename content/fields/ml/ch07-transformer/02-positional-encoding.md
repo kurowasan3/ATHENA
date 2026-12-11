@@ -17,7 +17,7 @@ resume: |
   - 正弦波の位置符号化：$\mathrm{PE}_{t,2i} = \sin(\omega_i t)$、$\mathrm{PE}_{t,2i+1} = \cos(\omega_i t)$、$\omega_i = 10000^{-2i/d}$。入力に足す。
   - 位置を k ずらすことは、各周波数の (sin, cos) の組を角度 $\omega_i k$ 回転させることに等しい。
   - 内積 $\mathrm{PE}(t)\cdot\mathrm{PE}(t+k) = \sum_i \cos(\omega_i k)$ は t によらない。d = 64 では k = 0・1・5・30・100 で 32・30.9・23.5・17.1・17.9（近いうちは単調に下がるが、遠くでは単調でない）。
-problems: []
+problems: [p.ml.transformer.0004]
 papers: []
 simulations: []
 verification:

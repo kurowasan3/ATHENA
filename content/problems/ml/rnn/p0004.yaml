@@ -1,0 +1,29 @@
+id: p.ml.rnn.0004
+type: derivation
+difficulty: 2
+level: ub
+concepts: [ml.vanishing-gradient]
+statement: |
+  勾配クリッピング（勾配のノルムが上限を超えたら縮める）は、RNN の勾配の爆発には効くが、消失には効かない。その理由を説明し、消失への対策を 2 つ挙げよ。
+answer:
+  kind: self-graded
+rubric:
+  - クリッピングは大きすぎる勾配を縮めるだけで、小さい勾配を大きくはしないことを述べている
+  - 消失は過去の時刻からの勾配がヤコビ行列の積で指数関数的に小さくなることで、全体のノルムを縮めても過去の寄与は戻らないことを述べている
+  - 対策として、LSTM・GRU のようなゲート付きの構造（加法的なセル状態の経路）を挙げている
+  - もう 1 つの対策として、直交初期化・スペクトル半径を 1 付近にする初期化、残差結合、注意機構（Transformer）などを挙げている
+solution: |
+  クリッピングは、勾配のノルムが上限を超えたときに方向を保ったまま縮める操作で、爆発した勾配による極端な更新を防ぐ。しかし、勾配が小さすぎる場合には何もしない。消失は、過去の時刻からの寄与がヤコビ行列の積 $\prod_t\mathrm{diag}(1 - \mathbf h_t^2)W$ で指数関数的に小さくなることで、その情報は勾配の中で既に失われているので、全体を縮めても戻らない。
+
+  対策：(1) LSTM や GRU のようなゲート付きの構造を使う。セル状態の経路の微分が忘却ゲートの値 $f$ になるので、$f \approx 1$ なら長い時間でも勾配が残る。(2) 重みを直交行列やスペクトル半径 1 付近で初期化する、または時間方向の依存を直接結ぶ注意機構（Transformer、7 章）を使う。
+lectures: [ml.rnn.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_self_graded_have_rubric
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

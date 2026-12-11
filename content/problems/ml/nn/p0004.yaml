@@ -1,0 +1,26 @@
+id: p.ml.nn.0004
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ml.optimizers]
+statement: |
+  入力の数が $n = 256$ の ReLU の層の重みを He の初期化で正規分布から引くとき、標準偏差 $\sqrt{2/n}$ を求めよ。
+answer:
+  kind: numeric
+  value: 0.08839
+  tolerance: 0.0002
+  accept: ["0.0884", "sqrt(2/256)"]
+  reject: ["0.0625", "0.0078", "0.125"]
+solution: |
+  $\sqrt{2/256} = 0.0884$。ReLU は入力の半分を 0 にするので、分散を保つには $\sqrt{1/n}$（0.0625）の $\sqrt2$ 倍が必要になる。$\sqrt{1/n}$ では信号の大きさが 1 層ごとに $1/\sqrt2$ 倍になり、20 層で約 0.001 に縮む。
+lectures: [ml.nn.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

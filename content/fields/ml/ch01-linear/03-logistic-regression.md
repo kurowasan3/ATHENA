@@ -18,7 +18,7 @@ resume: |
   - 負の対数尤度 $\sum[\log(1 + e^{z_i}) - y_i z_i]$（交差エントロピー）。勾配 $\sum(\sigma_i - y_i)\mathbf x_i$、ヘッセ行列 $\sum \sigma_i(1-\sigma_i)\mathbf x_i\mathbf x_i^\top$（正定値で凸）。
   - 2 つのガウス分布（各 100 点）：Newton 法は 5 回で収束（w = (−0.048, 2.117, 0.332)、正答率 85.5 %、ベイズ最適 84.9 %）。勾配降下は 64 回。
   - 完全に分離できるデータでは重みが際限なく増える（10・100・1000・10000 回で 2.73・4.69・6.92・9.21）。
-problems: []
+problems: [p.ml.linear.0003, p.ml.linear.0004]
 papers: []
 simulations: []
 verification:

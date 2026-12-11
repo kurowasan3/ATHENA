@@ -18,7 +18,7 @@ resume: |
   - テスト正答率：生の信号のロジスティック回帰 0.508（偶然と同じ）、パワースペクトル 0.828、1 次元 CNN（フィルタ 4 個）0.940、真の波形を使う整合フィルタ 0.966。
   - 学習したフィルタの 1 つは真の波形と相関 0.84。CNN は整合フィルタをデータから見つけた。
   - 最大値プーリングの逆伝播では、最大値をとった位置にだけ勾配を流す。
-problems: []
+problems: [p.ml.cnn.0004]
 papers:
   - doi: "10.1088/1741-2552/aace8c"
     citation: "Lawhern VJ, Solon AJ, Waytowich NR, et al. EEGNet: a compact convolutional neural network for EEG-based brain–computer interfaces. Journal of Neural Engineering 15: 056013 (2018)."

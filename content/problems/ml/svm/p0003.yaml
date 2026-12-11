@@ -1,0 +1,26 @@
+id: p.ml.svm.0003
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ml.kernel-method]
+statement: |
+  2 次の多項式カーネル $k(\mathbf x, \mathbf z) = (\mathbf x^\top\mathbf z)^2$ で、$\mathbf x = (1, 2)$、$\mathbf z = (3, 1)$ の値を求めよ。
+answer:
+  kind: numeric
+  value: 25
+  tolerance: 0.01
+  accept: ["25.0", "(1*3 + 2*1)^2"]
+  reject: ["5", "13", "10"]
+solution: |
+  $\mathbf x^\top\mathbf z = 3 + 2 = 5$ なので 25。特徴写像 $\phi(\mathbf x) = (x_1^2, \sqrt2x_1x_2, x_2^2) = (1, 2\sqrt2, 4)$、$\phi(\mathbf z) = (9, 3\sqrt2, 1)$ の内積 $9 + 12 + 4 = 25$ と一致する。カーネルを使えば、特徴ベクトルを作らずに内積が計算できる。
+lectures: [ml.svm.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

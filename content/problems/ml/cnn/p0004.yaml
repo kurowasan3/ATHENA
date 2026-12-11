@@ -1,0 +1,24 @@
+id: p.ml.cnn.0004
+type: knowledge
+difficulty: 2
+level: ub
+concepts: [ml.cnn-1d]
+statement: |
+  幅 4 の最大値プーリングの出力に勾配 $g$ が来た。誤差逆伝播で、4 つの入力にはどのように勾配が配られるか。
+answer:
+  kind: choice
+  options: ["4 つに g/4 ずつ均等に配る", "最大値をとった入力にだけ g を配り、ほかは 0", "4 つすべてに g を配る", "値の大きさに比例して配る"]
+  correct: 1
+solution: |
+  最大値プーリングの出力は、最大値をとった入力の値そのものなので、その入力についての微分が 1、ほかの入力についての微分は 0 になる。勾配は最大値の位置にだけ流れる。平均値プーリングなら $g/4$ ずつ均等に配られる。
+lectures: [ml.cnn.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

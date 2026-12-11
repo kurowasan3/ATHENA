@@ -17,7 +17,7 @@ resume: |
   - マスク予測：入力の一部（単語、画像の断片、時間区間、チャネル）を隠し、残りから復元するように学習する。
   - 予測できるのは構造のある部分だけ。雑音は予測できないので、表現には残りにくい。
   - 30 チャネルが 3 次元の潜在変数で決まるデータ（雑音の標準偏差 3）：15 % を隠して低ランクモデルを学習すると、隠した成分の誤差 10.10（平均で答えると 11.73、下限 9.0）、真の部分空間との角度 10.7°・5.4°・3.0°。
-problems: []
+problems: [p.ml.ssl.0003]
 papers:
   - doi: "10.48550/arXiv.1810.04805"
     citation: "Devlin J, Chang M-W, Lee K, Toutanova K. BERT: Pre-training of deep bidirectional transformers for language understanding. NAACL (2019). arXiv:1810.04805."

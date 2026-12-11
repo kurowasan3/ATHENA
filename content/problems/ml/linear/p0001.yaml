@@ -1,0 +1,35 @@
+id: p.ml.linear.0001
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ml.least-squares]
+statement: |
+  3 点 $(x, y) = (0, 1), (1, 3), (2, 4)$ に直線 $y = w_0 + w_1x$ を最小 2 乗法で当てはめる。傾き $w_1$ を求めよ。
+answer:
+  kind: numeric
+  value: 1.5
+  tolerance: 0.005
+  accept: ["1.50", "3/2"]
+  reject: ["1.6667", "1.1667", "2"]
+solution: |
+  $\bar x = 1$、$\bar y = 8/3$。傾きは
+
+  $$
+  \begin{aligned}
+  w_1 &= \frac{\sum(x_i - \bar x)(y_i - \bar y)}{\sum(x_i - \bar x)^2}\\
+  &= \frac{(-1)(-\tfrac53) + 0 + (1)(\tfrac43)}{2} = 1.5,
+  \end{aligned}
+  $$
+
+  切片は $w_0 = \bar y - w_1\bar x = 1.167$。両端の 2 点だけを結んだ傾き $(4 - 1)/2 = 1.5$ と偶然一致するが、一般には違う。
+lectures: [ml.linear.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

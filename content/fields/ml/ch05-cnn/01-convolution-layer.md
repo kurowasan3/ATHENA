@@ -19,7 +19,7 @@ resume: |
   - 長さ 200 → 4 × 176 の変換：全結合なら 140800 個、畳み込みなら 104 個のパラメータ。
   - 入力をずらすと出力も同じだけずれる（同変性）。最大値プーリングでずれによらない量になる（不変性）。
   - 幅 K を L 層重ねた受容野は L(K − 1) + 1。
-problems: []
+problems: [p.ml.cnn.0001, p.ml.cnn.0002, p.ml.cnn.0003]
 papers:
   - doi: "10.1109/5.726791"
     citation: "LeCun Y, Bottou L, Bengio Y, Haffner P. Gradient-based learning applied to document recognition. Proceedings of the IEEE 86: 2278–2324 (1998)."

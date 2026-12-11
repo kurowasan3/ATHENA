@@ -1,0 +1,26 @@
+id: p.ml.svm.0002
+type: calculation
+difficulty: 2
+level: ub
+concepts: [ml.max-margin]
+statement: |
+  1 次元のデータで、ラベル +1 の点が $x = 4, 6$、ラベル −1 の点が $x = 1, -2$ にある。ハードマージン SVM $f(x) = wx + b$ の $w$ を求めよ。
+answer:
+  kind: numeric
+  value: 0.6667
+  tolerance: 0.001
+  accept: ["0.667", "2/3"]
+  reject: ["0.5", "1.5", "0.2857"]
+solution: |
+  サポートベクターは境界に最も近い $x = 4$（+1）と $x = 1$（−1）で、$4w + b = 1$、$w + b = -1$ から $w = 2/3$、$b = -5/3$。境界は $x = 2.5$（2 点の中点）、マージンの幅は $2/w = 3$ で、2 点の距離に等しい。ほかの点（6 と −2）は解に影響しない。
+lectures: [ml.svm.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

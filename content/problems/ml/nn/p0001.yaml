@@ -1,0 +1,36 @@
+id: p.ml.nn.0001
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ml.mlp]
+statement: |
+  入力 2、隠れ層 16・16、出力 1 の全結合ネットワーク（各層にバイアスあり）のパラメータの総数を求めよ。
+answer:
+  kind: numeric
+  value: 337
+  tolerance: 0.1
+  accept: ["337.0", "(2*16 + 16) + (16*16 + 16) + (16 + 1)"]
+  reject: ["320", "304", "289"]
+solution: |
+  
+
+  $$
+  \begin{aligned}
+  &(2\times 16 + 16) + (16\times 16 + 16)\\
+  &\quad + (16\times 1 + 1)\\
+  &= 48 + 272 + 17 = 337.
+  \end{aligned}
+  $$
+
+  バイアスを忘れると 304。
+lectures: [ml.nn.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -1,0 +1,26 @@
+id: p.ml.rnn.0002
+type: calculation
+difficulty: 1
+level: ub
+concepts: [ml.vanishing-gradient]
+statement: |
+  1 次元の線形 RNN $h_t = ah_{t-1} + x_t$ で $a = 0.95$ のとき、$\partial h_{50}/\partial h_0$ を求めよ。
+answer:
+  kind: numeric
+  value: 0.07694
+  tolerance: 0.0002
+  accept: ["0.0769", "0.95^50"]
+  reject: ["47.5", "0.95", "0.0059"]
+solution: |
+  $\partial h_t/\partial h_{t-1} = a$ なので $a^{50} = 0.95^{50} = 0.0769$。50 ステップ前の影響は 8 % 弱にまで消える。$a > 1$ なら逆に爆発する。
+lectures: [ml.rnn.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。
