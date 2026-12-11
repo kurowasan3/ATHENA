@@ -1,0 +1,27 @@
+id: p.cn.needs.0001
+type: calculation
+difficulty: 1
+level: rs
+concepts: [cn.clinical-needs]
+statement: |
+  次の数値は計算の流れを示すための例である。人口 5000 万人、有病率 0.2 %、そのうち条件 A を満たす割合 0.3、条件 B を満たす割合 0.5、手術を望む割合 0.3 のとき、対象となる人数を求めよ。
+answer:
+  kind: numeric
+  value: 4500
+  tolerance: 1
+  unit: "人"
+  accept: ["4500.0", "5e7*2e-3*0.3*0.5*0.3"]
+  reject: ["100000", "45000", "15000"]
+solution: |
+  $5\times 10^7\times 0.002\times 0.3\times 0.5\times 0.3 = 4500$ 人。各割合の不確かさが掛け算で積み重なるので、見積もりの幅は大きくなる。
+lectures: [cn.needs.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

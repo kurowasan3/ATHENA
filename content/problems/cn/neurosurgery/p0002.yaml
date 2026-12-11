@@ -1,0 +1,27 @@
+id: p.cn.neurosurgery.0002
+type: calculation
+difficulty: 1
+level: gr
+concepts: [cn.stereotaxy]
+statement: |
+  互いに独立な誤差（画像 0.8 mm、位置合わせ 1.2 mm、機械 0.5 mm）を二乗和の平方根で合成した誤差を mm で求めよ。
+answer:
+  kind: numeric
+  value: 1.526
+  tolerance: 0.005
+  unit: "mm"
+  accept: ["1.53", "sqrt(0.8^2 + 1.2^2 + 0.5^2)"]
+  reject: ["2.5", "2.33", "1.2"]
+solution: |
+  $\sqrt{0.64 + 1.44 + 0.25} = 1.53$ mm。最も大きい項（位置合わせの 1.2 mm）がほぼ全体を決めるので、そこを減らすのが効果的。
+lectures: [cn.neurosurgery.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

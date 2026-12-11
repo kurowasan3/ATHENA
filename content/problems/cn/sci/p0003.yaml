@@ -1,0 +1,24 @@
+id: p.cn.sci.0003
+type: calculation
+difficulty: 1
+level: ua
+concepts: [cn.sci-level]
+statement: |
+  ISNCSCI の AIS で「A（完全損傷）」と判定される条件として正しいものを選べ。
+answer:
+  kind: choice
+  options: ["損傷の高さより下の運動がすべて失われている", "最も下の仙髄（S4-5）に運動も感覚も残っていない", "歩行ができない", "神経学的レベルが頸髄にある"]
+  correct: 1
+solution: |
+  完全か不全かは、最も下の仙髄（S4-5）の運動（肛門の随意的な収縮）と感覚が残っているかで判定する。そこに機能が残っていれば、損傷部を越えて信号が通る線維がわずかでも残っていることを意味し、不全損傷（B〜D）になる。
+lectures: [cn.sci.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

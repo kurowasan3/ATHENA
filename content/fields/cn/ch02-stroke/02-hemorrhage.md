@@ -20,7 +20,7 @@ resume: |
   - ABC/2 法：A = 4、B = 3、C = 3 cm → 18 mL。楕円体 πABC/6 = 18.85 mL より 4.5 % 小さい。
   - モンロー・ケリー：頭蓋は閉じた箱。P = P₀e^{kΔV}（P₀ = 10 mmHg、k = 0.1 /mL）で +10 mL → 27.2、+20 mL → 73.9 mmHg。傾き 1.0 → 2.7 → 7.4 mmHg/mL。
   - 脳灌流圧 = 平均動脈圧 − 頭蓋内圧。90 mmHg で 80 → 62.8 → 16.1 mmHg（数値は例）。
-problems: []
+problems: [p.cn.stroke.0002, p.cn.stroke.0003]
 papers: []
 simulations: []
 verification:

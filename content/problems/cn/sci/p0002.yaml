@@ -1,0 +1,27 @@
+id: p.cn.sci.0002
+type: calculation
+difficulty: 1
+level: ua
+concepts: [cn.sci-recovery]
+statement: |
+  2 ms ごとの信号に、直近 50 点の移動平均をかけてデコードする。信号が直線的に増えているとき、出力の遅れを ms で求めよ。
+answer:
+  kind: numeric
+  value: 49
+  tolerance: 0.05
+  unit: "ms"
+  accept: ["49.0", "(50 - 1)*2/2"]
+  reject: ["100", "50", "25"]
+solution: |
+  移動平均の出力は窓の中央の時刻の値になるので、遅れは $(50 - 1)\times 2/2 = 49$ ms。窓の長さ（100 ms）そのものではない。
+lectures: [cn.sci.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

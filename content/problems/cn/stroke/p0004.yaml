@@ -1,0 +1,28 @@
+id: p.cn.stroke.0004
+type: calculation
+difficulty: 1
+level: ua
+concepts: [cn.ischemic-stroke]
+statement: |
+  この問題は教育目的で、数値は計算のための例であり、診断や治療の基準ではない。
+
+  ある治療で良い転帰の割合が 25 % から 33 % に上がった。治療必要数（NNT = 1/絶対リスク差）を求めよ（端数はそのまま）。
+answer:
+  kind: numeric
+  value: 12.5
+  tolerance: 0.05
+  accept: ["12.50", "1/0.08"]
+  reject: ["1.32", "8", "0.08"]
+solution: |
+  絶対リスク差 0.08、NNT = 12.5（実際には切り上げて 13 と報告することが多い）。相対的には $0.33/0.25 = 1.32$ 倍で、同じ結果でも印象が違う。
+lectures: [cn.stroke.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

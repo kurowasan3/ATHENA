@@ -21,7 +21,7 @@ resume: |
   - 手術中：微小電極記録で核に特徴的な発火を確かめ、試験刺激で効果と副作用を確かめる。
   - TEED = V²·f·pw/R：3 V、130 Hz、60 µs、1 kΩ で 70.2 µW。効率 50 % と回路 30 µW で 170.4 µW、27000 J の電池で 5.0 年（例）。
   - 活性化の半径 ∝ √I なら、電流 2 倍で体積 2.83 倍。広がりすぎると副作用。方向性の電極、閉ループ DBS。
-problems: []
+problems: [p.cn.neurosurgery.0003]
 papers: []
 simulations: []
 verification:

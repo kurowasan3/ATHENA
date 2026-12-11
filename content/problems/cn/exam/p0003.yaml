@@ -1,0 +1,26 @@
+id: p.cn.exam.0003
+type: calculation
+difficulty: 1
+level: ua
+concepts: [cn.localization]
+statement: |
+  この問題は教育目的で、数値は計算のための例であり、診断や治療の基準ではない。
+
+  右の顔面の麻痺と、左の上肢・下肢の麻痺が同時に見られた（交叉性片麻痺）。単一の病変で説明するとき、最も考えやすい部位を選べ。
+answer:
+  kind: choice
+  options: ["左の大脳皮質", "右の脳幹（橋）", "左の内包", "頸髄の右半側"]
+  correct: 1
+solution: |
+  脳神経の核は脳幹の同じ側にあり、皮質脊髄路は延髄の錐体交叉より上ではまだ交叉していない。右の脳幹の病変は、右の顔面神経（同側）と、まだ交叉していない左の手足へ向かう皮質脊髄路を同時に障害する。大脳や内包の病変では、顔と手足は同じ側（反対側）に麻痺する。
+lectures: [cn.exam.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_choice_answers
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

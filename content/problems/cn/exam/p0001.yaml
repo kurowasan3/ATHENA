@@ -1,0 +1,28 @@
+id: p.cn.exam.0001
+type: calculation
+difficulty: 2
+level: ua
+concepts: [cn.neuro-exam]
+statement: |
+  この問題は教育目的で、数値は計算のための例であり、診断や治療の基準ではない。
+
+  感度 0.9、特異度 0.8 の所見が陽性だった。検査前確率が 0.1 のとき、検査後確率を求めよ。
+answer:
+  kind: numeric
+  value: 0.3333
+  tolerance: 0.001
+  accept: ["1/3", "0.333"]
+  reject: ["0.9", "0.45", "0.5"]
+solution: |
+  $\mathrm{LR}^+ = 0.9/0.2 = 4.5$。検査前オッズ $0.1/0.9 = 0.111$ に掛けて 0.5、確率に戻して $0.5/1.5 = 0.333$。感度 0.9 の所見が陽性でも、検査前確率が低いと、病気である確率は 3 分の 1 にとどまる。オッズ 0.5 をそのまま確率と取り違えないこと。
+lectures: [cn.exam.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

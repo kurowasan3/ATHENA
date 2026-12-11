@@ -1,0 +1,38 @@
+id: p.cn.tumor.0002
+type: calculation
+difficulty: 1
+level: ua
+concepts: [cn.tumor-treatment]
+statement: |
+  この問題は教育目的で、数値は計算のための例であり、診断や治療の基準ではない。
+
+  総線量 54 Gy を 30 回（1 回 1.8 Gy）に分けて照射する。$\alpha/\beta = 10$ Gy として BED を Gy で求めよ。
+answer:
+  kind: numeric
+  value: 63.72
+  tolerance: 0.03
+  unit: "Gy"
+  accept: ["63.7", "54*(1 + 1.8/10)"]
+  reject: ["54", "86.4", "97.2"]
+solution: |
+  
+
+  $$
+  \begin{aligned}
+  \mathrm{BED} &= nd\left(1 + \frac{d}{\alpha/\beta}\right)\\
+  &= 54\times(1 + 0.18) = 63.7\ \text{Gy}.
+  \end{aligned}
+  $$
+
+  $\alpha/\beta = 3$ なら $54\times 1.6 = 86.4$ Gy。
+lectures: [cn.tumor.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

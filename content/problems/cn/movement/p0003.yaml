@@ -1,0 +1,29 @@
+id: p.cn.movement.0003
+type: calculation
+difficulty: 1
+level: ua
+concepts: [cn.bg-pathophysiology]
+statement: |
+  この問題は教育目的で、数値は計算のための例であり、診断や治療の基準ではない。
+
+  遅れのある負帰還ループの持続振動の周期は $4\tau$ である。25 Hz の β 振動を生むには、ループの遅れ $\tau$ は何 ms 必要か。
+answer:
+  kind: numeric
+  value: 10
+  tolerance: 0.02
+  unit: "ms"
+  accept: ["10.0", "1000/(4*25)"]
+  reject: ["40", "2.5", "20"]
+solution: |
+  周期 40 ms $= 4\tau$ なので $\tau = 10$ ms。STN–GPe のループの伝導・シナプス・膜の時定数を合わせると、この程度の遅れは現実的な範囲にある。
+lectures: [cn.movement.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

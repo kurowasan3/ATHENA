@@ -1,0 +1,26 @@
+id: p.cn.ethics.0003
+type: calculation
+difficulty: 1
+level: gr
+concepts: [cn.device-regulation]
+statement: |
+  ある期間に故障しない確率が 0.998 の部品 5 つが直列につながった機器（どれか 1 つが壊れると働かない）の信頼度を求めよ。
+answer:
+  kind: numeric
+  value: 0.99
+  tolerance: 0.0002
+  accept: ["0.990", "0.998^5"]
+  reject: ["0.998", "0.99999", "0.01"]
+solution: |
+  $0.998^5 = 0.990$。部品の数が増えるほど全体の信頼度は下がる。埋め込み型の機器で接続の数を減らしたり、重要な部分を冗長にしたりするのはこのためである。
+lectures: [cn.ethics.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -1,0 +1,26 @@
+id: p.cn.ethics.0002
+type: calculation
+difficulty: 1
+level: gr
+concepts: [cn.clinical-trials]
+statement: |
+  効果のない治療で、独立な 10 の評価項目をそれぞれ $\alpha = 0.05$ で検定した。少なくとも 1 つが有意になる確率を求めよ。
+answer:
+  kind: numeric
+  value: 0.4013
+  tolerance: 0.0005
+  accept: ["0.401", "1 - 0.95^10"]
+  reject: ["0.05", "0.5", "0.5987"]
+solution: |
+  $1 - 0.95^{10} = 0.401$。主要評価項目を事前に 1 つ決めておかないと、偶然の「有意」を拾いやすい。
+lectures: [cn.ethics.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

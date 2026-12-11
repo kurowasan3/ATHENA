@@ -1,0 +1,28 @@
+id: p.cn.epilepsy.0001
+type: calculation
+difficulty: 1
+level: ua
+concepts: [cn.seizure-types]
+statement: |
+  この問題は教育目的で、数値は計算のための例であり、診断や治療の基準ではない。
+
+  発作が月平均 3 回のポアソン過程で起こるとき、ある月に発作が 1 回も起こらない確率を求めよ。
+answer:
+  kind: numeric
+  value: 0.04979
+  tolerance: 0.0002
+  accept: ["0.0498", "exp(-3)"]
+  reject: ["0.3333", "0.2240", "0.0"]
+solution: |
+  $e^{-3} = 0.0498$。治療の効果がなくても、20 か月に 1 回ほどは「発作のない月」がある。実際の発作はポアソン過程より群発しやすく、ゆらぎはさらに大きい。
+lectures: [cn.epilepsy.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

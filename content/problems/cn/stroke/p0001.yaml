@@ -1,0 +1,28 @@
+id: p.cn.stroke.0001
+type: calculation
+difficulty: 2
+level: ua
+concepts: [cn.ischemic-stroke]
+statement: |
+  この問題は教育目的で、数値は計算のための例であり、診断や治療の基準ではない。
+
+  脳へ向かう経路の全抵抗のうち 20 % を占める区間の直径が、狭窄で 60 % になった（40 % の狭窄）。灌流圧が一定で自動調節がないとき、流量はもとの何倍になるか（ポアズイユ則）。
+answer:
+  kind: numeric
+  value: 0.4268
+  tolerance: 0.001
+  accept: ["0.427", "1/(0.8 + 0.2*0.6^(-4))"]
+  reject: ["0.6", "0.1296", "0.7"]
+solution: |
+  区間の抵抗は $0.6^{-4} = 7.72$ 倍になるので、全抵抗は $0.8 + 0.2\times 7.72 = 2.343$ 倍、流量は $1/2.343 = 0.427$ 倍。直径の比 0.6 をそのまま答えるのは、抵抗が半径の 4 乗に反比例することを無視した誤り。
+lectures: [cn.stroke.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

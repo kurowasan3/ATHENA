@@ -1,0 +1,26 @@
+id: p.cn.needs.0003
+type: calculation
+difficulty: 2
+level: rs
+concepts: [cn.neuroprosthetics]
+statement: |
+  人工網膜の電極の間隔を 100 µm にした。網膜上 1° = 0.297 mm として、標本化の限界の空間周波数は視力 1.0（30 サイクル/度）の何倍か。
+answer:
+  kind: numeric
+  value: 0.04946
+  tolerance: 0.0002
+  accept: ["0.0495", "1/(2*0.1/0.29674)/30"]
+  reject: ["0.0247", "0.0989", "1.484"]
+solution: |
+  電極の間隔は視角 $0.1/0.297 = 0.337^\circ$。限界は $1/(2\times 0.337) = 1.48$ サイクル/度で、30 サイクル/度の 0.0495 倍。間隔を 200 µm から半分にしても、2 倍（0.025 → 0.049）にしかならない。実際には電流の広がりなどでさらに下がる。
+lectures: [cn.needs.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

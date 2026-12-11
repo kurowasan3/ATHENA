@@ -20,7 +20,7 @@ resume: |
   - AIS：A（完全、最下位の仙髄まで運動・感覚なし）〜 E（正常）。
   - C6 の例：C5 = 5、C6 = 3 で上肢運動スコア 16/50。手首は返せるが指は動かない。
   - C3〜C5 は横隔膜（呼吸）。T6 より上の損傷では自律神経過反射に注意。
-problems: []
+problems: [p.cn.sci.0001, p.cn.sci.0003]
 papers: []
 simulations: []
 verification:

@@ -1,0 +1,27 @@
+id: p.cn.needs.0002
+type: calculation
+difficulty: 2
+level: rs
+concepts: [cn.clinical-needs]
+statement: |
+  次の数値は例である。年 0.15 QALY の改善が 8 年続き、年 3 % で割引する（初年度は割引なし）。追加の費用 500 万円の ICER を 万円/QALY で求めよ。
+answer:
+  kind: numeric
+  value: 461
+  tolerance: 0.2
+  unit: "万円/QALY"
+  accept: ["461", "500/1.0845"]
+  reject: ["416.7", "500", "333.3"]
+solution: |
+  割引した QALY は $\sum_{t=0}^{7}0.15/1.03^t = 1.0845$、ICER $= 500/1.0845 = 461$ 万円/QALY。割引しなければ $0.15\times 8 = 1.2$ QALY で 417 万円/QALY。
+lectures: [cn.needs.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -1,0 +1,29 @@
+id: p.cn.sci.0001
+type: calculation
+difficulty: 1
+level: ua
+concepts: [cn.sci-level]
+statement: |
+  この問題は教育目的で、数値は計算のための例であり、診断や治療の基準ではない。
+
+  左右とも C5 の肘の屈曲が 5、C6 の手首の背屈が 4、C7 の肘の伸展が 2、C8 以下が 0 だった。ISNCSCI の上肢の運動スコアを求めよ。
+answer:
+  kind: numeric
+  value: 22
+  tolerance: 0.1
+  unit: "点"
+  accept: ["22.0", "(5 + 4 + 2)*2"]
+  reject: ["11", "50", "28"]
+solution: |
+  片側 $5 + 4 + 2 = 11$ 点、左右で 22 点（満点 50）。片側だけ数えると 11 点。
+lectures: [cn.sci.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

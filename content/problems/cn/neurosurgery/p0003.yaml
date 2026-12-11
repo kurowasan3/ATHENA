@@ -1,0 +1,29 @@
+id: p.cn.neurosurgery.0003
+type: calculation
+difficulty: 1
+level: gr
+concepts: [cn.dbs]
+statement: |
+  この問題は教育目的で、数値は計算のための例であり、診断や治療の基準ではない。
+
+  DBS の刺激で、電圧 2.5 V、周波数 130 Hz、パルス幅 90 µs、インピーダンス 1.2 kΩ のとき、TEED $= V^2f\,\mathrm{pw}/R$ を µW で求めよ。
+answer:
+  kind: numeric
+  value: 60.94
+  tolerance: 0.05
+  unit: "µW"
+  accept: ["60.9", "2.5^2*130*90e-6/1200*1e6"]
+  reject: ["24.4", "73.1", "0.0609"]
+solution: |
+  $6.25\times 130\times 9\times 10^{-5}/1200 = 6.09\times 10^{-5}$ W $= 60.9$ µW。電圧の 2 乗に比例するので、効果を保ったまま電圧を下げられると電池の寿命が大きく延びる。
+lectures: [cn.neurosurgery.03]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

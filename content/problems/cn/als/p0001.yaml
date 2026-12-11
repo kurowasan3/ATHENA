@@ -1,0 +1,29 @@
+id: p.cn.als.0001
+type: calculation
+difficulty: 1
+level: ua
+concepts: [cn.als-disease]
+statement: |
+  この問題は教育目的で、数値は計算のための例であり、診断や治療の基準ではない。
+
+  ALSFRS-R（満点 48）が発症から 16 か月で 40 点だった。発症時を 48 点とみなした進行速度 ΔFS を 点/月 で求めよ。
+answer:
+  kind: numeric
+  value: 0.5
+  tolerance: 0.005
+  unit: "点/月"
+  accept: ["0.50", "(48 - 40)/16"]
+  reject: ["2", "40/16", "8"]
+solution: |
+  $(48 - 40)/16 = 0.5$ 点/月。講義の例（1.0 点/月）より遅い進行である。実際の経過は直線とは限らない。
+lectures: [cn.als.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

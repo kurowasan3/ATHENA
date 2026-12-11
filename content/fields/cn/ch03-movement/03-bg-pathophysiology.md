@@ -20,7 +20,7 @@ resume: |
   - 舞踏運動などは逆向き（出力 ↓）として説明される。
   - 限界：GPi の破壊（出力をなくす）が症状を改善するのにジスキネジアを悪化させないことなど、発火率だけでは説明しきれない。
   - β 振動（13〜30 Hz）：STN–GPe などのループ。周期 4τ なら 20 Hz に τ = 12.5 ms、臨界の利得 π/(2τ) = 125.7 s⁻¹。
-problems: []
+problems: [p.cn.movement.0003]
 papers: []
 simulations: []
 verification:

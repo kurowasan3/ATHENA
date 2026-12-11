@@ -1,0 +1,29 @@
+id: p.cn.movement.0002
+type: calculation
+difficulty: 1
+level: ua
+concepts: [cn.tremor]
+statement: |
+  この問題は教育目的で、数値は計算のための例であり、診断や治療の基準ではない。
+
+  機械的な共振による振戦（9 Hz）で、手に重りをつけて実効的な質量を 1.5 倍にした。振戦の周波数は何 Hz になるか（$f \propto 1/\sqrt m$）。
+answer:
+  kind: numeric
+  value: 7.348
+  tolerance: 0.005
+  unit: "Hz"
+  accept: ["7.35", "9/sqrt(1.5)"]
+  reject: ["6", "13.5", "9"]
+solution: |
+  $9/\sqrt{1.5} = 7.35$ Hz。中枢の振動子による振戦なら、重りをつけても周波数はほとんど変わらない（9 Hz のまま）。周波数が負荷で動くかどうかが、振戦の起源の手がかりになる。
+lectures: [cn.movement.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

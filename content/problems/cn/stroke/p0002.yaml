@@ -1,0 +1,29 @@
+id: p.cn.stroke.0002
+type: calculation
+difficulty: 1
+level: ua
+concepts: [cn.hemorrhage]
+statement: |
+  この問題は教育目的で、数値は計算のための例であり、診断や治療の基準ではない。
+
+  CT で血腫の 3 方向の最大径が 5 cm、4 cm、3 cm だった。ABC/2 法で血腫の体積を mL で求めよ。
+answer:
+  kind: numeric
+  value: 30
+  tolerance: 0.05
+  unit: "mL"
+  accept: ["30.0", "5*4*3/2"]
+  reject: ["60", "31.4", "20"]
+solution: |
+  $5\times 4\times 3/2 = 30$ mL。楕円体の体積 $\pi/6\times 60 = 31.4$ mL を $1/2$ で近似したもの。
+lectures: [cn.stroke.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

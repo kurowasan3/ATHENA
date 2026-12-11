@@ -1,0 +1,27 @@
+id: p.cn.neurosurgery.0001
+type: calculation
+difficulty: 1
+level: gr
+concepts: [cn.stereotaxy]
+statement: |
+  定位脳手術で刺入の向きが 2° ずれた。深さ 70 mm の標的での横のずれを mm で求めよ。
+answer:
+  kind: numeric
+  value: 2.444
+  tolerance: 0.005
+  unit: "mm"
+  accept: ["2.44", "70*tan(2*pi/180)"]
+  reject: ["1.22", "140", "4.89"]
+solution: |
+  $70\tan 2^\circ = 2.44$ mm。STN のような数 mm の標的では外れうる大きさである。1° なら 1.22 mm。
+lectures: [cn.neurosurgery.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

@@ -1,0 +1,27 @@
+id: p.cn.als.0002
+type: calculation
+difficulty: 1
+level: ua
+concepts: [cn.als-disease]
+statement: |
+  1 分に 5 回選べるスペラーで、正答率が 0.8 だった。誤りを 1 回の削除で直すとすると（削除の誤りは無視）、実効の入力速度は何 文字/分 か。
+answer:
+  kind: numeric
+  value: 3
+  tolerance: 0.01
+  unit: "文字/分"
+  accept: ["3.0", "(2*0.8 - 1)*5"]
+  reject: ["4", "5", "1.5"]
+solution: |
+  1 回の選択で平均 $P - (1 - P) = 2P - 1 = 0.6$ 文字進むので、$0.6\times 5 = 3$ 文字/分。正答率 0.8 を掛けた 4 文字/分は、誤りを直す手間を無視している。
+lectures: [cn.als.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

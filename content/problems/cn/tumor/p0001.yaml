@@ -1,0 +1,29 @@
+id: p.cn.tumor.0001
+type: calculation
+difficulty: 1
+level: ua
+concepts: [cn.tumor-classification]
+statement: |
+  この問題は教育目的で、数値は計算のための例であり、診断や治療の基準ではない。
+
+  腫瘍の体積が倍加時間 45 日で指数関数的に増えるとき、直径が 1 cm から 2 cm になるまでの日数を求めよ。
+answer:
+  kind: numeric
+  value: 135
+  tolerance: 0.1
+  unit: "日"
+  accept: ["135.0", "3*45"]
+  reject: ["45", "90", "315"]
+solution: |
+  直径 2 倍は体積 $2^3 = 8$ 倍で、倍加 3 回。$3\times 45 = 135$ 日。直径が倍加時間で 2 倍になると考えると 45 日と誤る。
+lectures: [cn.tumor.01]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

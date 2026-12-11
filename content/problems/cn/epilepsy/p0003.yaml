@@ -1,0 +1,27 @@
+id: p.cn.epilepsy.0003
+type: calculation
+difficulty: 1
+level: ua
+concepts: [cn.epilepsy-eeg]
+statement: |
+  棘徐波の模型で、1 周期の中に 0 → −200 µV → 0 の棘と、0 → +80 µV → 0 の徐波があり、2 Hz で繰り返す。線長（1 秒あたりの変動の総和）を µV/s で求めよ。
+answer:
+  kind: numeric
+  value: 1120
+  tolerance: 1
+  unit: "µV/s"
+  accept: ["1120.0", "(400 + 160)*2"]
+  reject: ["560", "280", "2240"]
+solution: |
+  1 周期の変動は棘で $200\times 2 = 400$、徐波で $80\times 2 = 160$、合わせて 560 µV。2 Hz なので 1120 µV/s。行きだけ数えると半分の 560 になる。
+lectures: [cn.epilepsy.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

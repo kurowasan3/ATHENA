@@ -20,7 +20,7 @@ resume: |
   - 1° のずれで 80 mm 先 1.40 mm、60 mm 先 1.05 mm。
   - 独立な誤差（1、1、0.5 mm）の合成は二乗和の平方根で 1.5 mm（単純な和なら 2.5 mm）。
   - ブレインシフト：髄液の流出などで脳が動き、手術前の画像とずれる。
-problems: []
+problems: [p.cn.neurosurgery.0001, p.cn.neurosurgery.0002]
 papers: []
 simulations: []
 verification:

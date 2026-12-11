@@ -19,7 +19,7 @@ resume: |
   - 5 Hz＋雑音、10 秒、100 Hz 標本化：FFT（分解能 0.1 Hz）でピーク 5.0 Hz、Welch（256 点、分解能 0.39 Hz）で 5.08 Hz。
   - 分解能 = 1/（解析に使う長さ）。
   - 機械的な共振 f ∝ 1/√m：重りで質量 2 倍なら 10 → 7.07 Hz。中枢の振動子による振戦は周波数が変わらない。
-problems: []
+problems: [p.cn.movement.0002]
 papers: []
 simulations: []
 verification:

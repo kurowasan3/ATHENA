@@ -1,0 +1,29 @@
+id: p.cn.als.0003
+type: calculation
+difficulty: 3
+level: ua
+concepts: [cn.neuromuscular]
+statement: |
+  この問題は教育目的で、数値は計算のための例であり、診断や治療の基準ではない。
+
+  反復刺激試験の模型で、筋線維ごとの安全係数が正規分布 $N(1.4, 0.3^2)$ に従い、放出量が刺激ごとに 5 % ずつ減る（補充なし）とする。4 発目の複合筋活動電位は、1 発目より何 % 小さいか（反応する線維の割合で比べる）。
+answer:
+  kind: numeric
+  value: 13.96
+  tolerance: 0.05
+  unit: "%"
+  accept: ["14.0", "13.956"]
+  reject: ["14.26", "5", "20.1"]
+solution: |
+  1 発目に反応する割合は $P(\text{SF} \ge 1) = 0.909$、4 発目は閾値が $1/0.95^3 = 1.166$ に上がって $P(\text{SF} \ge 1.166) = 0.782$。$1 - 0.782/0.909 = 0.140$ で 14.0 % の漸減。安全係数の平均が講義の 1.3 より大きい分、漸減は小さい。
+lectures: [cn.als.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

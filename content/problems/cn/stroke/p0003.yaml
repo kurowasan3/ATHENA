@@ -1,0 +1,29 @@
+id: p.cn.stroke.0003
+type: calculation
+difficulty: 2
+level: ua
+concepts: [cn.hemorrhage]
+statement: |
+  この問題は教育目的で、数値は計算のための例であり、診断や治療の基準ではない。
+
+  頭蓋内圧を $P = 10e^{0.08\Delta V}$ mmHg（$\Delta V$ は増えた体積 mL）とする。15 mL 増えたとき、平均動脈圧 85 mmHg での脳灌流圧を mmHg で求めよ。
+answer:
+  kind: numeric
+  value: 51.8
+  tolerance: 0.05
+  unit: "mmHg"
+  accept: ["51.8", "85 - 10*exp(1.2)"]
+  reject: ["75", "33.2", "61.8"]
+solution: |
+  $P = 10e^{1.2} = 33.2$ mmHg、脳灌流圧 $= 85 - 33.2 = 51.8$ mmHg。体積の増加に対して圧は指数関数的に上がり、脳灌流圧は急に下がる。
+lectures: [cn.stroke.02]
+papers: []
+origin:
+  by: ai-assisted
+authoring:
+  by: ai-assisted
+verification:
+  level: L0
+  checks:
+    - checks/test_problem_answers.py::test_answers_recomputed
+  notes: AI の補助で作成。正解は自動検算で計算し直しているが、人による通読が済むまで L0。

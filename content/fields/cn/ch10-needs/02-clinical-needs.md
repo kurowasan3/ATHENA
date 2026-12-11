@@ -19,7 +19,7 @@ resume: |
   - ファネル：人口 1 億 × 有病率 0.1 % × 頸髄 0.5 × 重い麻痺 0.5 × 手術を望む 0.4 = 1 万人（例）。
   - ICER = 追加の費用/追加の QALY。年 0.1 QALY × 10 年：割引なし 1.0、3 % 割引で 0.879 QALY。追加費用 600 万円なら 600 万円/QALY、割引ありで 683 万円/QALY（例）。
   - 当事者の参加：何を目標にし、何で評価するかを、使う人と一緒に決める。
-problems: []
+problems: [p.cn.needs.0001, p.cn.needs.0002]
 papers: []
 simulations: []
 verification:
